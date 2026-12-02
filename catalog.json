@@ -5,26 +5,26 @@
       "details": {
         "id": "halloween_research_combat_02",
         "name": "Zombie Plague",
-        "version": "0.23.0-rc.12",
+        "version": "0.23.0-rc.13",
         "summary": "A zombie survival mod. Choose from five classes, fight through the hordes, recover the relic from a ruined cathedral, and escape by ship.",
         "description": "A zombie survival mod. Choose from five classes, fight through the hordes, recover the relic from a ruined cathedral, and escape by ship.\n\nPlay as a Knight, Landsknecht, Crossbowman, Musketeer, or Monk — each with unique abilities and a different combat style.\n\nFeatures an improved combat system, custom zombie animations and sounds, blood effects, and physics-driven ragdolls.\n\nRequires the matching Garrison 0.1.7 runtime.\n\nTo play, select Zombie Plague Map and Zombie Plague Tuning together. Both are included in this package. Keep the map’s reserved AI slot.",
         "author": "overbait",
-        "updated": "2026-10-26",
+        "updated": "2026-12-02",
         "min_garrison": "0.1.7",
         "content_types": [
           "map",
           "tuning-pack"
         ],
-        "changelog": "Release presentation refresh based on accepted RC11. Package naming and Garrison requirement updated; the cooked archive, gameplay, cover and internal identities are unchanged. Includes independent class readiness, bounded player conversion, delayed escape ending, looping selection idles and actor-relative selection lights."
+        "changelog": "Solo skirmish class selection and hero commands now route directly through the registered local input receiver while preserving multiplayer network delivery."
       },
       "bundle_key": "halloween_research_combat_02",
       "roles": [
         "tuning"
       ],
       "package": {
-        "url": "https://github.com/AOE-Garrison/garrison-mod-catalog/releases/download/halloween_research_combat_02-v0.23.0-rc.12/halloween_research_combat_02-0.23.0-rc.12.zip",
-        "sha256": "3566f720c41a2b31cfefbc78c38880e48949d3a1b62a4e912ef25408ea3c1287",
-        "size": 238770366
+        "url": "https://github.com/AOE-Garrison/garrison-mod-catalog/releases/download/halloween_research_combat_02-v0.23.0-rc.13/halloween_research_combat_02-0.23.0-rc.13.zip",
+        "sha256": "560693177eefac5b81b263922eef951bcdabe41caa1e1415fcf01fe5f51a19a2",
+        "size": 238770468
       },
       "cover": {
         "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/b4950e3f46495146b9ba1033cfc03c70915ad44d1013049798d341419ebefe23.png",
@@ -37,13 +37,13 @@
       "details": {
         "id": "ram_napkin_race",
         "name": "Ram Napkin Race",
-        "version": "0.9.10",
+        "version": "0.9.11",
         "summary": "Drive colourful rams across a rolling road-carpet arena.",
         "description": "How to launch\n1. Enable Ram Napkin Race in Garrison and press Play.\n2. Open a custom lobby.\n3. Map (Crafted): Ram Napkin Race map.\n4. Tuning Pack: Ram Napkin Race tuning.\n5. Keep the regular game mode; no extra Game Mode is needed.\nControls: right click to drive; S to brake; Q to strike. Select your ram and press W to follow your ram or E to follow the active ram. Press the same key again for free camera.\n\nEnabling the bundle does not select its map or tuning in the lobby.",
         "author": "overbait",
-        "updated": "2026-11-13",
+        "updated": "2026-12-02",
         "min_garrison": "0.1.0",
-        "changelog": "The race plays its own soundtrack and silences the native civilization score during the race. Normal music resumes after the race.",
+        "changelog": "Solo skirmish setup and race controls now dispatch directly to the validated local input receiver while preserving multiplayer networking and scoped native music silencing.",
         "content_types": [
           "map",
           "tuning-pack"
@@ -55,9 +55,9 @@
         "tuning"
       ],
       "package": {
-        "url": "https://github.com/AOE-Garrison/garrison-mod-catalog/releases/download/ram_napkin_race-v0.9.10/ram_napkin_race-0.9.10.zip",
-        "sha256": "188f1e9cc7bf2dc61090299218f1629be9c4804437d6c904bf08d76ad3fe5088",
-        "size": 9123112
+        "url": "https://github.com/AOE-Garrison/garrison-mod-catalog/releases/download/ram_napkin_race-v0.9.11/ram_napkin_race-0.9.11.zip",
+        "sha256": "8dd2c8ba7fd49b25a2d4fd6278a61136b1b8408bf9d6612f8981b747f980e8b2",
+        "size": 5451452
       },
       "cover": {
         "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/58d6299fe2b8b61fffe1bb1fa4ce7e1cb15af14d274df959ae0af99647112c29.jpg",

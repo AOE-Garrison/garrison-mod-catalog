@@ -81,13 +81,13 @@
       "details": {
         "id": "football_45_bundle",
         "name": "OverFootball",
-        "version": "0.9.2",
+        "version": "0.9.3",
         "summary": "Stadium football with lobby teams and individual player control.",
         "description": "Play stadium football with one to four participants per team. Each team has seven footballers; select a free teammate to control, then switch to another when needed.\n\nHow to launch\n1. Enable OverFootball in Garrison and press Play.\n2. In a custom lobby, select OverFootball map and OverFootball tuning. Keep the regular game mode.\n3. Choose Team 1 or Team 2 in the AoE IV lobby and close unused slots.\n4. Every human presses READY on the match setup screen.\n\nControls: right click to move; Q for a weak kick, W for a strong kick, E to boost, R to follow the ball, T to cheer.\n\nThe top Stamina Info button toggles both team panels. Stamina bars show the controlling participant's lobby colour. Team kits stay blue/red in team play; 1v1 keeps the chosen lobby colours.\n\nFor solo practice, use one human and three to seven AI slots. Practice participants yield control when you select their footballer.",
         "author": "overbait",
-        "updated": "2026-11-13",
+        "updated": "2026-12-02",
         "min_garrison": "0.1.18",
-        "changelog": "Restored control-group numbers above footballers and stadium crowd ambience. The native civilization score stays silent during the match.",
+        "changelog": "Solo skirmish setup, lighting, footballer claims, and gameplay controls now route locally when playing offline, with the solo human recognized as host from every starting slot. The Learn panel renders its three kick and boost icons inline, and the ball supplies its visual endpoint for smooth GVP3 interpolation.",
         "content_types": [
           "map",
           "tuning-pack"
@@ -99,14 +99,46 @@
         "tuning"
       ],
       "package": {
-        "url": "https://github.com/AOE-Garrison/garrison-mod-catalog/releases/download/football_45_bundle-v0.9.2/football_45_bundle-0.9.2.zip",
-        "sha256": "28d2ab7673f11047ae725248714b585da5bbd874f7af2bdbe631b450f404bd9a",
-        "size": 622805283
+        "url": "https://github.com/AOE-Garrison/garrison-mod-catalog/releases/download/football_45_bundle-v0.9.3/football_45_bundle-0.9.3.zip",
+        "sha256": "2e3af5700e1a15cf024680b08a8b1eeacf96b9c638a941c8453f0467fc03b928",
+        "size": 269461170
       },
       "cover": {
         "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/bf4af4ef381cd77ce4d8fa8c281ec78530bb34dca482fd00cfe58af3f46eb84c.jpg",
         "sha256": "bf4af4ef381cd77ce4d8fa8c281ec78530bb34dca482fd00cfe58af3f46eb84c",
         "size": 326561
+      },
+      "category": "games-scenarios"
+    },
+    {
+      "details": {
+        "id": "for_the_gods_archipelago",
+        "name": "For the Gods Archipelago",
+        "version": "0.3.4",
+        "summary": "Turn-based Aegean island board game inside AoE IV: sail between harbours, spend stone hands to raise temple columns, and invoke god powers for Glory.",
+        "description": "Sail a circular Aegean archipelago framed by radial sea mist in a turn-based board game built inside Age of Empires IV. Choose your fleet, spend stones to chart multi-hop harbour crossings, raise marble temple columns, and invoke divine powers to outscore rivals.\n\nHow to launch\n1. Enable For the Gods Archipelago in Garrison 0.1.20 or newer and press Play.\n2. Open a Custom Skirmish lobby with 2 to 4 players (one human with 1 to 3 AI, or private multiplayer).\n3. Map (Crafted): For the Gods Archipelago.\n4. Tuning Pack: For the Gods Archipelago.\n5. Keep the regular Standard game mode; no extra Game Mode is needed.\n\nHow to play\n- Choose your fleet and press Ready.\n- On your turn, select stones from your hand and press Sail to click connected harbours in order, then Apply.\n- At your port, select matching ordinary stones and press Build, then Apply to start or expand a temple column.\n- Press Pass or End turn to return unused stones to your bag and draw five fresh stones. Use the in-game How to play button for full stone, column, and god rules.\n\nIncludes scenario-scoped radial offshore fog that activates automatically on this map and clears cleanly when switching to other maps.",
+        "author": "overbait",
+        "updated": "2026-12-02",
+        "min_garrison": "0.1.20",
+        "content_types": [
+          "map",
+          "tuning-pack"
+        ],
+        "changelog": "Initial catalog release for Garrison 0.1.20 (AoE IV 17.0.12388). Includes the 480 m circular archipelago board, seafoam sail route rings, four-point gold departure compass, 2-4 seat solo/multiplayer rules, and scenario-scoped radial offshore fog."
+      },
+      "bundle_key": "for_the_gods_archipelago",
+      "roles": [
+        "tuning"
+      ],
+      "package": {
+        "url": "https://github.com/AOE-Garrison/garrison-mod-catalog/releases/download/for_the_gods_archipelago-v0.3.4/for_the_gods_archipelago-0.3.4.zip",
+        "sha256": "f58bc36940dbd6b9143ee523f5198068602f25f4f9d92fb6d7341d31d743368a",
+        "size": 37310527
+      },
+      "cover": {
+        "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/82a930bd32946683f40490991ff9743faa040989dd4c0e64104f928071eab99a.jpg",
+        "sha256": "82a930bd32946683f40490991ff9743faa040989dd4c0e64104f928071eab99a",
+        "size": 299414
       },
       "category": "games-scenarios"
     },
@@ -146,26 +178,26 @@
       "details": {
         "id": "halloween_research_combat_02",
         "name": "Zombie Plague",
-        "version": "0.23.0-rc.12",
+        "version": "0.23.0-rc.13",
         "summary": "A zombie survival mod. Choose from five classes, fight through the hordes, recover the relic from a ruined cathedral, and escape by ship.",
         "description": "A zombie survival mod. Choose from five classes, fight through the hordes, recover the relic from a ruined cathedral, and escape by ship.\n\nPlay as a Knight, Landsknecht, Crossbowman, Musketeer, or Monk — each with unique abilities and a different combat style.\n\nFeatures an improved combat system, custom zombie animations and sounds, blood effects, and physics-driven ragdolls.\n\nRequires the matching Garrison 0.1.7 runtime.\n\nTo play, select Zombie Plague Map and Zombie Plague Tuning together. Both are included in this package. Keep the map’s reserved AI slot.",
         "author": "overbait",
-        "updated": "2026-10-26",
+        "updated": "2026-12-02",
         "min_garrison": "0.1.7",
         "content_types": [
           "map",
           "tuning-pack"
         ],
-        "changelog": "Release presentation refresh based on accepted RC11. Package naming and Garrison requirement updated; the cooked archive, gameplay, cover and internal identities are unchanged. Includes independent class readiness, bounded player conversion, delayed escape ending, looping selection idles and actor-relative selection lights."
+        "changelog": "Solo skirmish class selection and hero commands now route directly through the registered local input receiver while preserving multiplayer network delivery."
       },
       "bundle_key": "halloween_research_combat_02",
       "roles": [
         "tuning"
       ],
       "package": {
-        "url": "https://github.com/AOE-Garrison/garrison-mod-catalog/releases/download/halloween_research_combat_02-v0.23.0-rc.12/halloween_research_combat_02-0.23.0-rc.12.zip",
-        "sha256": "3566f720c41a2b31cfefbc78c38880e48949d3a1b62a4e912ef25408ea3c1287",
-        "size": 238770366
+        "url": "https://github.com/AOE-Garrison/garrison-mod-catalog/releases/download/halloween_research_combat_02-v0.23.0-rc.13/halloween_research_combat_02-0.23.0-rc.13.zip",
+        "sha256": "560693177eefac5b81b263922eef951bcdabe41caa1e1415fcf01fe5f51a19a2",
+        "size": 238770468
       },
       "cover": {
         "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/b4950e3f46495146b9ba1033cfc03c70915ad44d1013049798d341419ebefe23.png",
@@ -281,13 +313,13 @@
       "details": {
         "id": "ram_napkin_race",
         "name": "Ram Napkin Race",
-        "version": "0.9.10",
+        "version": "0.9.11",
         "summary": "Drive colourful rams across a rolling road-carpet arena.",
         "description": "How to launch\n1. Enable Ram Napkin Race in Garrison and press Play.\n2. Open a custom lobby.\n3. Map (Crafted): Ram Napkin Race map.\n4. Tuning Pack: Ram Napkin Race tuning.\n5. Keep the regular game mode; no extra Game Mode is needed.\nControls: right click to drive; S to brake; Q to strike. Select your ram and press W to follow your ram or E to follow the active ram. Press the same key again for free camera.\n\nEnabling the bundle does not select its map or tuning in the lobby.",
         "author": "overbait",
-        "updated": "2026-11-13",
+        "updated": "2026-12-02",
         "min_garrison": "0.1.0",
-        "changelog": "The race plays its own soundtrack and silences the native civilization score during the race. Normal music resumes after the race.",
+        "changelog": "Solo skirmish setup and race controls now dispatch directly to the validated local input receiver while preserving multiplayer networking and scoped native music silencing.",
         "content_types": [
           "map",
           "tuning-pack"
@@ -299,9 +331,9 @@
         "tuning"
       ],
       "package": {
-        "url": "https://github.com/AOE-Garrison/garrison-mod-catalog/releases/download/ram_napkin_race-v0.9.10/ram_napkin_race-0.9.10.zip",
-        "sha256": "188f1e9cc7bf2dc61090299218f1629be9c4804437d6c904bf08d76ad3fe5088",
-        "size": 9123112
+        "url": "https://github.com/AOE-Garrison/garrison-mod-catalog/releases/download/ram_napkin_race-v0.9.11/ram_napkin_race-0.9.11.zip",
+        "sha256": "8dd2c8ba7fd49b25a2d4fd6278a61136b1b8408bf9d6612f8981b747f980e8b2",
+        "size": 5451452
       },
       "cover": {
         "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/58d6299fe2b8b61fffe1bb1fa4ce7e1cb15af14d274df959ae0af99647112c29.jpg",
