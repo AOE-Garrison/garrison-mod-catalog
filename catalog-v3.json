@@ -113,10 +113,10 @@
     {
       "details": {
         "id": "for_the_gods_archipelago",
-        "name": "For the Gods Archipelago",
-        "version": "0.3.4",
-        "summary": "Turn-based Aegean island board game inside AoE IV: sail between harbours, spend stone hands to raise temple columns, and invoke god powers for Glory.",
-        "description": "Sail a circular Aegean archipelago framed by radial sea mist in a turn-based board game built inside Age of Empires IV. Choose your fleet, spend stones to chart multi-hop harbour crossings, raise marble temple columns, and invoke divine powers to outscore rivals.\n\nHow to launch\n1. Enable For the Gods Archipelago in Garrison 0.1.20 or newer and press Play.\n2. Open a Custom Skirmish lobby with 2 to 4 players (one human with 1 to 3 AI, or private multiplayer).\n3. Map (Crafted): For the Gods Archipelago.\n4. Tuning Pack: For the Gods Archipelago.\n5. Keep the regular Standard game mode; no extra Game Mode is needed.\n\nHow to play\n- Choose your fleet and press Ready.\n- On your turn, select stones from your hand and press Sail to click connected harbours in order, then Apply.\n- At your port, select matching ordinary stones and press Build, then Apply to start or expand a temple column.\n- Press Pass or End turn to return unused stones to your bag and draw five fresh stones. Use the in-game How to play button for full stone, column, and god rules.\n\nIncludes scenario-scoped radial offshore fog that activates automatically on this map and clears cleanly when switching to other maps.",
+        "name": "For the Gods",
+        "version": "0.3.5",
+        "summary": "A turn-based board game for 1–4 players. Sail the Aegean and build temples to claim the islands.",
+        "description": "In a Standard Skirmish lobby, select “For the Gods Archipelago” as both the Crafted Map and the Tuning Pack. For solo play, add at least one AI opponent.",
         "author": "overbait",
         "updated": "2026-12-02",
         "min_garrison": "0.1.20",
@@ -124,21 +124,21 @@
           "map",
           "tuning-pack"
         ],
-        "changelog": "Initial catalog release for Garrison 0.1.20 (AoE IV 17.0.12388). Includes the 480 m circular archipelago board, seafoam sail route rings, four-point gold departure compass, 2-4 seat solo/multiplayer rules, and scenario-scoped radial offshore fog."
+        "changelog": "Updated the catalog title, description and cover."
       },
       "bundle_key": "for_the_gods_archipelago",
       "roles": [
         "tuning"
       ],
       "package": {
-        "url": "https://github.com/AOE-Garrison/garrison-mod-catalog/releases/download/for_the_gods_archipelago-v0.3.4/for_the_gods_archipelago-0.3.4.zip",
-        "sha256": "f58bc36940dbd6b9143ee523f5198068602f25f4f9d92fb6d7341d31d743368a",
-        "size": 37310527
+        "url": "https://github.com/AOE-Garrison/garrison-mod-catalog/releases/download/for_the_gods_archipelago-v0.3.5/for_the_gods_archipelago-0.3.5.zip",
+        "sha256": "5756db6d04383e1925797b60db79abe906632f499051192e97800e4007b3d502",
+        "size": 37397154
       },
       "cover": {
-        "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/82a930bd32946683f40490991ff9743faa040989dd4c0e64104f928071eab99a.jpg",
-        "sha256": "82a930bd32946683f40490991ff9743faa040989dd4c0e64104f928071eab99a",
-        "size": 299414
+        "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/1b57fd3613c286b17faf06726142bfed21d23edea5ccc7db0757fc1a85a1eb7d.jpg",
+        "sha256": "1b57fd3613c286b17faf06726142bfed21d23edea5ccc7db0757fc1a85a1eb7d",
+        "size": 437095
       },
       "category": "games-scenarios"
     },
