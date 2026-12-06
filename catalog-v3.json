@@ -378,7 +378,7 @@
       "details": {
         "id": "spherical_world",
         "name": "Spherical World",
-        "version": "0.1.1",
+        "version": "0.1.2",
         "summary": "Turn any square generated map into a globe with a rotating minimap.",
         "updated": "2026-12-06",
         "min_garrison": "0.1.21",
@@ -386,7 +386,7 @@
           "game-mode"
         ],
         "description": "Choose a generated map and select Spherical World under Game Mode. Leave Tuning Pack set to None.\n\nPlay with standard rules on land or water. Starting positions, resources and movement boundaries stay in place. The snowy poles are decorative. Use the globe minimap to move the camera and issue orders on the terrain.\n\nCrafted maps are unsupported. Multiplayer has not been verified for this mode.",
-        "changelog": "Added the author credit to the mod card. Gameplay and artwork are unchanged.",
+        "changelog": "Removed the unused Tuning Pack component. Select Spherical World under Game Mode. The map projection and game rules are unchanged.",
         "author": "overbait"
       },
       "bundle_key": "spherical_world",
@@ -394,9 +394,9 @@
         "map"
       ],
       "package": {
-        "url": "https://github.com/AOE-Garrison/garrison-mod-catalog/releases/download/spherical_world-v0.1.1/spherical_world-0.1.1.zip",
-        "sha256": "8c1482b5e43b74669a2e6435b9a5d00d4e72535c150ed2449eb1abd4544015e9",
-        "size": 2314138
+        "url": "https://github.com/AOE-Garrison/garrison-mod-catalog/releases/download/spherical_world-v0.1.2/spherical_world-0.1.2.zip",
+        "sha256": "c34375a07ac0379ddbde889365407eb7e71792d778491e0330d73d2ae0d5a152",
+        "size": 2313899
       },
       "cover": {
         "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/6ba5b3351572e47e70a9928366384beb77e2c3c81e44b4f9309563279d282af5.png",
