@@ -378,7 +378,7 @@
       "details": {
         "id": "spherical_world",
         "name": "Spherical World",
-        "version": "0.1.0",
+        "version": "0.1.1",
         "summary": "Turn any square generated map into a globe with a rotating minimap.",
         "updated": "2026-12-06",
         "min_garrison": "0.1.21",
@@ -386,16 +386,17 @@
           "game-mode"
         ],
         "description": "Choose a generated map and select Spherical World under Game Mode. Leave Tuning Pack set to None.\n\nPlay with standard rules on land or water. Starting positions, resources and movement boundaries stay in place. The snowy poles are decorative. Use the globe minimap to move the camera and issue orders on the terrain.\n\nCrafted maps are unsupported. Multiplayer has not been verified for this mode.",
-        "changelog": "First catalog release. Select the mode on a generated map, including maps with lakes and oceans."
+        "changelog": "Added the author credit to the mod card. Gameplay and artwork are unchanged.",
+        "author": "overbait"
       },
       "bundle_key": "spherical_world",
       "roles": [
         "map"
       ],
       "package": {
-        "url": "https://github.com/AOE-Garrison/garrison-mod-catalog/releases/download/spherical_world-v0.1.0/spherical_world-0.1.0.zip",
-        "sha256": "3d9ded9b3af03a78abf170d53298e3fb48262f445b035de30199385daf1e1ada",
-        "size": 2314128
+        "url": "https://github.com/AOE-Garrison/garrison-mod-catalog/releases/download/spherical_world-v0.1.1/spherical_world-0.1.1.zip",
+        "sha256": "8c1482b5e43b74669a2e6435b9a5d00d4e72535c150ed2449eb1abd4544015e9",
+        "size": 2314138
       },
       "cover": {
         "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/6ba5b3351572e47e70a9928366384beb77e2c3c81e44b4f9309563279d282af5.png",
@@ -439,7 +440,7 @@
       "details": {
         "id": "ultimate_skies",
         "name": "Ultimate Skies",
-        "version": "0.1.0",
+        "version": "0.1.1",
         "updated": "2026-12-06",
         "min_garrison": "0.1.21",
         "summary": "Dynamic seasons, weather and lighting, custom forests, snow and ice.",
@@ -449,7 +450,8 @@
           "tuning-pack"
         ],
         "description": "• Dynamic seasons\n• Dynamic weather and cloud cover\n• Adjustable time of day and lighting\n• Custom forests with seasonal foliage\n• Snow and ice cover\n\nChoose a generated map. Set both Game Mode and Tuning Pack to Ultimate Skies. Meadow is optional.\n\nPress F7 to adjust time and weather. The clock beside the minimap shows loading progress.\n\nShared weather settings are experimental and require separate two-PC configuration. A guest crash was observed on Intel UHD Graphics 620.\n\nCredits\n\nThe sky and atmospheric scattering use code adapted from Sébastien Hillaire’s SkyAtmosphere implementation (© 2020 Epic Games, Inc., MIT License).\nhttps://github.com/sebh/UnrealEngineSkyAtmosphere\n\nThe renderer uses ReShade by Patrick Mours (BSD-3-Clause) and RenoDX by Carlos Lopez Jr. (MIT). Garrison uses Microsoft’s DirectX Shader Compiler to build terrain shaders locally.\n\nGarrison includes the full license texts and third-party notices.",
-        "changelog": "First catalog release with seasonal forests, adjustable weather, snow and ice."
+        "changelog": "Added the author credit to the mod card. Gameplay and artwork are unchanged.",
+        "author": "overbait"
       },
       "bundle_key": "ultimate_skies",
       "roles": [
@@ -457,9 +459,9 @@
         "tuning"
       ],
       "package": {
-        "url": "https://github.com/AOE-Garrison/garrison-mod-catalog/releases/download/ultimate_skies-v0.1.0/ultimate_skies-0.1.0.zip",
-        "sha256": "f6711f67a32c792cd7f8f77e98a58466ab96ff918d9921756dfeac3ff8a1f02a",
-        "size": 221878727
+        "url": "https://github.com/AOE-Garrison/garrison-mod-catalog/releases/download/ultimate_skies-v0.1.1/ultimate_skies-0.1.1.zip",
+        "sha256": "8a5d5bd745826af06b08c0b96a06c8ca7fb869172d10c67abfd21a1a02359270",
+        "size": 221878756
       },
       "cover": {
         "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/2ea90dc2fd7fd29392c89117cd824f0487fffa6639a3b2950767d8961740b6f0.png",
