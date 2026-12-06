@@ -440,28 +440,26 @@
       "details": {
         "id": "ultimate_skies",
         "name": "Ultimate Skies",
-        "version": "0.1.1",
+        "version": "0.1.2",
         "updated": "2026-12-06",
         "min_garrison": "0.1.21",
         "summary": "Dynamic seasons, weather and lighting, custom forests, snow and ice.",
         "content_types": [
-          "map",
           "game-mode",
           "tuning-pack"
         ],
-        "description": "• Dynamic seasons\n• Dynamic weather and cloud cover\n• Adjustable time of day and lighting\n• Custom forests with seasonal foliage\n• Snow and ice cover\n\nChoose a generated map. Set both Game Mode and Tuning Pack to Ultimate Skies. Meadow is optional.\n\nPress F7 to adjust time and weather. The clock beside the minimap shows loading progress.\n\nShared weather settings are experimental and require separate two-PC configuration. A guest crash was observed on Intel UHD Graphics 620.\n\nCredits\n\nThe sky and atmospheric scattering use code adapted from Sébastien Hillaire’s SkyAtmosphere implementation (© 2020 Epic Games, Inc., MIT License).\nhttps://github.com/sebh/UnrealEngineSkyAtmosphere\n\nThe renderer uses ReShade by Patrick Mours (BSD-3-Clause) and RenoDX by Carlos Lopez Jr. (MIT). Garrison uses Microsoft’s DirectX Shader Compiler to build terrain shaders locally.\n\nGarrison includes the full license texts and third-party notices.",
-        "changelog": "Added the author credit to the mod card. Gameplay and artwork are unchanged.",
+        "description": "• Dynamic seasons\n• Dynamic weather and cloud cover\n• Adjustable time of day and lighting\n• Custom forests with seasonal foliage\n• Snow and ice cover\n\nChoose a generated map. Set both Game Mode and Tuning Pack to Ultimate Skies.\n\nPress F7 to adjust time and weather. The clock beside the minimap shows loading progress.\n\nShared weather settings are experimental and require separate two-PC configuration. A guest crash was observed on Intel UHD Graphics 620.\n\nCredits\n\nThe sky and atmospheric scattering use code adapted from Sébastien Hillaire’s SkyAtmosphere implementation (© 2020 Epic Games, Inc., MIT License).\nhttps://github.com/sebh/UnrealEngineSkyAtmosphere\n\nThe renderer uses ReShade by Patrick Mours (BSD-3-Clause) and RenoDX by Carlos Lopez Jr. (MIT). Garrison uses Microsoft’s DirectX Shader Compiler to build terrain shaders locally.\n\nGarrison includes the full license texts and third-party notices.",
+        "changelog": "Removed the Meadow maps and test scenarios. Choose a generated map and select Ultimate Skies for both Game Mode and Tuning Pack.",
         "author": "overbait"
       },
       "bundle_key": "ultimate_skies",
       "roles": [
-        "map",
         "tuning"
       ],
       "package": {
-        "url": "https://github.com/AOE-Garrison/garrison-mod-catalog/releases/download/ultimate_skies-v0.1.1/ultimate_skies-0.1.1.zip",
-        "sha256": "8a5d5bd745826af06b08c0b96a06c8ca7fb869172d10c67abfd21a1a02359270",
-        "size": 221878756
+        "url": "https://github.com/AOE-Garrison/garrison-mod-catalog/releases/download/ultimate_skies-v0.1.2/ultimate_skies-0.1.2.zip",
+        "sha256": "472804aa7f520fcb7a08cddf6170950f57344c10473bb214d66e27c02c1fab02",
+        "size": 22559918
       },
       "cover": {
         "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/2ea90dc2fd7fd29392c89117cd824f0487fffa6639a3b2950767d8961740b6f0.png",
