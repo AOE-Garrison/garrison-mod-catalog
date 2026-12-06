@@ -43,5 +43,6 @@ For independent civilizations, read the [maintainer and AI handoff](docs/CIVILIZ
 [Player Colors](docs/PLAYER_COLORS.md) describes the data-only enhancement and
 its Garrison 0.1.10 palette card. Layout and runtime updates ship with the client.
 
-[Berbers 0.1.1](docs/BERBERS.md) includes upstream provenance, the catalog card
-metadata sources, independent package checks and the remaining visual test.
+[Mods for Garrison 0.1.21](docs/GARRISON_0.1.21.md) covers Spherical World,
+Ultimate Skies and [Berbers 0.1.2](docs/BERBERS.md). Persians and Vietnamese
+still need separate updates for AoE IV 17.0.12388.

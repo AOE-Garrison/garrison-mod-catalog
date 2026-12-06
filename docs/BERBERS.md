@@ -1,4 +1,22 @@
-# Berbers 0.1.1
+# Berbers 0.1.2
+
+Berbers by **hosein81 and marcokistan** requires **Garrison 0.1.21** on
+**AoE IV 17.0.12388**. Disable older replacement packages. Enable Berbers,
+choose Standard, leave Tuning Pack at None and select Berbers in the PC picker.
+
+[Catalog release](https://github.com/AOE-Garrison/garrison-mod-catalog/releases/tag/berbers-v0.1.2)
+
+The package updates flag textures for the picker and lobby, fixes Overview
+trait icons and refreshes the civilization declaration. Garrison updates the
+selected flag for human and AI slots. The operator confirmed selection, match
+loading and voice lines in Solo Skirmish with the candidate runtime.
+Multiplayer and the other independent civilizations require separate checks.
+The original authors, cover, credits and editable source links are retained.
+
+## Previous catalog version 0.1.1
+
+The following record describes the earlier build and its original requirements.
+
 
 Berbers by **hosein81 and marcokistan** is an independent civilization in the
 Civilizations category. Install and enable it in Garrison **0.1.9 or newer**,
@@ -11,7 +29,7 @@ Dark Age start with a stock opponent.
 - [Upstream 0.1.0 release](https://github.com/hoseinm1381/aoe4-berbers/releases/tag/v0.1.0)
 - [Original credits](https://github.com/hoseinm1381/aoe4-berbers/blob/main/CREDITS.md)
 
-## Catalog edition
+### Catalog edition
 
 Catalog version 0.1.1 adds the card's historical period, three-star difficulty,
 gameplay themes and six bonus rows, plus player instructions, full original
@@ -26,7 +44,7 @@ key `berbers` and native owner `5fe8767cca3a4e649e20c9527cf014ec` are retained.
 Category `civilizations` is assigned in catalog.config.json. The release is
 listed in catalog-v2.json and excluded from the legacy 0.1.7 feed.
 
-## Independent package review — October 30, 2026
+### Independent package review — October 30, 2026
 
 | Check | Result |
 | --- | --- |
@@ -54,7 +72,7 @@ These checks establish package integrity and static integration, not in-game
 appearance or complete gameplay behavior. Stock-reference inventory checks do
 not simulate opaque resource loading or script-generated references.
 
-## Runtime acceptance boundary
+### Runtime acceptance boundary
 
 The [author's release notes](https://github.com/hoseinm1381/aoe4-berbers/blob/main/docs/RELEASE_NOTES.md)
 report that trial.3 loaded and worked. Upstream 0.1.0 preserves that gameplay

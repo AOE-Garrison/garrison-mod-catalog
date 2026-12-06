@@ -3,7 +3,7 @@
   "private": false,
   "source": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/catalog-v2.json",
   "mods": {
-    "berbers": "0.1.1",
+    "berbers": "0.1.2",
     "brass_birmingham_p0": "0.0.43-mp16.1",
     "football_45_bundle": "0.9.3",
     "for_the_gods_archipelago": "0.3.6",
@@ -14,7 +14,9 @@
     "player_colors": "0.1.0",
     "ram_napkin_race": "0.9.11",
     "santa_level_1_movement_lab": "0.1.0-rc.14",
+    "spherical_world": "0.1.0",
     "ui_colors": "0.1.1",
+    "ultimate_skies": "0.1.0",
     "vietnamese_independent": "0.1.0"
   },
   "categories": {
@@ -29,7 +31,9 @@
     "player_colors": "enhancements",
     "ram_napkin_race": "games-scenarios",
     "santa_level_1_movement_lab": "games-scenarios",
+    "spherical_world": "enhancements",
     "ui_colors": "enhancements",
+    "ultimate_skies": "enhancements",
     "vietnamese_independent": "civilizations"
   }
 }

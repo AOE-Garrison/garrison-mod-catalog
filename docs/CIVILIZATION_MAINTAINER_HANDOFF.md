@@ -1,5 +1,18 @@
 # Maintaining the independent Persian and Vietnamese civilizations
 
+## Compatibility with AoE IV 17.0.12388
+
+Keep the existing Persians and Vietnamese releases disabled on this build.
+The instructions and match observations below describe earlier versions.
+[Berbers 0.1.2](BERBERS.md) is the independent civilization tested in solo
+Skirmish with Garrison 0.1.21. Each other civilization needs its own update.
+
+Use the civilization authoring chapter of the 0.1.21 Blender Tools Guide.
+Check the redesigned PC picker, the selected flag for human and AI slots,
+Overview traits, unit icons and voice lines. Refresh the declared RaceBP
+hash after editing the blueprint. Verify a new package in a match before
+advertising compatibility.
+
 ## Purpose and supported result
 
 These releases turn the author's civilizations into separately owned, additive
