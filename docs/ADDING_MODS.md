@@ -1,5 +1,22 @@
 # Add or update a mod
 
+## Optional weather and projection
+
+Starting with Garrison 0.1.24 a member of an ordinary garrison.json may carry an environment object. Set min_garrison to at least 0.1.24. Keep bundle and member IDs stable. For example, add this property to the member that owns the environment.
+
+```json
+{
+  "environment": {
+    "schema": "garrison.environment/v1",
+    "weather": {"clock": {"solar_hour": 6.25, "latitude_deg": -33}}
+  }
+}
+```
+
+A projection request can instead specify a layout basename or a belt_mode basename under projection. The client checks the corresponding cooked scripts and owner. Use the normal Garrison writer and verify the result in the client. A manifest-only change needs a new package version and index generation. The original SGAs may stay byte-identical. No category, executable URL or new feed field is required. Shared weather runtime releases stay outside the playable catalog. Never include a runtime receipt or executable in a mod.
+
+Keep scripts/environment_settings.py together with scripts/build_catalog.py when updating the standalone validator. Existing releases without a declaration remain valid.
+
 Use Python 3.11+ and an authenticated GitHub CLI account with repository write access. Players do not need these tools or an account.
 
 Garrison's **Package for Garrison** creates `<id>-<version>.zip`. Its `garrison.json` contains the bundle key, archive member keys, roles, SHA-256 hashes, mod details and optional cover filename. `details.id` must equal the bundle key. Set the name, summary, author, date, description, changelog, content types and optional cover in the package workflow. Include concrete lobby selections in the description. Content labels do not select lobby settings.

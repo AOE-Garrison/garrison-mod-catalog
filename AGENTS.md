@@ -9,3 +9,5 @@ Keep package ZIPs in Releases. Never commit SGA files, Blender scenes, secrets, 
 Keep bundle and member keys stable. Use new semantic versions, release tags and asset names for updates. Never overwrite existing releases. Validate paths, hashes, details and roles before publishing the index; preserve the prior index on validation failure. Do not hand-edit hashes or sizes.
 
 Shared catalog scripts originate in aoe4-modding-kit/tools/catalog. Carry shared fixes upstream and test the changed boundary. Do not execute mod contents. Never put credentials in URLs, metadata, logs or committed files. Packaging validation does not establish gameplay or multiplayer compatibility.
+
+Keep scripts/environment_settings.py synchronized with the product shared Python validator when copying the catalog builder. Optional environment declarations belong to ZIP members. Keep signed shared components outside the playable feeds.

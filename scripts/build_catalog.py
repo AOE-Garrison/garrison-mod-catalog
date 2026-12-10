@@ -115,8 +115,20 @@ def inspect_package(path: Path) -> tuple[dict, list[str], tuple[str, bytes] | No
         if not manifest['members']:
             raise ValueError('The mod names no archive')
         for member in manifest['members']:
-            if set(member) != {'mod_key', 'role', 'path', 'sha256'}:
+            if set(member) - {"environment"} != {'mod_key', 'role', 'path', 'sha256'}:
                 raise ValueError('Unsupported archive entry')
+            if "environment" in member:
+                # The standalone catalog carries the same module beside this script.
+                import importlib.util
+                module = Path(__file__).resolve().with_name("environment_settings.py")
+                if not module.is_file():
+                    module = module.parents[2] / "src/core/environment_settings.py"
+                spec = importlib.util.spec_from_file_location("environment_settings", module)
+                settings = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(settings)
+                settings.validate(member["environment"])
+                if version_order(details["min_garrison"]) < version_order(settings.MIN_CLIENT):
+                    raise ValueError(f"Environment declarations require min_garrison >= {settings.MIN_CLIENT}")
             validate_key(member['mod_key'])
             if member['mod_key'].casefold() in keys:
                 raise ValueError('Duplicate archive key')
@@ -134,6 +146,8 @@ def inspect_package(path: Path) -> tuple[dict, list[str], tuple[str, bytes] | No
                 actual = hashlib.file_digest(stream, 'sha256').hexdigest()
             if actual != member['sha256']:
                 raise ValueError('Archive hash mismatch')
+        if len(roles) != 1 and set(roles) & {"ui-colors", "player-colors"}:
+            raise ValueError("A palette provider must be the only member")
         if roles.count('map') > 1:
             raise ValueError('A mod can contain at most one map')
         cover = None
