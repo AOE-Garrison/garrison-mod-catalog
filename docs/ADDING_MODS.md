@@ -13,7 +13,7 @@ Starting with Garrison 0.1.24 a member of an ordinary garrison.json may carry an
 }
 ```
 
-A projection request can instead specify a layout basename or a belt_mode basename under projection. The client checks the corresponding cooked scripts and owner. Use the normal Garrison writer and verify the result in the client. A manifest-only change needs a new package version and index generation. The original SGAs may stay byte-identical. No category, executable URL or new feed field is required. Shared weather runtime releases stay outside the playable catalog. Never include a runtime receipt or executable in a mod.
+A projection request can instead specify a layout basename or a belt_mode basename under projection. The client checks the corresponding cooked scripts and owner. Use the normal Garrison writer and verify the result in the client. A manifest-only change needs a new package version and index generation. The original SGAs may stay byte-identical. No category, executable URL or new feed field is required. Shared weather runtime releases stay outside the playable catalog. Garrison controls the download location and verifies the executable files.
 
 Keep scripts/environment_settings.py together with scripts/build_catalog.py when updating the standalone validator. Existing releases without a declaration remain valid.
 

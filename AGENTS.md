@@ -10,4 +10,4 @@ Keep bundle and member keys stable. Use new semantic versions, release tags and 
 
 Shared catalog scripts originate in aoe4-modding-kit/tools/catalog. Carry shared fixes upstream and test the changed boundary. Do not execute mod contents. Never put credentials in URLs, metadata, logs or committed files. Packaging validation does not establish gameplay or multiplayer compatibility.
 
-Keep scripts/environment_settings.py synchronized with the product shared Python validator when copying the catalog builder. Optional environment declarations belong to ZIP members. Keep signed shared components outside the playable feeds.
+Keep scripts/environment_settings.py synchronized with the product shared Python validator when copying the catalog builder. Optional environment declarations belong to ZIP members. Keep shared executable components outside the playable feeds.
