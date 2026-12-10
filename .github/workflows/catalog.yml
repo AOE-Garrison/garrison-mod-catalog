@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['catalog.config.json', 'scripts/build_catalog.py', '.github/workflows/catalog.yml']
+    paths: ['catalog.config.json', 'scripts/build_catalog.py', 'scripts/environment_settings.py', '.github/workflows/catalog.yml']
 permissions:
   contents: write
 concurrency:

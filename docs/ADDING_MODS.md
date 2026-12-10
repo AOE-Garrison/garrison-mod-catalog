@@ -109,3 +109,14 @@ An older catalog entry may appear as a new catalog card after Sync because its c
 Keep IDs and member keys stable for subsequent updates and use a new semantic version and release tag. Removing an ID from the catalog leaves installed copies on the player's computer.
 
 The builder checks packaging and checksums. A successful build does not establish game visuals or multiplayer compatibility. Follow the release's launch instructions and use operator testing for runtime acceptance.
+
+
+## Environment packages
+
+Keep the builder and its sibling `environment_settings.py` together. The
+validator checks the incoming archive directory, reads a bounded plain or
+zlib environment marker and compares it with any package declaration. A
+projection requires its owner UUID and scripts in the same archive. Resolve
+conflicting weather before publication. Environment packages require Garrison
+0.1.24 or later. A settings-only package has no lobby components. Keep the
+shared executable component outside the playable catalog.
