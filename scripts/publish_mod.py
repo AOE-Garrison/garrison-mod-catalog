@@ -30,6 +30,14 @@ def publish(root: Path, package: Path, *, category: str | None = None, run=subpr
     config = read_config(root)
     details, _roles, _cover = inspect_package(package)
     mod_id, version = details['id'], details['version']
+    if (root / 'publishers.json').exists():
+        if __package__:
+            from . import publishers
+        else:
+            import publishers
+        source = publishers.registry(root, config).get(mod_id.lower())
+        if source:
+            raise ValueError(f"{mod_id} is reserved for {source['repository']}. Review its enrollment before uploading.")
     mods = dict(config['mods'])
     listed = next((key for key in mods if key.casefold() == mod_id.casefold()), None)
     if listed is not None:

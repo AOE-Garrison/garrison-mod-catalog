@@ -1,0 +1,72 @@
+name: Check author releases
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: review-author-releases
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      baseline: ${{ steps.base.outputs.baseline }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - id: base
+        run: echo "baseline=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Verify author identities and ZIPs
+        run: python scripts/publishers.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: approved-releases
+          path: approved-releases.json
+          if-no-files-found: error
+          retention-days: 7
+
+  propose:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: approved-releases
+          path: .review
+      - name: Open a review without modifying main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "${{ needs.verify.outputs.baseline }}"
+          if cmp -s approved-releases.json .review/approved-releases.json; then exit 0; fi
+          existing=$(gh pr list --state open --base main --search "in:title Garrison author releases" --json number --jq 'length')
+          if [ "$existing" -gt 0 ]; then
+            echo "Review already open. Run again after it closes."
+            exit 0
+          fi
+          branch="automation/author-releases-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          git switch -c "$branch"
+          cp .review/approved-releases.json approved-releases.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- approved-releases.json
+          git commit -m 'Review selected Garrison author releases'
+          git push origin "HEAD:refs/heads/$branch"
+          gh pr create --draft --base main --head "$branch" --title 'Garrison author releases' --body 'Review the changed pins, identity, distribution rights, ZIP contents and compatibility. Merge only the approved pins. The main catalog workflow verifies them before publishing.'

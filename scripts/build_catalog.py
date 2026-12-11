@@ -85,7 +85,7 @@ def _settings_module():
 settings = _settings_module()
 
 
-def inspect_package(path: Path) -> tuple[dict, list[str], tuple[str, bytes] | None]:
+def inspect_package(path: Path, *, author_package=False) -> tuple[dict, list[str], tuple[str, bytes] | None]:
     """Validate a mod ZIP without extracting it.
 
     Returns the details of its ``garrison.json``, the sorted roles of its
@@ -126,6 +126,7 @@ def inspect_package(path: Path) -> tuple[dict, list[str], tuple[str, bytes] | No
         if details['id'] != key:
             raise ValueError('details.id must equal the bundle key')
         root = PurePosixPath(manifests[0].filename).parent
+        declared = {manifests[0].filename.casefold(), str(root / 'START-HERE.txt').casefold()}
         keys = set()
         roles = []
         if not manifest['members']:
@@ -148,6 +149,7 @@ def inspect_package(path: Path) -> tuple[dict, list[str], tuple[str, bytes] | No
             info = names.get(str(root / relative).casefold())
             if info is None or info.is_dir():
                 raise ValueError('Missing archive')
+            declared.add(info.filename.casefold())
             with archive.open(info) as stream:
                 actual = hashlib.file_digest(stream, 'sha256').hexdigest()
             if actual != member['sha256']:
@@ -170,6 +172,9 @@ def inspect_package(path: Path) -> tuple[dict, list[str], tuple[str, bytes] | No
             if not 0 < info.file_size <= COVER_BYTES:
                 raise ValueError('The cover is empty or exceeds 4 MiB')
             cover = (PurePosixPath(details['cover']).suffix.lower(), archive.read(info))
+            declared.add(info.filename.casefold())
+        if author_package and any(key not in declared and not info.is_dir() for key, info in names.items()):
+            raise ValueError('Unexpected file in author package. Use the ZIP produced by Garrison.')
         return details, sorted(set(roles)), cover
 
 
@@ -394,24 +399,58 @@ def v2_catalog(result: dict) -> dict:
 
 
 def build(root: Path, output: Path, *, branch: str = 'main', github: GitHub | None = None,
-          legacy_output: Path | None = None, v2_output: Path | None = None) -> dict:
+          legacy_output: Path | None = None, v2_output: Path | None = None,
+          discovery_output: Path | None = None, author_factory=None, identify=None) -> dict:
     """Write ``output`` (catalog.json) and ``covers/`` for the releases ``catalog.config.json`` lists."""
     config = read_config(root)
     github = github or GitHub(config['repository'], config.get('private', False))
     if not re.fullmatch(r'[A-Za-z0-9._/-]{1,100}', branch) or '..' in branch:
         raise ValueError('branch must be a plain branch name')
     previous = _previous(output)
+    external = {}
+    if discovery_output or (root / 'publishers.json').exists() or (root / 'approved-releases.json').exists():
+        if __package__:
+            from . import publishers
+        else:
+            import publishers
+        claims = publishers.registry(root, config)
+        external = publishers.approved(root, config)
+        for key, pin in external.items():
+            rule = claims[key.lower()]['mods'][key]
+            config['mods'][key] = pin['version']
+            # Maintain the closed category enum consumed by pre-0.1.26 clients.
+            config.setdefault('categories', {})[key] = 'enhancements' if rule['category'] == 'ui' else rule['category']
+        if len(config['mods']) > 500:
+            raise ValueError('Catalog supports at most 500 entries')
+    else:
+        claims = {}
     mods, keys, covers = [], set(), {}
     for mod_id, version in sorted(config['mods'].items(), key=lambda item: item[0].casefold()):
         tag, asset_name = release_tag(mod_id, version), package_name(mod_id, version)
-        release = github.release(tag)
-        if release.get('draft') or release.get('prerelease'):
-            raise ValueError(f'{tag}: only published stable releases enter this catalog')
-        assets = [a for a in release['assets'] if a['name'] == asset_name]
-        if len(assets) != 1 or not 0 < assets[0]['size'] <= MAX_ZIP:
-            raise ValueError(f'{tag}: missing or oversized release asset {asset_name}')
-        asset = assets[0]
-        url = _asset_url(github, asset)
+        pin = external.get(mod_id)
+        if pin:
+            old = previous.get(mod_id.lower())
+            client = (author_factory or GitHub)(pin['repository'], False)
+            url = f'https://github.com/{client.repository}/releases/download/{tag}/{asset_name}'
+            # A previously accepted snapshot survives an offline author.
+            if (old and old['details']['id'] == mod_id and old['details']['version'] == version
+                    and old['package'] == {'url': url, 'sha256': pin['sha256'], 'size': pin['size']}
+                    and (not old.get('cover') or _cover_file(root, old))):
+                asset = {'size': pin['size'], 'digest': 'sha256:' + pin['sha256']}
+            else:
+                (identify or publishers.identify)(claims[mod_id.lower()])
+                asset = publishers.release(client, mod_id, version)
+                publishers.check_pin(mod_id, asset, pin)
+        else:
+            client = github
+            release = github.release(tag)
+            if release.get('draft') or release.get('prerelease'):
+                raise ValueError(f'{tag}: only published stable releases enter this catalog')
+            assets = [a for a in release['assets'] if a['name'] == asset_name]
+            if len(assets) != 1 or not 0 < assets[0]['size'] <= MAX_ZIP:
+                raise ValueError(f'{tag}: missing or oversized release asset {asset_name}')
+            asset = assets[0]
+            url = _asset_url(github, asset)
         digest = asset.get('digest') or ''
         old = previous.get(mod_id.casefold())
         entry = None
@@ -428,7 +467,12 @@ def build(root: Path, output: Path, *, branch: str = 'main', github: GitHub | No
             else:
                 entry = old
         if entry is None:
-            entry = _download_entry(root, github, branch, mod_id, version, asset, url, digest, covers)
+            entry = _download_entry(root, client, branch, mod_id, version, asset, url, digest, covers,
+                                    cover_host=github, author_package=bool(pin))
+        if not pin and mod_id.lower() in claims:
+            inherited = claims[mod_id.lower()]['mods'][mod_id]['inherit']
+            if inherited['sha256'] != entry['package']['sha256']:
+                raise ValueError(f'{mod_id}: inherited package differs from the accepted catalog')
         if old:
             if version_order(version) < version_order(old['details']['version']):
                 raise ValueError(f'{mod_id}: {version} is older than the listed {old["details"]["version"]}; '
@@ -449,7 +493,7 @@ def build(root: Path, output: Path, *, branch: str = 'main', github: GitHub | No
     result = {'schema': CATALOG_SCHEMA, 'mods': mods}
     encoded = (json.dumps(result, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
     legacy_encoded = (json.dumps(legacy_catalog(result), ensure_ascii=False, indent=2) + '\n').encode('utf-8')
-    destinations = [p.resolve() for p in (output, legacy_output, v2_output) if p is not None]
+    destinations = [p.resolve() for p in (output, legacy_output, v2_output, discovery_output) if p is not None]
     if len(destinations) != len(set(destinations)):
         raise ValueError('Full and compatible catalogs must use different paths')
     if len(encoded) > 2 * 1024**2:
@@ -487,11 +531,13 @@ def build(root: Path, output: Path, *, branch: str = 'main', github: GitHub | No
             os.replace(temporary, v2_output)
         finally:
             temporary.unlink(missing_ok=True)
+    if discovery_output:
+        publishers.write(discovery_output, publishers.discovery(result))
     return result
 
 
 def _download_entry(root: Path, github: GitHub, branch: str, mod_id: str, version: str, asset: dict, url: str,
-                    digest: str, covers: dict) -> dict:
+                    digest: str, covers: dict, *, cover_host=None, author_package=False) -> dict:
     tag = release_tag(mod_id, version)
     with tempfile.TemporaryDirectory(prefix='garrison-catalog-') as temp:
         package = Path(temp) / 'mod.zip'
@@ -502,7 +548,7 @@ def _download_entry(root: Path, github: GitHub, branch: str, mod_id: str, versio
             package_sha = hashlib.file_digest(stream, 'sha256').hexdigest()
         if digest.startswith('sha256:') and digest != 'sha256:' + package_sha:
             raise ValueError(f'{tag}: the download does not match GitHub\'s digest {digest}')
-        details, roles, cover = inspect_package(package)
+        details, roles, cover = inspect_package(package, author_package=author_package)
     if details['id'] != mod_id or details['version'] != version:
         raise ValueError(f'{tag}: its {MANIFEST_NAME} is {details["id"]} {details["version"]}')
     listed = {key: value for key, value in details.items() if key != 'cover'}
@@ -516,7 +562,7 @@ def _download_entry(root: Path, github: GitHub, branch: str, mod_id: str, versio
         if not target.is_file() or target.read_bytes() != content:
             target.write_bytes(content)
         covers[name] = True
-        entry['cover'] = {'url': _cover_url(github, branch, name), 'sha256': sha256(content), 'size': len(content)}
+        entry['cover'] = {'url': _cover_url(cover_host or github, branch, name), 'sha256': sha256(content), 'size': len(content)}
     return entry
 
 
@@ -526,6 +572,7 @@ if __name__ == '__main__':
     parser.add_argument('--output', type=Path, default=Path('catalog.json'))
     parser.add_argument('--legacy-output', type=Path, help='Optional 0.1.7-compatible index; excludes new wire fields')
     parser.add_argument('--v2-output', type=Path, help='Optional 0.1.8/0.1.9-compatible index')
+    parser.add_argument('--discovery-output', type=Path, help='Approved releases for ageServer')
     parser.add_argument('--branch', default='main', help='the branch catalog.json and covers/ are published on')
     args = parser.parse_args()
-    build(args.root, args.output, branch=args.branch, legacy_output=args.legacy_output, v2_output=args.v2_output)
+    build(args.root, args.output, branch=args.branch, legacy_output=args.legacy_output, v2_output=args.v2_output, discovery_output=args.discovery_output)

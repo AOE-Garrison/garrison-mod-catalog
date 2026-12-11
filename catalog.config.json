@@ -1,7 +1,7 @@
 {
   "repository": "AOE-Garrison/garrison-mod-catalog",
   "private": false,
-  "source": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/catalog-v2.json",
+  "source": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/catalog-v3.json",
   "mods": {
     "berbers": "0.1.2",
     "brass_birmingham_p0": "0.0.43-mp16.1",

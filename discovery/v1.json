@@ -1,0 +1,203 @@
+{
+  "schema": "garrison.discovery/v1",
+  "mods": [
+    {
+      "id": "berbers",
+      "version": "0.1.2",
+      "name": "Berbers",
+      "summary": "The Berber Dynasties: tribal alliances, desert warriors and trade.",
+      "min_garrison": "0.1.21",
+      "roles": [
+        "civilization"
+      ],
+      "package_size": 625035047,
+      "package_sha256": "641b47c131ca74e31a9b2965c4df9afd30c0e97b0f71cfe717b96e0a5455ea25",
+      "card_url": "garrison://install/berbers"
+    },
+    {
+      "id": "brass_birmingham_p0",
+      "version": "0.0.43-mp16.1",
+      "name": "Brass: Birmingham",
+      "summary": "An economic strategy board game for 1–4 players. Play solo or with friends and add AI opponents if you like.",
+      "min_garrison": "0.1.14",
+      "roles": [
+        "tuning"
+      ],
+      "package_size": 294792288,
+      "package_sha256": "323f24312d8666c9f611c3166f42e40e14cf9b842076b79ade353c5df73eec85",
+      "card_url": "garrison://install/brass_birmingham_p0"
+    },
+    {
+      "id": "football_45_bundle",
+      "version": "0.9.3",
+      "name": "OverFootball",
+      "summary": "Stadium football with lobby teams and individual player control.",
+      "min_garrison": "0.1.18",
+      "roles": [
+        "map",
+        "tuning"
+      ],
+      "package_size": 269461170,
+      "package_sha256": "2e3af5700e1a15cf024680b08a8b1eeacf96b9c638a941c8453f0467fc03b928",
+      "card_url": "garrison://install/football_45_bundle"
+    },
+    {
+      "id": "for_the_gods_archipelago",
+      "version": "0.3.6",
+      "name": "For the Gods",
+      "summary": "A turn-based board game for 1–4 players. Sail the Aegean and build temples to claim the islands.",
+      "min_garrison": "0.1.20",
+      "roles": [
+        "tuning"
+      ],
+      "package_size": 37348940,
+      "package_sha256": "1b540e0edcb4b19a7b5f6939d886a2b9e9aa9781373eff26d820961828690bf0",
+      "card_url": "garrison://install/for_the_gods_archipelago"
+    },
+    {
+      "id": "game_enchancements_r06",
+      "version": "0.0.28",
+      "name": "Game Enhancements+ (GE+)",
+      "summary": "Bring battles to life with blood effects, impact-driven ragdolls and persistent battlefield remains.",
+      "min_garrison": "0.1.9",
+      "roles": [
+        "tuning"
+      ],
+      "package_size": 3618153,
+      "package_sha256": "cd63f4fe5cabf1b9fbe2c0d599015e0d8b9ad0c67ffc1226ab0582c6dd841d9c",
+      "card_url": "garrison://install/game_enchancements_r06"
+    },
+    {
+      "id": "halloween_research_combat_02",
+      "version": "0.23.0-rc.13",
+      "name": "Zombie Plague",
+      "summary": "A zombie survival mod. Choose from five classes, fight through the hordes, recover the relic from a ruined cathedral, and escape by ship.",
+      "min_garrison": "0.1.7",
+      "roles": [
+        "tuning"
+      ],
+      "package_size": 238770468,
+      "package_sha256": "560693177eefac5b81b263922eef951bcdabe41caa1e1415fcf01fe5f51a19a2",
+      "card_url": "garrison://install/halloween_research_combat_02"
+    },
+    {
+      "id": "modding_showcase_full",
+      "version": "0.1.2",
+      "name": "Modding Showcase",
+      "summary": "Build a Cow House near your Town Center and train three showcase units for free.",
+      "min_garrison": "0.1.18",
+      "roles": [
+        "map",
+        "tuning"
+      ],
+      "package_size": 81150936,
+      "package_sha256": "c3e5eb8c32c69a325453c0ee14c33bc7d30b58af0e79a26d91fe2ac40e6dfcb1",
+      "card_url": "garrison://install/modding_showcase_full"
+    },
+    {
+      "id": "persians_independent",
+      "version": "0.1.0",
+      "name": "Persians",
+      "summary": "Iranian dynasties, Divans and trade shape the Persian economy and army.",
+      "min_garrison": "0.1.8",
+      "roles": [
+        "civilization"
+      ],
+      "package_size": 261415373,
+      "package_sha256": "1dea196fb58b43a2c5d9d469e2e21201171ad95ef513709c9e424d3ce6af6282",
+      "card_url": "garrison://install/persians_independent"
+    },
+    {
+      "id": "player_colors",
+      "version": "0.1.0",
+      "name": "In-game player colors",
+      "summary": "Choose your own colors for you, your allies and your opponents.",
+      "min_garrison": "0.1.10",
+      "roles": [
+        "player-colors"
+      ],
+      "package_size": 2118,
+      "package_sha256": "4966651b9d4a16c9310566b2e412c9d524f3f7ddc53bba48af8f2da0e163e9ea",
+      "card_url": "garrison://install/player_colors"
+    },
+    {
+      "id": "ram_napkin_race",
+      "version": "0.9.11",
+      "name": "Ram Napkin Race",
+      "summary": "Drive colourful rams across a rolling road-carpet arena.",
+      "min_garrison": "0.1.0",
+      "roles": [
+        "map",
+        "tuning"
+      ],
+      "package_size": 5451452,
+      "package_sha256": "8dd2c8ba7fd49b25a2d4fd6278a61136b1b8408bf9d6612f8981b747f980e8b2",
+      "card_url": "garrison://install/ram_napkin_race"
+    },
+    {
+      "id": "santa_level_1_movement_lab",
+      "version": "0.1.0-rc.14",
+      "name": "Santa Claus in Trouble",
+      "summary": "Help Santa collect presents across ten festive platforming levels with double jumps and moving platforms.",
+      "min_garrison": "0.1.7",
+      "roles": [
+        "tuning"
+      ],
+      "package_size": 86101468,
+      "package_sha256": "422587ee742fbd247dca6eca7095f28adb544906edf3fd37522ce695024f3568",
+      "card_url": "garrison://install/santa_level_1_movement_lab"
+    },
+    {
+      "id": "spherical_world",
+      "version": "0.1.3",
+      "name": "Spherical World",
+      "summary": "Turn any square generated map into a globe with a rotating minimap.",
+      "min_garrison": "0.1.24",
+      "roles": [
+        "map"
+      ],
+      "package_size": 2314041,
+      "package_sha256": "e5398c3f033b5316f705550fbd78d7ce7c41f47d5fb79c0965cb84a0f4510a4c",
+      "card_url": "garrison://install/spherical_world"
+    },
+    {
+      "id": "ui_colors",
+      "version": "0.1.1",
+      "name": "In-game UI Colors",
+      "summary": "Change the interface palette.",
+      "min_garrison": "0.1.9",
+      "roles": [
+        "ui-colors"
+      ],
+      "package_size": 3692380,
+      "package_sha256": "0397fa1eda0ac04e5e9438d20df5a8dbd0136076b33addf8f408c26aaea046ac",
+      "card_url": "garrison://install/ui_colors"
+    },
+    {
+      "id": "ultimate_skies",
+      "version": "0.1.3",
+      "name": "Ultimate Skies",
+      "summary": "Dynamic seasons, weather and lighting, custom forests, snow and ice.",
+      "min_garrison": "0.1.24",
+      "roles": [
+        "tuning"
+      ],
+      "package_size": 22560342,
+      "package_sha256": "0c16cae4d7e4485fd6084856d39514fbd7c6c002a56aea9202446fce6cce8b05",
+      "card_url": "garrison://install/ultimate_skies"
+    },
+    {
+      "id": "vietnamese_independent",
+      "version": "0.1.0",
+      "name": "Vietnamese",
+      "summary": "Wear down enemies with light infantry, traps and poisoned arrows, secure the map through Hideouts and tunnels, then field powerful gunpowder units.",
+      "min_garrison": "0.1.8",
+      "roles": [
+        "civilization"
+      ],
+      "package_size": 228737665,
+      "package_sha256": "fb20784415e4c59800978af766a8df077d9a458bffffb9d08701cb465f1eab6a",
+      "card_url": "garrison://install/vietnamese_independent"
+    }
+  ]
+}

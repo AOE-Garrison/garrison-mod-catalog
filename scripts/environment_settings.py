@@ -6,7 +6,8 @@ import uuid
 import zlib
 from typing import NamedTuple
 
-MIN_CLIENT = "0.1.24"
+MIN_CLIENT = "0.1.24"  # Earliest reader of existing environment declarations.
+MATCH_CLIENT = "0.1.25"  # New weather packages require per-match activation.
 FIELDS = {
     "system_enabled": bool, "seasonal_surfaces": bool, "calendar_snowfall": bool,
     "ground_mist": (0, 1), "water_ice": (0, 1),
@@ -220,14 +221,20 @@ class Plan:
     """One package's effective settings, checked at both distribution boundaries."""
 
     def __init__(self):
-        self.weather = None
+        self.weather = {}
         self.projection = None
         self.settings_only = set()
         self.embedded = {}
 
     @property
     def required(self):
-        return self.weather is not None or self.projection is not None
+        return bool(self.weather) or self.projection is not None
+
+    def minimum_client(self, pending=None):
+        """Include map settings when previewing before a separate map is cooked."""
+        if self.weather or any("weather" in value for value in (pending or {}).values()):
+            return MATCH_CLIENT
+        return MIN_CLIENT if self.required or pending else None
 
     def add(self, key, facts, declaration=None):
         owner, scripts, marker, only = facts
@@ -244,10 +251,8 @@ class Plan:
             raise ValueError(f"{key}: environment settings require an AoE IV v11 SGA")
         validate(declaration)
         if "weather" in declaration:
-            weather = controls(declaration["weather"])
-            if self.weather is not None and weather != self.weather:
-                raise ValueError(f"{key}: conflicting startup weather across archives")
-            self.weather = weather
+            # Different members can be selected in different matches.
+            self.weather[key] = controls(declaration["weather"])
         if "projection" in declaration:
             try:
                 uuid.UUID(owner)

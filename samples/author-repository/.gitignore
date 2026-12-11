@@ -1,0 +1,9 @@
+*.zip
+*.sga
+*.blend*
+*.exe
+*.dll
+__pycache__/
+.env
+dist/
+build/
