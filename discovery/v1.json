@@ -43,15 +43,15 @@
     },
     {
       "id": "for_the_gods_archipelago",
-      "version": "0.3.6",
+      "version": "0.3.7",
       "name": "For the Gods",
       "summary": "A turn-based board game for 1–4 players. Sail the Aegean and build temples to claim the islands.",
       "min_garrison": "0.1.20",
       "roles": [
         "tuning"
       ],
-      "package_size": 37348940,
-      "package_sha256": "1b540e0edcb4b19a7b5f6939d886a2b9e9aa9781373eff26d820961828690bf0",
+      "package_size": 37400472,
+      "package_sha256": "0ede483a0fdafc17f82184d6023f124d4075f0c96aab3aec62a5d63cd6bc637c",
       "card_url": "garrison://install/for_the_gods_archipelago"
     },
     {

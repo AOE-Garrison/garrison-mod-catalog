@@ -114,26 +114,26 @@
       "details": {
         "id": "for_the_gods_archipelago",
         "name": "For the Gods",
-        "version": "0.3.6",
+        "version": "0.3.7",
         "summary": "A turn-based board game for 1–4 players. Sail the Aegean and build temples to claim the islands.",
-        "description": "In a Standard Skirmish lobby, select “For the Gods Archipelago” as both the Crafted Map and the Tuning Pack. For solo play, add at least one AI opponent.",
+        "description": "1. Enable For the Gods in Garrison and press Play.\n2. Create a Standard Skirmish lobby.\n3. Choose For the Gods Archipelago under Crafted Map.\n4. Choose For the Gods Archipelago under Tuning Pack.\n\nPlaying solo? Add at least one AI opponent before starting.",
         "author": "overbait",
-        "updated": "2026-12-02",
+        "updated": "2026-12-12",
         "min_garrison": "0.1.20",
         "content_types": [
           "map",
           "tuning-pack"
         ],
-        "changelog": "Darkened the sea mist behind the columns on the cover."
+        "changelog": "Clarified the two lobby selections and solo setup. The game files and cover are unchanged."
       },
       "bundle_key": "for_the_gods_archipelago",
       "roles": [
         "tuning"
       ],
       "package": {
-        "url": "https://github.com/AOE-Garrison/garrison-mod-catalog/releases/download/for_the_gods_archipelago-v0.3.6/for_the_gods_archipelago-0.3.6.zip",
-        "sha256": "1b540e0edcb4b19a7b5f6939d886a2b9e9aa9781373eff26d820961828690bf0",
-        "size": 37348940
+        "url": "https://github.com/overbait/garrison-mods/releases/download/for_the_gods_archipelago-v0.3.7/for_the_gods_archipelago-0.3.7.zip",
+        "sha256": "0ede483a0fdafc17f82184d6023f124d4075f0c96aab3aec62a5d63cd6bc637c",
+        "size": 37400472
       },
       "cover": {
         "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/dafe0d9c2fb69f422b2815ed53efc699a77d7aae1b6e53061beb5cff2866c00c.jpg",

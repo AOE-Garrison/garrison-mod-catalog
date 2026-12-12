@@ -1,4 +1,21 @@
 {
   "schema": "garrison.approved/v1",
-  "mods": {}
+  "mods": {
+    "for_the_gods_archipelago": {
+      "repository": "overbait/garrison-mods",
+      "repository_id": 1493296071,
+      "owner_id": 212642552,
+      "version": "0.3.7",
+      "selection_commit": "987b4599e8a0612c55b41ca026b38e54d306123f",
+      "tags": [
+        "board-game",
+        "turn-based",
+        "solo",
+        "multiplayer"
+      ],
+      "sha256": "0ede483a0fdafc17f82184d6023f124d4075f0c96aab3aec62a5d63cd6bc637c",
+      "size": 37400472,
+      "asset_id": 867884904
+    }
+  }
 }
