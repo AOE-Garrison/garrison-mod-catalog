@@ -5,17 +5,17 @@
       "repository": "overbait/garrison-mods",
       "repository_id": 1493296071,
       "owner_id": 212642552,
-      "version": "0.3.7",
-      "selection_commit": "987b4599e8a0612c55b41ca026b38e54d306123f",
+      "version": "0.3.8",
+      "selection_commit": "3b1a3092bc070244915f57d24f63056dfcf48290",
       "tags": [
         "board-game",
         "turn-based",
         "solo",
         "multiplayer"
       ],
-      "sha256": "0ede483a0fdafc17f82184d6023f124d4075f0c96aab3aec62a5d63cd6bc637c",
-      "size": 37400472,
-      "asset_id": 867884904
+      "sha256": "dcf10a25e4d197ce68e8cceec5e18805809e1ab795d89932f740c914dc2add46",
+      "size": 37400738,
+      "asset_id": 868068014
     }
   }
 }
