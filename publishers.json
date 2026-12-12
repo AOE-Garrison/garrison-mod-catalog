@@ -5,7 +5,8 @@
       "repository": "overbait/garrison-mods",
       "repository_id": 1493296071,
       "owner_id": 212642552,
-      "active": false,
+      "active": true,
+      "verified_by": "overbait",
       "mods": {
         "brass_birmingham_p0": {
           "category": "games-scenarios",

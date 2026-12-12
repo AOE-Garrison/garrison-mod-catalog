@@ -3,70 +3,102 @@ on:
   schedule:
     - cron: '17 */6 * * *'
   workflow_dispatch:
+    inputs:
+      approval:
+        description: 'Admin only. Paste one approval code from a previous review, or leave empty to scan.'
+        required: false
+        type: string
 permissions:
   contents: read
 concurrency:
-  group: review-author-releases
+  group: catalog-publish
   cancel-in-progress: false
+
 jobs:
   verify:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     outputs:
-      baseline: ${{ steps.base.outputs.baseline }}
+      selected: ${{ steps.review.outputs.selected }}
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
           persist-credentials: false
-      - id: base
-        run: echo "baseline=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.13'
-      - name: Verify author identities and ZIPs
-        run: python scripts/publishers.py
+      - name: Require a catalog administrator for approvals
+        if: inputs.approval != ''
         env:
           GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$GITHUB_EVENT_NAME" = workflow_dispatch
+          test "$GITHUB_ACTOR" = "$GITHUB_TRIGGERING_ACTOR"
+          role=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$GITHUB_ACTOR/permission" --jq .permission)
+          test "$role" = admin || { echo "A catalog administrator must approve this release."; exit 1; }
+      - name: Verify author identities and release ZIPs
+        id: review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GARRISON_APPROVAL: ${{ inputs.approval }}
+        run: python scripts/publishers.py
+      - name: Build all feeds before publishing
+        if: steps.review.outputs.selected != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          python scripts/build_catalog.py --branch main --output catalog-v3.json --v2-output catalog-v2.json --legacy-output catalog.json --discovery-output discovery/v1.json
+          git add -- approved-releases.json catalog-v3.json catalog-v2.json catalog.json discovery/v1.json covers/
+          git diff --cached --binary > "$RUNNER_TEMP/release.patch"
+          test -s "$RUNNER_TEMP/release.patch"
       - uses: actions/upload-artifact@v4
+        if: steps.review.outputs.selected != ''
         with:
-          name: approved-releases
-          path: approved-releases.json
+          name: reviewed-catalog
+          path: ${{ runner.temp }}/release.patch
           if-no-files-found: error
           retention-days: 7
 
-  propose:
+  publish:
     needs: verify
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.approval != '' && needs.verify.outputs.selected != ''
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      pull-requests: write
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
       - uses: actions/download-artifact@v4
         with:
-          name: approved-releases
-          path: .review
-      - name: Open a review without modifying main
+          name: reviewed-catalog
+          path: ${{ runner.temp }}/review
+      - name: Publish one approved release on the reviewed base
         env:
-          GH_TOKEN: ${{ github.token }}
+          SELECTED: ${{ needs.verify.outputs.selected }}
         run: |
           set -euo pipefail
-          test "$(git rev-parse HEAD)" = "${{ needs.verify.outputs.baseline }}"
-          if cmp -s approved-releases.json .review/approved-releases.json; then exit 0; fi
-          existing=$(gh pr list --state open --base main --search "in:title Garrison author releases" --json number --jq 'length')
-          if [ "$existing" -gt 0 ]; then
-            echo "Review already open. Run again after it closes."
-            exit 0
-          fi
-          branch="automation/author-releases-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          git switch -c "$branch"
-          cp .review/approved-releases.json approved-releases.json
+          test "$GITHUB_ACTOR" = "$GITHUB_TRIGGERING_ACTOR"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA" || { echo "Catalog changed. Run a fresh review."; exit 1; }
+          git apply --index "$RUNNER_TEMP/review/release.patch"
+          python - <<'PY'
+          import json, os, re, subprocess
+          paths = subprocess.check_output(["git", "diff", "--cached", "--name-only", "-z"]).decode().split("\0")[:-1]
+          expected = {"approved-releases.json", "catalog.json", "catalog-v2.json", "catalog-v3.json", "discovery/v1.json"}
+          if any(p not in expected and not re.fullmatch(r"covers/[a-f0-9]{64}\.(jpg|png|webp)", p) for p in paths):
+              raise SystemExit("Unexpected publication file")
+          old = json.loads(subprocess.check_output(["git", "show", "HEAD:approved-releases.json"]))["mods"]
+          new = json.load(open("approved-releases.json", encoding="utf-8"))["mods"]
+          selected = os.environ["SELECTED"]
+          changes = {key for key in old.keys() | new.keys() if old.get(key) != new.get(key)}
+          if changes != {selected} or selected not in new or "catalog-v3.json" not in paths:
+              raise SystemExit("Expected one approved release and a new player index")
+          PY
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -- approved-releases.json
-          git commit -m 'Review selected Garrison author releases'
-          git push origin "HEAD:refs/heads/$branch"
-          gh pr create --draft --base main --head "$branch" --title 'Garrison author releases' --body 'Review the changed pins, identity, distribution rights, ZIP contents and compatibility. Merge only the approved pins. The main catalog workflow verifies them before publishing.'
+          git commit -m "Approve $SELECTED by @$GITHUB_ACTOR" -m "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          git push origin HEAD:main
+          echo "Published **$SELECTED** by @$GITHUB_ACTOR at $(git rev-parse HEAD)." >> "$GITHUB_STEP_SUMMARY"

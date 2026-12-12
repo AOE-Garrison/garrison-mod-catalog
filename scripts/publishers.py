@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -43,7 +44,9 @@ def registry(root, config):
     claims, names, ids = {}, set(), set()
     central = {key.lower(): key for key in config["mods"]}
     for repo in data["publishers"]:
-        if (set(repo) != {"repository", "repository_id", "owner_id", "active", "mods"}
+        if (set(repo) - {"verified_by"} != {"repository", "repository_id", "owner_id", "active", "mods"}
+                or ((repo.get("active") or "verified_by" in repo) and
+                    not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9-]{0,38}", repo.get("verified_by", "")))
                 or not _positive(repo["repository_id"]) or not _positive(repo["owner_id"])
                 or not re.fullmatch(r"[a-zA-Z0-9-]+/[a-zA-Z0-9_-][a-zA-Z0-9_.-]*", repo["repository"])
                 or type(repo["active"]) is not bool or not isinstance(repo["mods"], dict)
@@ -153,12 +156,13 @@ def check_pin(key, asset, pin):
         raise ValueError(f"{key}: asset replaced or digest unavailable")
 
 
-def propose(root, *, fetch=api, factory=catalog.GitHub):
+def scan(root, *, fetch=api, factory=catalog.GitHub):
+    """Fetch and verify candidates. Never change approved data here."""
     config = catalog.read_config(root)
     claims = registry(root, config)
     accepted = approved(root, config)
     previous = catalog._previous(root / "catalog-v3.json")
-    changes, failures = [], []
+    changes, failures = {}, []
     for repo in {r["repository_id"]: r for r in claims.values() if r["active"]}.values():
         try:
             commit, selected = selection(repo, fetch)
@@ -190,13 +194,66 @@ def propose(root, *, fetch=api, factory=catalog.GitHub):
                 with tempfile.TemporaryDirectory() as work:
                     catalog._download_entry(Path(work), client, "main", key, pin["version"], asset,
                                             asset["browser_download_url"], asset["digest"], {}, author_package=True)
-                accepted[key] = candidate
-                changes.append(key)
+                changes[key] = candidate
             except (ValueError, KeyError, TypeError, OSError, RuntimeError, EOFError, catalog.zipfile.BadZipFile) as exc:
                 failures.append(f"{key}: {exc}")
-    if changes:
-        write(root / LOCK, {"schema": "garrison.approved/v1", "mods": dict(sorted(accepted.items()))})
     return changes, failures
+
+
+def _stage(root, changes):
+    if changes:
+        accepted = approved(root, catalog.read_config(root))
+        accepted.update(changes)
+        write(root / LOCK, {"schema": "garrison.approved/v1", "mods": dict(sorted(accepted.items()))})
+
+
+def propose(root, *, fetch=api, factory=catalog.GitHub):
+    """Stage verified changes for offline review in a disposable checkout."""
+    changes, failures = scan(root, fetch=fetch, factory=factory)
+    _stage(root, changes)
+    return list(changes), failures
+
+
+def ticket(key, pin, repo):
+    """Bind one approval to an ID, enrollment, immutable release and selection commit."""
+    payload = {"id": key, "pin": pin, "verified_by": repo["verified_by"], "rule": repo["mods"][key]}
+    encoded = json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+    return hashlib.sha256(encoded).hexdigest()
+
+
+def review(root, approval="", *, fetch=api, factory=catalog.GitHub):
+    if approval and not re.fullmatch("[a-f0-9]{64}", approval):
+        raise ValueError("Paste the full approval code from the read-only review")
+    claims = registry(root, catalog.read_config(root))
+    changes, errors = scan(root, fetch=fetch, factory=factory)
+    lines = ["## Garrison release review", "",
+             "Review the package, distribution rights, card and compatibility before approval.",
+             "Run this workflow again on main with the code for one release. Leave it empty to check only.", ""]
+    chosen = None
+    for key, pin in changes.items():
+        repo = claims[key.lower()]
+        code = ticket(key, pin, repo)
+        name, version = pin["repository"], pin["version"]
+        url = "https://github.com/" + name
+        release_url = url + "/releases/tag/" + catalog.release_tag(key, version)
+        selection_url = url + "/blob/" + pin["selection_commit"] + "/" + publisher.NAME
+        lines += [f"### {key} {version}", "",
+                  f"Verified publisher [{name}]({url}) · enrolled by {repo['verified_by']}",
+                  f" · [selection]({selection_url}) · [release]({release_url})", "",
+                  f"Category `{repo['mods'][key]['category']}` · {pin['size']} bytes · asset `{pin['asset_id']}`", "",
+                  f"ZIP SHA-256 `{pin['sha256']}`", "", f"Approval code `{code}`", ""]
+        if code == approval:
+            chosen = key
+    if not changes:
+        lines.append("No new verified release candidates.")
+    if errors:
+        lines.append(f"{len(errors)} rejected offers or failed sources. See the verification log.")
+    if approval:
+        if not chosen:
+            raise ValueError("Candidate changed, unavailable or already approved. Run a fresh review.")
+        _stage(root, {chosen: changes[chosen]})
+        lines += ["", f"Selected only `{chosen}`. Check the publication job for the final result."]
+    return chosen, "\n".join(lines) + "\n", errors
 
 
 def write(path, data):
@@ -223,9 +280,15 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path("."))
     args = parser.parse_args()
-    updated, errors = propose(args.root)
-    print("Validated proposals:", ", ".join(updated) or "none")
+    chosen, report, errors = review(args.root, os.environ.get("GARRISON_APPROVAL", ""))
+    print(report)
+    if os.getenv("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+            summary.write(report)
+    if chosen and os.getenv("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as output:
+            output.write(f"selected={chosen}\n")
     for message in errors:
         print("Skipped", message.replace("\n", " ")[:300])
-    if errors and not updated:
+    if errors and not chosen:
         raise SystemExit(1)

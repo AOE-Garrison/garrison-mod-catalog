@@ -4,6 +4,10 @@ Public mod catalog for Garrison. Players can browse and download without a GitHu
 
 Each release ZIP contains `garrison.json`, its referenced archives and an optional cover beside the manifest. The manifest supplies release details. `catalog.config.json` selects the version and browsing category for each mod ID; `catalog.json` and `covers/` are generated.
 
+## Verified publishers
+
+[overbait/garrison-mods](https://github.com/overbait/garrison-mods) is enrolled for the twelve IDs in the [catalog registry](publishers.json). The registry records permission to offer releases. Each new version needs its own [catalog approval](approved-releases.json). Existing central ZIPs remain available under their original versions.
+
 ## Offer a release from an author repository
 
 Keep the regular catalog selected in Garrison. Authors can distribute new versions from public GitHub Releases. An author may keep their development sources private. See the [review and enrollment guide](AUTHOR_REPOSITORIES.md) before publishing. The three existing independent civilizations remain centrally hosted.

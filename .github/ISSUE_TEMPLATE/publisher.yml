@@ -1,0 +1,37 @@
+name: Register a publisher or another mod
+description: Request a review of a public Garrison release repository and specific mod IDs.
+title: "Publisher request — "
+body:
+  - type: markdown
+    attributes:
+      value: This request is public. Do not include credentials, private source files or game assets.
+  - type: input
+    id: repository
+    attributes:
+      label: Public GitHub repository
+      placeholder: owner/repository
+      description: Include garrison-publish.json on the default branch.
+    validations:
+      required: true
+  - type: textarea
+    id: mods
+    attributes:
+      label: Mod IDs and categories
+      description: One per line. Include the current catalog ID for any transfer.
+      placeholder: river_crossing — maps
+    validations:
+      required: true
+  - type: textarea
+    id: distribution
+    attributes:
+      label: Maintainer role, credits and distribution permission
+      description: Explain your role, who owns the content, permissions and how to verify the release.
+    validations:
+      required: true
+  - type: checkboxes
+    id: agreement
+    attributes:
+      label: Release policy
+      options:
+        - label: I control this distribution repository and will keep published versions immutable.
+          required: true
