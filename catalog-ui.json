@@ -1,4 +1,50 @@
 {
   "schema": "garrison.ui-catalog/v1",
-  "mods": []
+  "mods": [
+    {
+      "details": {
+        "id": "taunt_wheel",
+        "name": "Taunt Wheel",
+        "author": "overbait",
+        "version": "0.4.0",
+        "updated": "2026-12-12",
+        "min_garrison": "0.1.26",
+        "summary": "Choose from 134 taunts on a radial menu for Team or All chat.",
+        "description": "Enable the wheel and keep Garrison open. Launch AoE IV from Steam. Only you need the wheel.\n\nClick Wheel key and press one free key or Mouse 3, 4 or 5. Esc cancels. Enter stays with chat. Game bindings still apply.\n\nPress the key to open or cancel. Select Team or All, hover a category and click a phrase once.\n\nPrivate Custom or Skirmish (All only). English HUD at 2560 × 1440.",
+        "changelog": "Install on the sender's PC. Pick a shortcut directly on the card."
+      },
+      "bundle_key": "taunt_wheel",
+      "roles": [
+        "ui"
+      ],
+      "package": {
+        "url": "https://github.com/overbait/garrison-mods/releases/download/taunt_wheel-v0.4.0/taunt_wheel-0.4.0.zip",
+        "sha256": "46fe5de2cfa854d8b14f2c1440f31684d0295537bfb030c92318f8ba887b3ba2",
+        "size": 4222179
+      },
+      "ui_files": {
+        "ui-offer.json": {
+          "sha256": "e1f6222206deb0fc5a80d2c83767ade329026a51dedd77cf5fcfadb91211e809",
+          "size": 1417,
+          "asset_id": 875720088
+        },
+        "ui-host.exe": {
+          "sha256": "b596e1b2746d030c3619eef42317fd2d61b4cc9a1de04a2c0de4496b45968208",
+          "size": 260608,
+          "asset_id": 875720095
+        },
+        "cover.png": {
+          "sha256": "526f87357ffa316febc693a1a4943700f37b55a387cda67bd6846f4e6b9e94b1",
+          "size": 202559,
+          "asset_id": 875720089
+        }
+      },
+      "cover": {
+        "url": "https://github.com/overbait/garrison-mods/releases/download/taunt_wheel-v0.4.0/cover.png",
+        "size": 202559,
+        "sha256": "526f87357ffa316febc693a1a4943700f37b55a387cda67bd6846f4e6b9e94b1"
+      },
+      "category": "ui"
+    }
+  ]
 }

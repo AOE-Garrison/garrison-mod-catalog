@@ -16,6 +16,36 @@
       "sha256": "dcf10a25e4d197ce68e8cceec5e18805809e1ab795d89932f740c914dc2add46",
       "size": 37400738,
       "asset_id": 868068014
+    },
+    "taunt_wheel": {
+      "repository": "overbait/garrison-mods",
+      "repository_id": 1493296071,
+      "owner_id": 212642552,
+      "version": "0.4.0",
+      "selection_commit": "4d30020a6a01fd40886168fda03425c991d9803d",
+      "tags": [
+        "ui"
+      ],
+      "sha256": "46fe5de2cfa854d8b14f2c1440f31684d0295537bfb030c92318f8ba887b3ba2",
+      "size": 4222179,
+      "asset_id": 875720083,
+      "ui_files": {
+        "ui-offer.json": {
+          "sha256": "e1f6222206deb0fc5a80d2c83767ade329026a51dedd77cf5fcfadb91211e809",
+          "size": 1417,
+          "asset_id": 875720088
+        },
+        "ui-host.exe": {
+          "sha256": "b596e1b2746d030c3619eef42317fd2d61b4cc9a1de04a2c0de4496b45968208",
+          "size": 260608,
+          "asset_id": 875720095
+        },
+        "cover.png": {
+          "sha256": "526f87357ffa316febc693a1a4943700f37b55a387cda67bd6846f4e6b9e94b1",
+          "size": 202559,
+          "asset_id": 875720089
+        }
+      }
     }
   }
 }
