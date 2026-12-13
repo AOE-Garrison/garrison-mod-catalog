@@ -440,16 +440,16 @@
       "details": {
         "id": "ultimate_skies",
         "name": "Ultimate Skies",
-        "version": "0.1.3",
-        "updated": "2026-12-10",
-        "min_garrison": "0.1.24",
+        "version": "0.1.4",
+        "updated": "2026-12-13",
+        "min_garrison": "0.1.27",
         "summary": "Dynamic seasons, weather and lighting, custom forests, snow and ice.",
         "content_types": [
           "game-mode",
           "tuning-pack"
         ],
         "description": "• Dynamic seasons\n• Dynamic weather and cloud cover\n• Adjustable time of day and lighting\n• Custom forests with seasonal foliage\n• Snow and ice cover\n\nChoose a generated map. Set both Game Mode and Tuning Pack to Ultimate Skies.\n\nPress F7 to adjust time and weather. The clock beside the minimap shows loading progress.\n\nShared weather settings are experimental and require separate two-PC configuration. A guest crash was observed on Intel UHD Graphics 620.\n\nCredits\n\nThe sky and atmospheric scattering use code adapted from Sébastien Hillaire’s SkyAtmosphere implementation (© 2020 Epic Games, Inc., MIT License).\nhttps://github.com/sebh/UnrealEngineSkyAtmosphere\n\nThe renderer uses ReShade by Patrick Mours (BSD-3-Clause) and RenoDX by Carlos Lopez Jr. (MIT). Garrison uses Microsoft’s DirectX Shader Compiler to build terrain shaders locally.\n\nGarrison includes the full license texts and third-party notices.",
-        "changelog": "Requires Garrison 0.1.24. The package now declares its winter weather settings. Game content is unchanged.",
+        "changelog": "Updated the forest data for seasonal foliage. Requires Garrison 0.1.27 for the matching autumn crowns and weather renderer. Update Garrison first, then update Ultimate Skies in Catalog.",
         "author": "overbait"
       },
       "bundle_key": "ultimate_skies",
@@ -457,9 +457,9 @@
         "tuning"
       ],
       "package": {
-        "url": "https://github.com/AOE-Garrison/garrison-mod-catalog/releases/download/ultimate_skies-v0.1.3/ultimate_skies-0.1.3.zip",
-        "sha256": "0c16cae4d7e4485fd6084856d39514fbd7c6c002a56aea9202446fce6cce8b05",
-        "size": 22560342
+        "url": "https://github.com/overbait/garrison-mods/releases/download/ultimate_skies-v0.1.4/ultimate_skies-0.1.4.zip",
+        "sha256": "3a3a2330d9d414493a75ae38b28b31692e294bb5b2ea97102fc8d44ca286a2dc",
+        "size": 23106873
       },
       "cover": {
         "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/2ea90dc2fd7fd29392c89117cd824f0487fffa6639a3b2950767d8961740b6f0.png",
