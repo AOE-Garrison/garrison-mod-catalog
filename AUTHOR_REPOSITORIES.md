@@ -26,3 +26,9 @@ Only the catalog maintainers edit the registry. Confirm the request with someone
 4. The read-only job builds all feeds before the separate publish job commits one approval and its indexes together. A concurrent change to main requires another run. See [approved releases](approved-releases.json) and the corresponding commit for the administrator and run ID. In Garrison, sync the default catalog, check the card and test both update and clean install.
 
 For a local read-only review run `python scripts/publishers.py`. The process does not import author code. An offline author may prevent a new download but does not erase the last approved entry. Fix a bad release with a higher version or withdraw it through an explicit catalog change that reserves the ID and prevents fallback to older versions.
+
+## Desktop UI releases
+
+Enroll the ID under `ui`. An author offers an immutable `garrison.local-ui/v1` ZIP and three sibling assets on the same release. The offer binds the original manifest, package hash and host hash. The cover must match the one inside the ZIP. Keep all four files together for Publisher or `scripts/author_release.py`.
+
+Review the rights and provenance of all four files. The scanner validates the files as data and binds their asset IDs, sizes and digests to the review ticket. Approval updates `catalog-ui.json` separately from the SGA feeds. No provider, mod archive or UI cover goes into this checkout. Only a separate Garrison application approval can authorize that exact offer for installation and execution. Changed files require a new version and a new review.

@@ -72,6 +72,9 @@ def safe_name(name: str) -> PurePosixPath:
 
 
 def _settings_module():
+    if __package__ == "tools.catalog":
+        from src.core import environment_settings
+        return environment_settings
     # The standalone catalog carries the same module beside this script.
     module = Path(__file__).resolve().with_name("environment_settings.py")
     if not module.is_file():
@@ -83,6 +86,12 @@ def _settings_module():
 
 
 settings = _settings_module()
+if __package__ == "tools.catalog":
+    from . import ui_package as ui
+else:
+    _spec = importlib.util.spec_from_file_location("ui_package", Path(__file__).with_name("ui_package.py"))
+    ui = importlib.util.module_from_spec(_spec)
+    _spec.loader.exec_module(ui)
 
 
 def inspect_package(path: Path, *, author_package=False) -> tuple[dict, list[str], tuple[str, bytes] | None]:
@@ -115,6 +124,8 @@ def inspect_package(path: Path, *, author_package=False) -> tuple[dict, list[str
         if manifests[0].file_size > 65536:
             raise ValueError('The mod manifest is too large')
         manifest = settings.loads(archive.read(manifests[0]))
+        if isinstance(manifest, dict) and manifest.get('schema') == 'garrison.local-ui/v1':
+            return ui.inspect(path, archive, manifest, validate_details, version_order)
         plan = settings.Plan()
         if (not isinstance(manifest, dict) or set(manifest) != {'schema', 'bundle_key', 'members', 'details'}
                 or manifest['schema'] != MANIFEST_SCHEMA):
@@ -372,7 +383,8 @@ def _previous(output: Path) -> dict[str, dict]:
         data = json.loads(output.read_text(encoding='utf-8'))
     except (OSError, ValueError):
         return {}
-    if not isinstance(data, dict) or data.get('schema') != CATALOG_SCHEMA:
+    schema = 'garrison.ui-catalog/v1' if output.name == ui.INDEX else CATALOG_SCHEMA
+    if not isinstance(data, dict) or data.get('schema') != schema:
         return {}
     return {entry['details']['id'].casefold(): entry for entry in data.get('mods', [])}
 
@@ -407,6 +419,9 @@ def build(root: Path, output: Path, *, branch: str = 'main', github: GitHub | No
     if not re.fullmatch(r'[A-Za-z0-9._/-]{1,100}', branch) or '..' in branch:
         raise ValueError('branch must be a plain branch name')
     previous = _previous(output)
+    ui_output = output.with_name(ui.INDEX)
+    previous_ui = _previous(ui_output)
+    previous.update(previous_ui)
     external = {}
     if discovery_output or (root / 'publishers.json').exists() or (root / 'approved-releases.json').exists():
         if __package__:
@@ -435,7 +450,7 @@ def build(root: Path, output: Path, *, branch: str = 'main', github: GitHub | No
             # A previously accepted snapshot survives an offline author.
             if (old and old['details']['id'] == mod_id and old['details']['version'] == version
                     and old['package'] == {'url': url, 'sha256': pin['sha256'], 'size': pin['size']}
-                    and (not old.get('cover') or _cover_file(root, old))):
+                    and (not old.get('cover') or 'ui_files' in old or _cover_file(root, old))):
                 asset = {'size': pin['size'], 'digest': 'sha256:' + pin['sha256']}
             else:
                 (identify or publishers.identify)(claims[mod_id.lower()])
@@ -462,13 +477,15 @@ def build(root: Path, output: Path, *, branch: str = 'main', github: GitHub | No
                 _note(f'WARNING {tag}: {asset_name} was replaced after it was published '
                       f'({digest} instead of sha256:{old["package"]["sha256"]}). Releases must not change; '
                       'publish a new version instead. Downloading it again.')
-            elif old.get('cover') and _cover_file(root, old) is None:
+            elif old.get('cover') and 'ui_files' not in old and _cover_file(root, old) is None:
                 _note(f'{tag}: its cover is missing from {COVERS}/; downloading the release again')
             else:
                 entry = old
         if entry is None:
             entry = _download_entry(root, client, branch, mod_id, version, asset, url, digest, covers,
                                     cover_host=github, author_package=bool(pin))
+        if entry.get("ui_files") != (pin or {}).get("ui_files"):
+            raise ValueError(f"{mod_id}: UI attachments differ from the approved release")
         if not pin and mod_id.lower() in claims:
             inherited = claims[mod_id.lower()]['mods'][mod_id]['inherit']
             if inherited['sha256'] != entry['package']['sha256']:
@@ -482,20 +499,28 @@ def build(root: Path, output: Path, *, branch: str = 'main', github: GitHub | No
         if entry['bundle_key'].casefold() in keys:
             raise ValueError('Duplicate bundle key')
         keys.add(entry['bundle_key'].casefold())
-        if entry.get('cover'):
+        if entry.get('cover') and 'ui_files' not in entry:
             covers[PurePosixPath(urllib.parse.urlsplit(entry['cover']['url']).path).name] = True
         # Classification can change without repackaging or downloading the ZIP.
         entry = dict(entry)
         entry.pop('category', None)
         if mod_id in config.get('categories', {}):
             entry['category'] = config['categories'][mod_id]
+        if 'ui_files' in entry:
+            if not pin or claims[mod_id.lower()]['mods'][mod_id]['category'] != 'ui':
+                raise ValueError(f"{mod_id}: UI packages need explicit UI enrollment")
+            entry['category'] = 'ui'
         mods.append(entry)
+    desktop = {'schema': 'garrison.ui-catalog/v1', 'mods': [row for row in mods if 'ui_files' in row]}
+    mods = [row for row in mods if 'ui_files' not in row]
     result = {'schema': CATALOG_SCHEMA, 'mods': mods}
     encoded = (json.dumps(result, ensure_ascii=False, indent=2) + '\n').encode('utf-8')
     legacy_encoded = (json.dumps(legacy_catalog(result), ensure_ascii=False, indent=2) + '\n').encode('utf-8')
     destinations = [p.resolve() for p in (output, legacy_output, v2_output, discovery_output) if p is not None]
     if len(destinations) != len(set(destinations)):
         raise ValueError('Full and compatible catalogs must use different paths')
+    if ui_output.resolve() in destinations or len(json.dumps(desktop, ensure_ascii=False, indent=2).encode()) >= 2 * 1024**2:
+        raise ValueError('Invalid UI index destination or size')
     if len(encoded) > 2 * 1024**2:
         raise ValueError('Catalog exceeds 2 MiB')
     # Covers first, then the index; a failure above keeps the last published index.
@@ -531,6 +556,8 @@ def build(root: Path, output: Path, *, branch: str = 'main', github: GitHub | No
             os.replace(temporary, v2_output)
         finally:
             temporary.unlink(missing_ok=True)
+    if desktop["mods"] or (root / "publishers.json").exists():
+        publishers.write(ui_output, desktop)
     if discovery_output:
         publishers.write(discovery_output, publishers.discovery(result))
     return result
@@ -549,12 +576,22 @@ def _download_entry(root: Path, github: GitHub, branch: str, mod_id: str, versio
         if digest.startswith('sha256:') and digest != 'sha256:' + package_sha:
             raise ValueError(f'{tag}: the download does not match GitHub\'s digest {digest}')
         details, roles, cover = inspect_package(package, author_package=author_package)
+        if roles == ["ui"]:
+            if not author_package:
+                raise ValueError("Desktop UI packages require an author release")
+            original = package.with_name(package_name(mod_id, version))
+            package.rename(original)
+            sidecars = ui.review_files(sys.modules[__name__], github, original, tag)
     if details['id'] != mod_id or details['version'] != version:
         raise ValueError(f'{tag}: its {MANIFEST_NAME} is {details["id"]} {details["version"]}')
     listed = {key: value for key, value in details.items() if key != 'cover'}
     entry = {'details': listed, 'bundle_key': mod_id, 'roles': roles,
              'package': {'url': url, 'sha256': package_sha, 'size': count}}
-    if cover:
+    if roles == ["ui"]:
+        entry["ui_files"] = sidecars
+        entry["cover"] = dict(url=url.rsplit("/", 1)[0] + "/cover.png",
+                              size=sidecars["cover.png"]["size"], sha256=sidecars["cover.png"]["sha256"])
+    elif cover:
         suffix, content = cover
         name = sha256(content) + ('.jpg' if suffix == '.jpeg' else suffix)
         target = root / COVERS / name

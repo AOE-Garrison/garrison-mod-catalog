@@ -77,7 +77,10 @@ def package_pin(package: Path, expected_digest: str | None = None):
                     raise ValueError("Expected a single Garrison manifest")
                 manifest = json.loads(archive.read(files[0]), object_pairs_hook=_unique)
                 key, version = manifest["details"]["id"], manifest["details"]["version"]
-                if manifest["schema"] != "garrison.mod/v1" or manifest["bundle_key"] != key:
+                if manifest["schema"] == "garrison.local-ui/v1":
+                    if manifest.get("category") != "ui" or "bundle_key" in manifest:
+                        raise ValueError("Inconsistent UI identity")
+                elif manifest["schema"] != "garrison.mod/v1" or manifest["bundle_key"] != key:
                     raise ValueError("Inconsistent mod identity")
         except (KeyError, TypeError, zipfile.BadZipFile, RuntimeError) as error:
             raise ValueError("Invalid Garrison package") from error
@@ -88,7 +91,8 @@ def package_pin(package: Path, expected_digest: str | None = None):
     return key, pin
 
 
-def select(package: Path, folder: Path, *, tags: str = "", expected_digest=None, expected_version=None):
+def select(package: Path, folder: Path, *, tags: str = "", expected_digest=None, expected_version=None,
+           keep_previous_tags=True):
     """Select one immutable release and preserve every other selection."""
     key, pin = package_pin(package, expected_digest)
     if expected_version is not None and pin["version"] != expected_version:
@@ -107,7 +111,7 @@ def select(package: Path, folder: Path, *, tags: str = "", expected_digest=None,
         if pin["version"] == old["version"] and pin["sha256"] != old["sha256"]:
             raise ValueError("This version already names different bytes. Increase the version.")
     labels = [tag.strip().lower() for tag in tags.split(",") if tag.strip()]
-    if labels or (old and old.get("tags")):
+    if labels or (keep_previous_tags and old and old.get("tags")):
         pin["tags"] = labels or old["tags"]
     data["mods"][key] = pin
     encoded = (json.dumps(data, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode()

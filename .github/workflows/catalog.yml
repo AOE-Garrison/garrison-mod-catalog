@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['publishers.json', 'approved-releases.json', 'scripts/publisher.py', 'scripts/publishers.py', 'catalog.config.json', 'scripts/build_catalog.py', 'scripts/environment_settings.py', '.github/workflows/catalog.yml']
+    paths: ['publishers.json', 'approved-releases.json', 'scripts/publisher.py', 'scripts/publishers.py', 'catalog.config.json', 'scripts/build_catalog.py', 'scripts/environment_settings.py', 'scripts/ui_package.py', '.github/workflows/catalog.yml']
 permissions:
   contents: write
 concurrency:
@@ -30,7 +30,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add catalog.json catalog-v2.json catalog-v3.json discovery/v1.json covers
+          git add catalog.json catalog-v2.json catalog-v3.json catalog-ui.json discovery/v1.json covers
           if ! git diff --cached --quiet; then
             git commit -m 'Update validated mod catalog'
             git push origin HEAD:main

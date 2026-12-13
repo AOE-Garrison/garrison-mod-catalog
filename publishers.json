@@ -78,6 +78,9 @@
             "sha256": "e5398c3f033b5316f705550fbd78d7ce7c41f47d5fb79c0965cb84a0f4510a4c"
           }
         },
+        "taunt_wheel": {
+          "category": "ui"
+        },
         "ui_colors": {
           "category": "ui",
           "inherit": {

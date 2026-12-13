@@ -15,7 +15,7 @@ def create(folder: Path) -> None:
     starter = ROOT / "samples/author-repository"
     files = {f.name: f for f in starter.iterdir() if f.is_file()}
     shared = HERE if HERE.name == "scripts" else ROOT / "src/core"
-    files.update({f"scripts/{f}.py": HERE / f"{f}.py" for f in ["author_release", "build_catalog"]})
+    files.update({f"scripts/{f}.py": HERE / f"{f}.py" for f in ["author_release", "build_catalog", "ui_package"]})
     files.update({f"scripts/{f}.py": shared / f"{f}.py" for f in ["environment_settings", "publisher"]})
     for name, src in files.items():
         dest = folder / name

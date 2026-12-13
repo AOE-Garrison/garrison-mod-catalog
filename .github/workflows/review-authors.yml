@@ -51,7 +51,7 @@ jobs:
         run: |
           set -euo pipefail
           python scripts/build_catalog.py --branch main --output catalog-v3.json --v2-output catalog-v2.json --legacy-output catalog.json --discovery-output discovery/v1.json
-          git add -- approved-releases.json catalog-v3.json catalog-v2.json catalog.json discovery/v1.json covers/
+          git add -- approved-releases.json catalog-ui.json catalog-v3.json catalog-v2.json catalog.json discovery/v1.json covers/
           git diff --cached --binary > "$RUNNER_TEMP/release.patch"
           test -s "$RUNNER_TEMP/release.patch"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
@@ -87,14 +87,14 @@ jobs:
           python - <<'PY'
           import json, os, re, subprocess
           paths = subprocess.check_output(["git", "diff", "--cached", "--name-only", "-z"]).decode().split("\0")[:-1]
-          expected = {"approved-releases.json", "catalog.json", "catalog-v2.json", "catalog-v3.json", "discovery/v1.json"}
+          expected = {"approved-releases.json", "catalog.json", "catalog-v2.json", "catalog-v3.json", "catalog-ui.json", "discovery/v1.json"}
           if any(p not in expected and not re.fullmatch(r"covers/[a-f0-9]{64}\.(jpg|png|webp)", p) for p in paths):
               raise SystemExit("Unexpected publication file")
           old = json.loads(subprocess.check_output(["git", "show", "HEAD:approved-releases.json"]))["mods"]
           new = json.load(open("approved-releases.json", encoding="utf-8"))["mods"]
           selected = os.environ["SELECTED"]
           changes = {key for key in old.keys() | new.keys() if old.get(key) != new.get(key)}
-          if changes != {selected} or selected not in new or "catalog-v3.json" not in paths:
+          if changes != {selected} or selected not in new or ("catalog-ui.json" if "ui_files" in new[selected] else "catalog-v3.json") not in paths:
               raise SystemExit("Expected one approved release and a new player index")
           PY
           git config user.name 'github-actions[bot]'

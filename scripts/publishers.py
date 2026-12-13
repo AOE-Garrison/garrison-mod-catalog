@@ -82,7 +82,17 @@ def approved(root, config):
         repo = claims.get(key.lower())
         if not repo or key not in repo["mods"] or not repo["active"]:
             raise ValueError(f"{key}: publisher not active or not approved")
-        if (set(pin) != {"repository", "repository_id", "owner_id", "selection_commit", "version",
+        if "ui_files" in pin:
+            files = pin["ui_files"]
+            if (repo["mods"][key]["category"] != "ui" or not isinstance(files, dict)
+                    or set(files) != set(catalog.ui.SIDE)):
+                raise ValueError(f"{key}: invalid UI approval")
+            for name, item in files.items():
+                if (set(item) != {"sha256", "size", "asset_id"} or not _positive(item["asset_id"])
+                        or not _positive(item["size"]) or item["size"] > catalog.ui.LIMITS[name]
+                        or not re.fullmatch("[a-f0-9]{64}", item["sha256"])):
+                    raise ValueError(f"{key}: invalid UI attachment")
+        if (set(pin) - {"ui_files"} != {"repository", "repository_id", "owner_id", "selection_commit", "version",
                          "sha256", "size", "asset_id", "tags"}
                 or any(pin[k] != repo[k] for k in ("repository", "repository_id", "owner_id"))
                 or not re.fullmatch(r"[a-f0-9]{40}", pin["selection_commit"])
@@ -162,6 +172,7 @@ def scan(root, *, fetch=api, factory=catalog.GitHub):
     claims = registry(root, config)
     accepted = approved(root, config)
     previous = catalog._previous(root / "catalog-v3.json")
+    previous.update(catalog._previous(root / catalog.ui.INDEX))
     changes, failures = {}, []
     for repo in {r["repository_id"]: r for r in claims.values() if r["active"]}.values():
         try:
@@ -192,8 +203,14 @@ def scan(root, *, fetch=api, factory=catalog.GitHub):
                                  sha256=pin["sha256"], size=asset["size"], asset_id=asset["id"])
                 check_pin(key, asset, candidate)
                 with tempfile.TemporaryDirectory() as work:
-                    catalog._download_entry(Path(work), client, "main", key, pin["version"], asset,
+                    row = catalog._download_entry(Path(work), client, "main", key, pin["version"], asset,
                                             asset["browser_download_url"], asset["digest"], {}, author_package=True)
+                if row["roles"] == ["ui"]:
+                    if repo["mods"][key]["category"] != "ui":
+                        raise ValueError("UI package requires UI enrollment")
+                    candidate["ui_files"] = row["ui_files"]
+                if before and ("ui_files" in before) != ("ui_files" in candidate):
+                    raise ValueError("Changing an installed package type requires a new ID")
                 changes[key] = candidate
             except (ValueError, KeyError, TypeError, OSError, RuntimeError, EOFError, catalog.zipfile.BadZipFile) as exc:
                 failures.append(f"{key}: {exc}")
@@ -242,6 +259,12 @@ def review(root, approval="", *, fetch=api, factory=catalog.GitHub):
                   f" · [selection]({selection_url}) · [release]({release_url})", "",
                   f"Category `{repo['mods'][key]['category']}` · {pin['size']} bytes · asset `{pin['asset_id']}`", "",
                   f"ZIP SHA-256 `{pin['sha256']}`", "", f"Approval code `{code}`", ""]
+        if "ui_files" in pin:
+            lines += ["Desktop UI release. Verify the separate executable and redistribution rights.",
+                      "Code approval is independent of this catalog review.", ""]
+            for filename, asset in pin["ui_files"].items():
+                lines.append(f"{filename} · {asset['size']} bytes · SHA-256 `{asset['sha256']}`")
+            lines.append("")
         if code == approval:
             chosen = key
     if not changes:

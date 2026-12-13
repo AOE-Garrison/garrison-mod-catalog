@@ -19,9 +19,11 @@ else:
         from src.core import publisher
 
 
-def prepare(root, package, tags=""):
-    catalog.inspect_package(package, author_package=True)
-    return publisher.select(package, root, tags=tags)
+def prepare(root, package, tags="", *, keep_previous_tags=True):
+    _, roles, _ = catalog.inspect_package(package, author_package=True)
+    if roles == ["ui"]:
+        catalog.ui.verify(catalog, package)
+    return publisher.select(package, root, tags=tags, keep_previous_tags=keep_previous_tags)
 
 
 def upload(root, package, repository, *, run=subprocess.run):
@@ -30,7 +32,14 @@ def upload(root, package, repository, *, run=subprocess.run):
     with tempfile.TemporaryDirectory() as temp:
         copy = Path(temp) / package.name
         shutil.copyfile(package, copy)
-        details, _, _ = catalog.inspect_package(copy, author_package=True)
+        details, roles, _ = catalog.inspect_package(copy, author_package=True)
+        sidecars = []
+        if roles == ["ui"]:
+            checked = catalog.ui.verify(catalog, package)
+            catalog.ui.copy_set(package, copy.parent)
+            if catalog.ui.verify(catalog, copy) != checked:
+                raise ValueError("UI attachments changed before upload")
+            sidecars = [str(copy.parent / name) for name in catalog.ui.SIDE]
         key, pin = publisher.package_pin(copy)
         selected = publisher.parse((root / publisher.NAME).read_bytes())["mods"].get(key)
         if not selected or any(selected[k] != v for k, v in pin.items()):
@@ -39,7 +48,7 @@ def upload(root, package, repository, *, run=subprocess.run):
         notes = Path(temp) / "notes.md"
         notes.write_text("\n\n".join(filter(None, (details["summary"], details.get("changelog")))), encoding="utf-8")
         # Never replace an asset. A failed operation leaves the local selection for review.
-        run(["gh", "release", "create", tag, str(copy), "--repo", repository,
+        run(["gh", "release", "create", tag, str(copy), *sidecars, "--repo", repository,
              "--title", f"{details['name']} {pin['version']}", "--notes-file", str(notes),
              "--latest=false"], check=True, cwd=root)
     return tag
