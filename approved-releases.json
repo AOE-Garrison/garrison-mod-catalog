@@ -90,6 +90,17 @@
       "sha256": "3a3a2330d9d414493a75ae38b28b31692e294bb5b2ea97102fc8d44ca286a2dc",
       "size": 23106873,
       "asset_id": 875975571
+    },
+    "vietnam": {
+      "repository": "hoseinm1381/aoe4-vietnam",
+      "repository_id": 1438970602,
+      "owner_id": 68851865,
+      "version": "0.7.6",
+      "selection_commit": "312b32518e0dacbfee4bf02e56aae07f14ae2230",
+      "tags": [],
+      "sha256": "714bb32cc8163854511f8b8d862d8e08d472a0580e1b33443b78a007ccc461b6",
+      "size": 161736494,
+      "asset_id": 884077877
     }
   }
 }

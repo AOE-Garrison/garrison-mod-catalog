@@ -565,6 +565,51 @@
     },
     {
       "details": {
+        "id": "vietnam",
+        "name": "Vietnamese",
+        "version": "0.7.6",
+        "summary": "Buffalo Husbandry, Tunnels, Defensive Landmarks.",
+        "description": "The Vietnamese build a resilient economy around Rice Paddies and Water Buffalo. Tunnels and Hideouts connect defended gathering sites. Lam Son Skirmishers, Royal Elephants, Giao Chi Heavy Arquebusiers and No Than support a flexible army.",
+        "author": "hosein81 and chilly5",
+        "updated": "2026-12-13",
+        "min_garrison": "0.1.25",
+        "content_types": [
+          "civilization"
+        ],
+        "changelog": "Vietnamese unit and building badges now use the same yellow flag with a red disc and blue trim as the civilization menu. Five starting sheep, Buffalo and Tunnel settings are preserved.",
+        "civilization": {
+          "period": "968–1592 CE",
+          "difficulty": 2,
+          "tagline": "Buffalo Husbandry, Tunnels, Defensive Landmarks",
+          "bonuses": [
+            "Rice Paddies and Buffalo: Villagers gather Food at Rice Paddies. Use Buffalo Work to assign Water Buffalo to Paddy Wood production, and Buffalo Leave to release them. Pagodas expand the herd. Champa Rice increases Paddy Food and Buffalo Wood gathering by 10%.",
+            "Imperial Garden: The Imperial Garden grants one Royal Elephant and automatically replaces it after it dies, subject to population space.",
+            "Tunnel Network: Move troops between tunnel buildings by selecting a destination. The shared 30-second tunnel cooldown starts when the destination is clicked, rather than when the first entrance is selected.",
+            "Resistance Headquarters: Villager camouflage is provided near the Resistance Headquarters. It is a local landmark benefit, so Villagers elsewhere do not receive global camouflage.",
+            "Layered Defenses: Use Bamboo Outposts, traps and Hideouts to protect approaches. Barbed Stakes increases trap range from 2 to 3 tiles. Fortify Hideout adds 1,200 health, 5 fire armor and space for 3 garrisoned units while preserving its current health percentage.",
+            "Vietnamese Armies: Lam Son Skirmishers support infantry and elephants. Giao Chi Heavy Arquebusiers provide gunpowder firepower, while No Than supplies a protected bolt volley. Reinforced Frames increases No Than's volley from 7 to 9 bolts and its ranged damage reduction to 65%.",
+            "Empty Gardens: After researching Empty Gardens, receive 25% of a completed building's construction cost when it is destroyed or deleted. Landmarks, Wonders and upgrade costs are excluded."
+          ]
+        }
+      },
+      "bundle_key": "vietnam",
+      "roles": [
+        "civilization"
+      ],
+      "package": {
+        "url": "https://github.com/hoseinm1381/aoe4-vietnam/releases/download/vietnam-v0.7.6/vietnam-0.7.6.zip",
+        "sha256": "714bb32cc8163854511f8b8d862d8e08d472a0580e1b33443b78a007ccc461b6",
+        "size": 161736494
+      },
+      "cover": {
+        "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/a096f6c79395f6242d657e5fd9cba6a5eebd3850fd66c5d646f9ba5086b258d6.png",
+        "sha256": "a096f6c79395f6242d657e5fd9cba6a5eebd3850fd66c5d646f9ba5086b258d6",
+        "size": 3499633
+      },
+      "category": "civilizations"
+    },
+    {
+      "details": {
         "id": "vietnamese_independent",
         "version": "0.1.0",
         "summary": "Wear down enemies with light infantry, traps and poisoned arrows, secure the map through Hideouts and tunnels, then field powerful gunpowder units.",

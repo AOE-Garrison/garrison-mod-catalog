@@ -213,6 +213,19 @@
       "card_url": "garrison://install/ultimate_skies"
     },
     {
+      "id": "vietnam",
+      "version": "0.7.6",
+      "name": "Vietnamese",
+      "summary": "Buffalo Husbandry, Tunnels, Defensive Landmarks.",
+      "min_garrison": "0.1.25",
+      "roles": [
+        "civilization"
+      ],
+      "package_size": 161736494,
+      "package_sha256": "714bb32cc8163854511f8b8d862d8e08d472a0580e1b33443b78a007ccc461b6",
+      "card_url": "garrison://install/vietnam"
+    },
+    {
       "id": "vietnamese_independent",
       "version": "0.1.0",
       "name": "Vietnamese",
