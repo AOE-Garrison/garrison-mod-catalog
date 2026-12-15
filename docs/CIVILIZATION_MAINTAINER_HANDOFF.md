@@ -1,8 +1,12 @@
 # Maintaining the independent Persian and Vietnamese civilizations
 
+The following record covers the original central releases. See the [current player instructions](../README.md#civilizations-from-hoseinm1381) for the author releases.
+
+The new Vietnamese project uses `vietnam` and `813ebcc27f314db9aa5863aeba21c2cc:vietnam`. Keep the old `vietnamese_independent` ID reserved under the inactive central registry entry. Restoring a legacy ZIP is a local recovery operation. Do not assign the old ID to another project.
+
 ## Compatibility with AoE IV 17.0.12388
 
-Keep the existing Persians and Vietnamese releases disabled on this build.
+Keep Persians 0.1.0 and Vietnamese 0.1.0 disabled on this build.
 The instructions and match observations below describe earlier versions.
 [Berbers 0.1.2](BERBERS.md) is the independent civilization tested in solo
 Skirmish with Garrison 0.1.21. Each other civilization needs its own update.

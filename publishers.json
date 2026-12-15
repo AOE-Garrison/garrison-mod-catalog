@@ -148,6 +148,17 @@
           "category": "civilizations"
         }
       }
+    },
+    {
+      "repository": "AOE-Garrison/garrison-mod-catalog",
+      "repository_id": 1393489542,
+      "owner_id": 329746075,
+      "active": false,
+      "mods": {
+        "vietnamese_independent": {
+          "category": "civilizations"
+        }
+      }
     }
   ]
 }

@@ -607,51 +607,6 @@
         "size": 3499633
       },
       "category": "civilizations"
-    },
-    {
-      "details": {
-        "id": "vietnamese_independent",
-        "version": "0.1.0",
-        "summary": "Wear down enemies with light infantry, traps and poisoned arrows, secure the map through Hideouts and tunnels, then field powerful gunpowder units.",
-        "author": "hosein81 and chilly5",
-        "updated": "2026-10-29",
-        "min_garrison": "0.1.8",
-        "content_types": [
-          "civilization"
-        ],
-        "name": "Vietnamese",
-        "description": "The Vietnamese wear down stronger armies through guerrilla warfare, traps and poisoned arrows. Hideouts secure resources and connect a network of tunnels, while Worker Elephants carry Villagers between gathering sites. Water Buffalo build Rice Paddies for food and wood, supporting a late-game army of powerful gunpowder units.",
-        "civilization": {
-          "period": "968 - 1592 CE",
-          "difficulty": 2,
-          "tagline": "Guerrilla Warfare, Traps, Gunpowder",
-          "bonuses": [
-            "Water Buffalo build free Rice Paddies. One Villager gathers food while one Buffalo produces wood.",
-            "Hideouts accept all four resources and can be fortified.",
-            "Light infantry build free Bamboo Stake Traps.",
-            "Lam Sơn Skirmishers counter ranged units; Heavy Arquebusiers fire penetrating shots.",
-            "Nỏ thần fire scattered volleys of bolts.",
-            "Town Center-rooted tunnels transport eligible land units between connected buildings.",
-            "Unique landmarks provide free Buffalo, economic stealth and Royal Elephants."
-          ]
-        },
-        "changelog": "First independent Garrison release. Separate civilization selection with Tuning Pack = None; native technology tree, Overview bonuses and flag presentation. Accepted gameplay, art and audio archive preserved unchanged. Known source model and texture defects remain under author development."
-      },
-      "bundle_key": "vietnamese_independent",
-      "roles": [
-        "civilization"
-      ],
-      "package": {
-        "url": "https://github.com/AOE-Garrison/garrison-mod-catalog/releases/download/vietnamese_independent-v0.1.0/vietnamese_independent-0.1.0.zip",
-        "sha256": "fb20784415e4c59800978af766a8df077d9a458bffffb9d08701cb465f1eab6a",
-        "size": 228737665
-      },
-      "cover": {
-        "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/a096f6c79395f6242d657e5fd9cba6a5eebd3850fd66c5d646f9ba5086b258d6.png",
-        "sha256": "a096f6c79395f6242d657e5fd9cba6a5eebd3850fd66c5d646f9ba5086b258d6",
-        "size": 3499633
-      },
-      "category": "civilizations"
     }
   ]
 }

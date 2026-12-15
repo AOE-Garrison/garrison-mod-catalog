@@ -6,11 +6,11 @@ Each release ZIP contains `garrison.json`, its referenced archives and an option
 
 ## Verified publishers
 
-[overbait/garrison-mods](https://github.com/overbait/garrison-mods) is enrolled for the twelve IDs in the [catalog registry](publishers.json). The registry records permission to offer releases. Each new version needs its own [catalog approval](approved-releases.json). Existing central ZIPs remain available under their original versions.
+[overbait/garrison-mods](https://github.com/overbait/garrison-mods) is enrolled for the twelve IDs in the [catalog registry](publishers.json). The registry also lists four repositories maintained by [hoseinm1381](https://github.com/hoseinm1381) for Berbers, Chagatai Khanate, Koreans and Vietnamese. Each repository can offer releases only for its registered IDs. Each new version needs its own [catalog approval](approved-releases.json). Existing central ZIPs remain available under their original versions.
 
 ## Offer a release from an author repository
 
-Keep the regular catalog selected in Garrison. Authors can distribute new versions from public GitHub Releases. An author may keep their development sources private. See the [review and enrollment guide](AUTHOR_REPOSITORIES.md) before publishing. The three existing independent civilizations remain centrally hosted.
+Keep the regular catalog selected in Garrison. Authors can distribute new versions from public GitHub Releases. An author may keep their development sources private. See the [review and enrollment guide](AUTHOR_REPOSITORIES.md) before publishing.
 
 ## Publish a centrally hosted mod
 
@@ -30,6 +30,23 @@ Publish the matching client before activating packages requiring it. Garrison
 0.1.10 reads `catalog-v3.json`; 0.1.8/0.1.9 use `catalog-v2.json`, and
 `catalog.json` remains a filtered 0.1.7 feed.
 Older clients reject new fields before evaluating minimum versions.
+
+## Civilizations from hoseinm1381
+
+Use Garrison 0.1.25 or later. Open **Mods > Catalog > Sync**, then choose **Civilizations**. Close the game before changing installed mods.
+
+| Civilization | Version | How to switch |
+| --- | --- | --- |
+| [Berbers](https://github.com/hoseinm1381/aoe4-berbers/releases/tag/berbers-v0.7.3) | 0.7.3 | Update the existing Berbers installation. Check its Enabled switch. |
+| [Chagatai Khanate](https://github.com/hoseinm1381/aoe4-Chagatai-Khanate/releases/tag/chagatai-v0.7.3) | 0.7.3 | Install and enable the new card. |
+| [Koreans](https://github.com/hoseinm1381/aoe4-korea/releases/tag/korea-v0.7.3) | 0.7.3 | Install and enable the new card. |
+| [Vietnamese](https://github.com/hoseinm1381/aoe4-vietnam/releases/tag/vietnam-v0.7.6) | 0.7.6 | Disable Vietnamese 0.1.0 in **Installed** first. Install and enable 0.7.6 from **Catalog**. |
+
+For a fresh Standard Skirmish, select the civilization and leave **Tuning Pack** at **None**. The ZIP on each catalog release page has the same SHA-256 as the corresponding standalone release. The file names in START-HERE.txt refer to those standalone downloads. The cards use the author's release credits. The [earlier Chagatai project](https://github.com/hoseinm1381/aoe4-Chagatai-Khanate/blob/0fbf18dc1baf22638bd92f352fe4101bd8cbc80f/README.md) credits hosein81 and chilly5.
+
+Vietnamese now uses a different package ID and in-game identity. The retired ID `vietnamese_independent` remains reserved. Sync leaves installed copies in place. Settings do not transfer, and compatibility with old saves or replays is unverified. To restore the old package, disable `vietnam` first. Use the existing 0.1.0 copy or **Install from file** with the [archived ZIP](https://github.com/AOE-Garrison/garrison-mod-catalog/releases/tag/vietnamese_independent-v0.1.0) on its supported build.
+
+Persians 0.1.0 remains listed. Keep it and Vietnamese 0.1.0 disabled on AoE IV 17.0.12388. Catalog checks cover package integrity and installation. Match behavior requires separate testing.
 
 ## Connect Garrison
 
@@ -52,5 +69,4 @@ For independent civilizations, read the [maintainer and AI handoff](docs/CIVILIZ
 its Garrison 0.1.10 palette card. Layout and runtime updates ship with the client.
 
 [Mods for Garrison 0.1.21](docs/GARRISON_0.1.21.md) covers Spherical World,
-Ultimate Skies and [Berbers 0.1.2](docs/BERBERS.md). Persians and Vietnamese
-still need separate updates for AoE IV 17.0.12388.
+Ultimate Skies and the earlier [Berbers 0.1.2](docs/BERBERS.md).

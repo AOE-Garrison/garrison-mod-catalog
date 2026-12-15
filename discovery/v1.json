@@ -224,19 +224,6 @@
       "package_size": 161736494,
       "package_sha256": "714bb32cc8163854511f8b8d862d8e08d472a0580e1b33443b78a007ccc461b6",
       "card_url": "garrison://install/vietnam"
-    },
-    {
-      "id": "vietnamese_independent",
-      "version": "0.1.0",
-      "name": "Vietnamese",
-      "summary": "Wear down enemies with light infantry, traps and poisoned arrows, secure the map through Hideouts and tunnels, then field powerful gunpowder units.",
-      "min_garrison": "0.1.8",
-      "roles": [
-        "civilization"
-      ],
-      "package_size": 228737665,
-      "package_sha256": "fb20784415e4c59800978af766a8df077d9a458bffffb9d08701cb465f1eab6a",
-      "card_url": "garrison://install/vietnamese_independent"
     }
   ]
 }
