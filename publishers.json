@@ -96,6 +96,58 @@
           }
         }
       }
+    },
+    {
+      "repository": "hoseinm1381/aoe4-berbers",
+      "repository_id": 1438983721,
+      "owner_id": 68851865,
+      "active": true,
+      "verified_by": "overbait",
+      "mods": {
+        "berbers": {
+          "category": "civilizations",
+          "inherit": {
+            "version": "0.1.2",
+            "sha256": "641b47c131ca74e31a9b2965c4df9afd30c0e97b0f71cfe717b96e0a5455ea25"
+          }
+        }
+      }
+    },
+    {
+      "repository": "hoseinm1381/aoe4-Chagatai-Khanate",
+      "repository_id": 1450718638,
+      "owner_id": 68851865,
+      "active": true,
+      "verified_by": "overbait",
+      "mods": {
+        "chagatai": {
+          "category": "civilizations"
+        }
+      }
+    },
+    {
+      "repository": "hoseinm1381/aoe4-korea",
+      "repository_id": 1438970760,
+      "owner_id": 68851865,
+      "active": true,
+      "verified_by": "overbait",
+      "mods": {
+        "korea": {
+          "category": "civilizations"
+        }
+      }
+    },
+    {
+      "repository": "hoseinm1381/aoe4-vietnam",
+      "repository_id": 1438970602,
+      "owner_id": 68851865,
+      "active": true,
+      "verified_by": "overbait",
+      "mods": {
+        "vietnam": {
+          "category": "civilizations"
+        }
+      }
     }
   ]
 }
