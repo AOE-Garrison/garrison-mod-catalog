@@ -1,6 +1,17 @@
 {
   "schema": "garrison.approved/v1",
   "mods": {
+    "berbers": {
+      "repository": "hoseinm1381/aoe4-berbers",
+      "repository_id": 1438983721,
+      "owner_id": 68851865,
+      "version": "0.7.3",
+      "selection_commit": "afdf5c039bc8a0d51ef704895aba8cf8f7bb17cb",
+      "tags": [],
+      "sha256": "097769273f884a6cf50f5e3995205cd82aa5a8a4726e8bd5e7e8dfb8a8e5b9bc",
+      "size": 433304725,
+      "asset_id": 884083095
+    },
     "chagatai": {
       "repository": "hoseinm1381/aoe4-Chagatai-Khanate",
       "repository_id": 1450718638,

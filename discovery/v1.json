@@ -3,15 +3,15 @@
   "mods": [
     {
       "id": "berbers",
-      "version": "0.1.2",
+      "version": "0.7.3",
       "name": "Berbers",
-      "summary": "The Berber Dynasties: tribal alliances, desert warriors and trade.",
-      "min_garrison": "0.1.21",
+      "summary": "Tribal Tents, Alliances, Mobile Armies.",
+      "min_garrison": "0.1.25",
       "roles": [
         "civilization"
       ],
-      "package_size": 625035047,
-      "package_sha256": "641b47c131ca74e31a9b2965c4df9afd30c0e97b0f71cfe717b96e0a5455ea25",
+      "package_size": 433304725,
+      "package_sha256": "097769273f884a6cf50f5e3995205cd82aa5a8a4726e8bd5e7e8dfb8a8e5b9bc",
       "card_url": "garrison://install/berbers"
     },
     {

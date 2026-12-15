@@ -5,27 +5,28 @@
       "details": {
         "id": "berbers",
         "name": "Berbers",
-        "version": "0.1.2",
-        "summary": "The Berber Dynasties: tribal alliances, desert warriors and trade.",
-        "description": "Unite the tribes of the Maghreb through mobile armies, tribal alliances and trade. Establish Tribal Tents to develop Sanhaja, Zenata or Masmuda alliances, unlock specialist desert warriors and turn nearby military spending into free Villagers. Support your armies with cheaper economic buildings and Saharan Traders.",
+        "version": "0.7.3",
+        "summary": "Tribal Tents, Alliances, Mobile Armies.",
+        "description": "The Berbers build strength through tribal alliances, trade and adaptable armies. Tribal Tents anchor influence, while alliance choices unlock specialized troops. Combine Tuareg, camel warriors and Saharan traders, then develop landmark bonuses to support a flexible economy and army.",
         "author": "hosein81 and marcokistan",
-        "updated": "2026-12-06",
-        "min_garrison": "0.1.21",
-        "changelog": "Updated flags and civilization cards for the redesigned PC lobby. Fixed missing Overview icons. Requires Garrison 0.1.21 for the lobby slot flag fix on AoE IV 17.0.12388.",
+        "updated": "2026-12-13",
+        "min_garrison": "0.1.25",
         "content_types": [
           "civilization"
         ],
+        "changelog": "Berber Villagers now use the Abbasid skin palette in all four ages. Men keep their Berber clothing. Women use the corresponding Abbasid Villager outfits. The Almohad Grand Keep, Ribat of the Sanhaja, Funduq of Sijilmasa and Madrasa of Fez now face the opposite direction.",
         "civilization": {
-          "period": "980 - 1549 CE",
-          "difficulty": 3,
+          "period": "980–1549 CE",
+          "difficulty": 2,
           "tagline": "Tribal Tents, Alliances, Mobile Armies",
           "bonuses": [
-            "Tribal Tents: Build a Tribal Tent each Age to form Sanhaja, Zenata or Masmuda alliances and unlock their specialist units. Military spending near a Tent earns influence toward free Villagers.",
-            "Nomadic Trade Network: Town Centers, Markets, Mills, Lumber Camps, Mining Camps and Docks cost 10% less Wood.",
-            "Enduring Generations: From the Feudal Age onward, economic and military units gain 5% maximum Health. This bonus does not increase further with each Age.",
-            "Tribal Alliances: Sanhaja grants 20% more Wood on drop-off; Zenata grants 20% more Food; Masmuda grants 20% more Gold and Stone at the corresponding drop-off buildings.",
-            "Tribal Reforms and Dynasties: Research Tribal Reforms in the Castle Age and Dynasties in the Imperial Age to develop alliance units and technologies.",
-            "Unique Units: Tuareg Spearman, Mehari Rider, Sanhaja Camel Archer, Zenata Lancer, Masmuda Crossbowman and Almohad Handgunner. Saharan Traders support the trading economy."
+            "Tribal Alliances: Choose one active alliance at the Tribal Tent. The first choice is free; switching costs 100 Gold and cancels queued alliance troops at Markets. Sanhaja unlocks Camel Archers, Zenata unlocks Lancers, and Masmuda unlocks Crossbowmen.",
+            "Alliance Economies: The active alliance gives 20% bonus resources on matching drop-offs: Sanhaja grants Wood at Town Centers and Lumber Camps; Zenata grants Food at Town Centers and Mills; Masmuda grants Gold and Stone at Town Centers and Mining Camps.",
+            "Tent Influence: Train units at production buildings within 20 world units of a Tribal Tent to build influence equal to their total resource cost. Each threshold awards a free Villager: 500 influence initially, then 200 more for each reward already earned. Funduq reduces the threshold by 20%.",
+            "Nomadic Trade Network: Town Centers, Trading Posts, Docks, Mills, Lumber Camps and Mining Camps cost 10% less Wood. The discount applies to these buildings' Wood cost.",
+            "Enduring Generations: Land units gain 5% maximum health from the Feudal Age onward. The bonus stays at 5%; it does not stack again when advancing to Castle or Imperial Age.",
+            "Alliance Troop Upgrades: Research Tribal Reforms in Castle Age and Tribal Dynasties in Imperial Age at the Tribal Tent to upgrade Sanhaja Camel Archers, Zenata Lancers and Masmuda Crossbowmen. Tuareg Spearmen and Mehari Riders have their own tier research at their production buildings.",
+            "Distinctive Tactics: Tuareg Spearmen can Raise Shields for 50% ranged damage reduction for 15 seconds, with a 90-second cooldown. Zenata Lancers gain +1 attack per landed melee attack for 30 seconds, with stacking Blood Fury."
           ]
         }
       },
@@ -34,14 +35,14 @@
         "civilization"
       ],
       "package": {
-        "url": "https://github.com/AOE-Garrison/garrison-mod-catalog/releases/download/berbers-v0.1.2/berbers-0.1.2.zip",
-        "sha256": "641b47c131ca74e31a9b2965c4df9afd30c0e97b0f71cfe717b96e0a5455ea25",
-        "size": 625035047
+        "url": "https://github.com/hoseinm1381/aoe4-berbers/releases/download/berbers-v0.7.3/berbers-0.7.3.zip",
+        "sha256": "097769273f884a6cf50f5e3995205cd82aa5a8a4726e8bd5e7e8dfb8a8e5b9bc",
+        "size": 433304725
       },
       "cover": {
-        "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/ba06656f389d6e2dd54bcaa791935346c95d9e46a807d486c150e2abed0abca6.png",
-        "sha256": "ba06656f389d6e2dd54bcaa791935346c95d9e46a807d486c150e2abed0abca6",
-        "size": 2698977
+        "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/0fbf47c531459baada5f372d4068f4aa2874c364bf95a9701dc9f9c0f4f725d0.png",
+        "sha256": "0fbf47c531459baada5f372d4068f4aa2874c364bf95a9701dc9f9c0f4f725d0",
+        "size": 2462742
       },
       "category": "civilizations"
     },
