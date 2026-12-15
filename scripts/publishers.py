@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import re
+import subprocess
 import tempfile
 import urllib.parse
 import urllib.request
@@ -25,6 +26,61 @@ except ImportError:
 
 SOURCES = "publishers.json"
 LOCK = "approved-releases.json"
+DECISIONS = "moderation.json"
+
+
+def decisions(root):
+    path = root / DECISIONS
+    if not path.exists():
+        return {"schema": "garrison.moderation/v1", "requests": {}, "rejected": {}}
+    data = _read(path)
+    if (data.get("schema") != "garrison.moderation/v1" or set(data) != {"schema", "requests", "rejected"}
+            or any(not isinstance(data[k], dict) for k in ("requests", "rejected"))):
+        raise ValueError("Invalid catalog moderation data.")
+    return data
+
+
+def check_replacement(key, rule, repo, claims, current):
+    target = rule["replaces"]
+    old = target["id"]
+    before = current.get(old.lower())
+    if (old.lower() == key.lower() or not before or before["details"]["id"] != old
+            or before["details"]["version"] != target["version"]
+            or before["package"]["sha256"] != target["sha256"]
+            or before.get("category") != rule["category"] or "ui_files" in before
+            or rule["category"] == "ui" or key.lower() in current):
+        raise ValueError("Replacement requires a new ID and an unchanged playable card in the same category.")
+    owner = claims.get(old.lower())
+    if owner and (not owner["active"] or owner["owner_id"] != repo["owner_id"]
+                  or old not in owner["mods"] or "replaces" in owner["mods"][old]):
+        raise ValueError("Cannot replace another publisher's card or a reserved ID.")
+    for publisher_repo in {r["repository_id"]: r for r in claims.values()}.values():
+        for other, item in publisher_repo["mods"].items():
+            if other != key and item.get("replaces", {}).get("id") == old:
+                raise ValueError("A different replacement is already pending for this card.")
+
+
+def retire(root, key, claims, accepted, config):
+    """Retire the exact predecessor and reserve its key in the same patch as its successor."""
+    rule = claims[key.lower()]["mods"][key]
+    check_replacement(key, rule, claims[key.lower()], claims, catalog._previous(root / "catalog-v3.json"))
+    old = rule["replaces"]["id"]
+    sources = _read(root / SOURCES)
+    repos = sources["publishers"]
+    for repo in repos:
+        if key in repo["mods"]:
+            del repo["mods"][key]["replaces"]
+        repo["mods"].pop(old, None)
+    central = next((r for r in repos if r["repository"] == config["repository"]), None)
+    if not central or central["active"]:
+        raise ValueError("Expected the inactive central ID reservation in publishers.json.")
+    central["mods"][old] = {"category": rule["category"]}
+    accepted.pop(old, None)
+    if old in config["mods"]:
+        del config["mods"][old]
+        config.get("categories", {}).pop(old, None)
+        write(root / catalog.CONFIG_NAME, config)
+    write(root / SOURCES, sources)
 
 
 def _read(path):
@@ -56,10 +112,18 @@ def registry(root, config):
         ids.add(repo["repository_id"])
         for key, rule in repo["mods"].items():
             catalog.validate_key(key)
-            if (not isinstance(rule, dict) or set(rule) - {"category", "inherit"}
+            if (not isinstance(rule, dict) or set(rule) - {"category", "inherit", "replaces"}
                     or rule.get("category") not in (*catalog.CATEGORIES, "ui")
                     or key.lower() in claims):
                 raise ValueError(f"{key}: invalid or overlapping publisher approval")
+            if "replaces" in rule:
+                target = rule["replaces"]
+                if (not isinstance(target, dict) or set(target) != {"id", "version", "sha256"}
+                        or "inherit" in rule or not repo["active"]
+                        or not re.fullmatch("[a-f0-9]{64}", target["sha256"])):
+                    raise ValueError("Invalid card replacement")
+                catalog.validate_key(target["id"])
+                catalog.validate_version(target["version"])
             if key.lower() in central:
                 old = rule.get("inherit", {})
                 if (central[key.lower()] != key or old.get("version") != config["mods"][key]
@@ -166,7 +230,7 @@ def check_pin(key, asset, pin):
         raise ValueError(f"{key}: asset replaced or digest unavailable")
 
 
-def scan(root, *, fetch=api, factory=catalog.GitHub):
+def scan(root, *, fetch=api, factory=catalog.GitHub, inspect=None):
     """Fetch and verify candidates. Never change approved data here."""
     config = catalog.read_config(root)
     claims = registry(root, config)
@@ -174,16 +238,26 @@ def scan(root, *, fetch=api, factory=catalog.GitHub):
     previous = catalog._previous(root / "catalog-v3.json")
     previous.update(catalog._previous(root / catalog.ui.INDEX))
     changes, failures = {}, []
+    rejected = decisions(root)["rejected"]
     for repo in {r["repository_id"]: r for r in claims.values() if r["active"]}.values():
         try:
             commit, selected = selection(repo, fetch)
-        except (ValueError, KeyError, TypeError, OSError, RecursionError) as exc:
+        except (ValueError, KeyError, TypeError, OSError, RecursionError, subprocess.SubprocessError) as exc:
             failures.append(f"{repo['repository']}: {exc}")
             continue
         for key, pin in selected.items():
             try:
                 if key not in repo["mods"]:
+                    if key.lower() in claims and not claims[key.lower()]["active"]:
+                        continue
                     raise ValueError("ID has no enrollment")
+                refusal = rejected.get(key)
+                if refusal and refusal["repository_id"] == repo["repository_id"]:
+                    if catalog.version_order(pin["version"]) <= catalog.version_order(refusal["version"]):
+                        continue
+                rule = repo["mods"][key]
+                if "replaces" in rule:
+                    check_replacement(key, rule, repo, claims, previous)
                 old = accepted.get(key) or repo["mods"][key].get("inherit")
                 if old:
                     if pin["version"] == old["version"]:
@@ -205,6 +279,9 @@ def scan(root, *, fetch=api, factory=catalog.GitHub):
                 with tempfile.TemporaryDirectory() as work:
                     row = catalog._download_entry(Path(work), client, "main", key, pin["version"], asset,
                                             asset["browser_download_url"], asset["digest"], {}, author_package=True)
+                    if inspect:
+                        cover = catalog._cover_file(Path(work), row)
+                        inspect(key, row, cover.read_bytes() if cover else None)
                 if row["roles"] == ["ui"]:
                     if repo["mods"][key]["category"] != "ui":
                         raise ValueError("UI package requires UI enrollment")
@@ -212,14 +289,22 @@ def scan(root, *, fetch=api, factory=catalog.GitHub):
                 if before and ("ui_files" in before) != ("ui_files" in candidate):
                     raise ValueError("Changing an installed package type requires a new ID")
                 changes[key] = candidate
-            except (ValueError, KeyError, TypeError, OSError, RuntimeError, EOFError, catalog.zipfile.BadZipFile) as exc:
-                failures.append(f"{key}: {exc}")
+            except (ValueError, KeyError, TypeError, OSError, RuntimeError, EOFError, subprocess.SubprocessError, catalog.zipfile.BadZipFile) as exc:
+                failures.append(f"{repo['repository']} / {key} {pin['version']}: {exc}")
     return changes, failures
 
 
 def _stage(root, changes):
     if changes:
-        accepted = approved(root, catalog.read_config(root))
+        config = catalog.read_config(root)
+        accepted = approved(root, config)
+        claims = registry(root, config)
+        for key in changes:
+            rule = claims[key.lower()]["mods"][key]
+            if "replaces" in rule:
+                if len(changes) != 1 or "ui_files" in changes[key]:
+                    raise ValueError("Review each playable replacement separately.")
+                retire(root, key, claims, accepted, config)
         accepted.update(changes)
         write(root / LOCK, {"schema": "garrison.approved/v1", "mods": dict(sorted(accepted.items()))})
 
@@ -259,6 +344,9 @@ def review(root, approval="", *, fetch=api, factory=catalog.GitHub):
                   f" · [selection]({selection_url}) · [release]({release_url})", "",
                   f"Category `{repo['mods'][key]['category']}` · {pin['size']} bytes · asset `{pin['asset_id']}`", "",
                   f"ZIP SHA-256 `{pin['sha256']}`", "", f"Approval code `{code}`", ""]
+        if "replaces" in repo["mods"][key]:
+            old = repo["mods"][key]["replaces"]
+            lines += [f"Approval will also retire {old['id']} {old['version']} ({old['sha256']}).", ""]
         if "ui_files" in pin:
             lines += ["Desktop UI release. Verify the separate executable and redistribution rights.",
                       "Code approval is independent of this catalog review.", ""]

@@ -8,8 +8,20 @@ on:
         description: 'Admin only. Paste one approval code from a previous review, or leave empty to scan.'
         required: false
         type: string
+      decision:
+        description: Administrator decision on one reviewed item
+        type: choice
+        options: [approve, reject, verify, decline]
+        default: approve
+      request:
+        description: Verification issue number for verify or decline
+        type: string
+      reason:
+        description: Optional public reason for declining or rejecting
+        type: string
 permissions:
   contents: read
+  issues: read
 concurrency:
   group: catalog-publish
   cancel-in-progress: false
@@ -21,6 +33,8 @@ jobs:
     timeout-minutes: 30
     outputs:
       selected: ${{ steps.review.outputs.selected }}
+      action: ${{ steps.review.outputs.action }}
+      digest: ${{ steps.prepare.outputs.digest }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -43,17 +57,31 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GARRISON_APPROVAL: ${{ inputs.approval }}
-        run: python scripts/publishers.py
+          DECISION: ${{ inputs.decision }}
+          REQUEST_NUMBER: ${{ inputs.request }}
+          REASON: ${{ inputs.reason }}
+        run: |
+          if [ -z "$GARRISON_APPROVAL" ]; then
+            python scripts/publishers.py
+          else
+            python scripts/moderation.py
+          fi
       - name: Build all feeds before publishing
-        if: steps.review.outputs.selected != ''
+        if: steps.review.outputs.action == 'approve'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           python scripts/build_catalog.py --branch main --output catalog-v3.json --v2-output catalog-v2.json --legacy-output catalog.json --discovery-output discovery/v1.json
-          git add -- approved-releases.json catalog-ui.json catalog-v3.json catalog-v2.json catalog.json discovery/v1.json covers/
+      - name: Prepare one reviewed change
+        id: prepare
+        if: steps.review.outputs.selected != ''
+        run: |
+          set -euo pipefail
+          git add -- publishers.json moderation.json catalog.config.json approved-releases.json catalog-ui.json catalog-v3.json catalog-v2.json catalog.json discovery/v1.json covers/
           git diff --cached --binary > "$RUNNER_TEMP/release.patch"
           test -s "$RUNNER_TEMP/release.patch"
+          echo "digest=$(sha256sum "$RUNNER_TEMP/release.patch" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: steps.review.outputs.selected != ''
         with:
@@ -68,6 +96,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+      issues: write
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -76,29 +105,35 @@ jobs:
         with:
           name: reviewed-catalog
           path: ${{ runner.temp }}/review
-      - name: Publish one approved release on the reviewed base
+      - name: Publish one decision on the reviewed base
         env:
           SELECTED: ${{ needs.verify.outputs.selected }}
+          DECISION: ${{ needs.verify.outputs.action }}
+          DIGEST: ${{ needs.verify.outputs.digest }}
+          APPROVAL: ${{ inputs.approval }}
+          REQUEST_NUMBER: ${{ inputs.request }}
         run: |
           set -euo pipefail
           test "$GITHUB_ACTOR" = "$GITHUB_TRIGGERING_ACTOR"
           test "$(git rev-parse HEAD)" = "$GITHUB_SHA" || { echo "Catalog changed. Run a fresh review."; exit 1; }
-          git apply --index "$RUNNER_TEMP/review/release.patch"
-          python - <<'PY'
-          import json, os, re, subprocess
-          paths = subprocess.check_output(["git", "diff", "--cached", "--name-only", "-z"]).decode().split("\0")[:-1]
-          expected = {"approved-releases.json", "catalog.json", "catalog-v2.json", "catalog-v3.json", "catalog-ui.json", "discovery/v1.json"}
-          if any(p not in expected and not re.fullmatch(r"covers/[a-f0-9]{64}\.(jpg|png|webp)", p) for p in paths):
-              raise SystemExit("Unexpected publication file")
-          old = json.loads(subprocess.check_output(["git", "show", "HEAD:approved-releases.json"]))["mods"]
-          new = json.load(open("approved-releases.json", encoding="utf-8"))["mods"]
-          selected = os.environ["SELECTED"]
-          changes = {key for key in old.keys() | new.keys() if old.get(key) != new.get(key)}
-          if changes != {selected} or selected not in new or ("catalog-ui.json" if "ui_files" in new[selected] else "catalog-v3.json") not in paths:
-              raise SystemExit("Expected one approved release and a new player index")
-          PY
+          patch="$RUNNER_TEMP/review/release.patch"
+          test "$(sha256sum "$patch" | cut -d' ' -f1)" = "$DIGEST"
+          git apply --index "$patch"
+          git diff --cached --quiet -- scripts/ .github/
+          python scripts/check_decision.py
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -m "Approve $SELECTED by @$GITHUB_ACTOR" -m "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          git commit -m "${DECISION^} $SELECTED by @$GITHUB_ACTOR" -m "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           git push origin HEAD:main
-          echo "Published **$SELECTED** by @$GITHUB_ACTOR at $(git rev-parse HEAD)." >> "$GITHUB_STEP_SUMMARY"
+          echo "Recorded $DECISION for **$SELECTED** by @$GITHUB_ACTOR at $(git rev-parse HEAD)." >> "$GITHUB_STEP_SUMMARY"
+      - name: Close the reviewed verification request
+        if: needs.verify.outputs.action == 'verify' || needs.verify.outputs.action == 'decline'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REQUEST_NUMBER: ${{ inputs.request }}
+          DECISION: ${{ needs.verify.outputs.action }}
+        run: |
+          set -euo pipefail
+          reason=completed
+          if [ "$DECISION" = decline ]; then reason=not_planned; fi
+          gh api --silent --method PATCH "repos/$GITHUB_REPOSITORY/issues/$REQUEST_NUMBER" -f state=closed -f state_reason="$reason"

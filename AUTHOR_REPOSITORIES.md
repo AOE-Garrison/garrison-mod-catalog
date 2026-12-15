@@ -6,6 +6,20 @@ An author needs a public distribution repository with stable GitHub Releases. Th
 
 From a checkout of this catalog, run `python scripts/init_author.py ../my-mods` with Python 3.11 or later. Choose an empty directory or a fresh empty Git clone. The generated folder contains the standalone validator, an empty selection file and a README. Follow that README for subsequent versions. Authors can also use GitHub's web upload after selecting a package in Blender.
 
+## Request verification in Publisher
+
+Sign in to GitHub CLI as the owner of your public repository. Commit the initialized selection on its default branch. Save the repository in Publisher and choose **Request verification**. Choose the category and describe your role, credits and distribution rights. Review the public issue before sending. Use a separate request for each new mod ID. Organization repositories and delegated maintainers can use the manual form below.
+
+**Sync** shows whether a version is uploaded, awaiting verification, awaiting release approval or published. If verification was declined, correct the request and submit it again. If a release was rejected, prepare a higher version.
+
+For a new ID that succeeds an old one, supply the old catalog ID in **Replaces**. Leave it empty for a same-ID update. The old card remains available until an administrator approves the new package. That decision publishes the new card and retires the previous one together. The old ID stays reserved and installed copies remain under **Installed**. Players must disable the old copy and install the new one separately.
+
+## Catalog review for administrators
+
+Open **Catalog review** in Publisher and refresh. Inspect the repository, exact ID, credits, permissions and any replacement before verifying a publisher. Inspect the selected ZIP, card and compatibility before approving a release. An administrator may reject either item with a short public reason. Review any **Needs attention** rows manually.
+
+The [decision record](moderation.json) tracks verification requests and release rejections. An approved request grants access only to the reviewed ID. The workflow rechecks the owner, submission, selection commit and any previous card before recording a decision. A changed candidate or catalog revision requires a fresh review. Follow the workflow run and verify the resulting feed. If closing an issue fails after the commit, check the decision record before closing it manually.
+
 ## One-time enrollment
 
 1. Confirm attribution and distribution permission. Check the GitHub identity with `gh api repos/OWNER/REPO --jq '[.full_name,.id,.owner.id,.private]'`. Review an enrollment PR for `publishers.json` with that exact repository name, numeric repository and owner IDs, activation flag, approved mod IDs and categories. A rename or transfer requires review. IDs are unique ignoring case. Author startup code and arbitrary download URLs are never accepted.
