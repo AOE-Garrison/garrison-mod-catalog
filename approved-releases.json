@@ -1,6 +1,17 @@
 {
   "schema": "garrison.approved/v1",
   "mods": {
+    "chagatai": {
+      "repository": "hoseinm1381/aoe4-Chagatai-Khanate",
+      "repository_id": 1450718638,
+      "owner_id": 68851865,
+      "version": "0.7.3",
+      "selection_commit": "0fbf18dc1baf22638bd92f352fe4101bd8cbc80f",
+      "tags": [],
+      "sha256": "a6540843b91bc5fbd08dd84dd269b33ee7510e91f28ce93462799d465b3febc5",
+      "size": 61613869,
+      "asset_id": 884065879
+    },
     "for_the_gods_archipelago": {
       "repository": "overbait/garrison-mods",
       "repository_id": 1493296071,

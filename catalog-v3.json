@@ -79,6 +79,55 @@
     },
     {
       "details": {
+        "id": "chagatai",
+        "name": "Chagatai Khanate",
+        "version": "0.7.3",
+        "summary": "Horses, Mounted Warfare, Pasture Economy.",
+        "description": "The Chagatai Khanate draws its strength from the horse herds of Central Asia. Villagers, Traders and soldiers can mount and dismount, leaving their Horses for other riders.",
+        "author": "hosein81",
+        "civilization": {
+          "period": "1227–1705 CE",
+          "difficulty": 3,
+          "tagline": "Horses, Mounted Warfare, Pasture Economy",
+          "bonuses": [
+            "Start with 5 Horses. Each can serve as a mount or provide 400 Food.",
+            "Horse Pastures provide a Horse on completion and one every 120 seconds.",
+            "Each nearby Horse Pasture boosts training speed at Encampments and the Ordu of Almaliq by 15%.",
+            "Training a mounted unit uses an idle Horse within 32 meters or costs 80 extra Gold.",
+            "Mounted Villagers gather resources 15% faster.",
+            "Unit tier upgrades apply to both foot and mounted forms.",
+            "Early Jida Light Lancers are available in the Dark Age (I).",
+            "Foot Nökör gain +1 ranged armor for every 10 within 8 meters, up to +3.",
+            "Yam Logistics increases land unit movement speed by 5%.",
+            "Markets import Horses for Gold. Kebek's Royal Mint sells Horses for 50 Gold each.",
+            "Ili Royal Pastures breed War Horses with +40% health or Fattened Horses worth 600 Food."
+          ]
+        },
+        "min_garrison": "0.1.25",
+        "updated": "2026-12-13",
+        "content_types": [
+          "civilization"
+        ],
+        "changelog": "Herd Horses now request their full fall animation. The red meat and pale ribs wrap around both flanks of the carcass. New portraits distinguish Mount, Dismount, Import Horse and the food remains."
+      },
+      "bundle_key": "chagatai",
+      "roles": [
+        "civilization"
+      ],
+      "package": {
+        "url": "https://github.com/hoseinm1381/aoe4-Chagatai-Khanate/releases/download/chagatai-v0.7.3/chagatai-0.7.3.zip",
+        "sha256": "a6540843b91bc5fbd08dd84dd269b33ee7510e91f28ce93462799d465b3febc5",
+        "size": 61613869
+      },
+      "cover": {
+        "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/a0a9a4d766bcb3aada51cbfc06f3712f516fc7e3a406d5ba3d2617f842ecf24d.png",
+        "sha256": "a0a9a4d766bcb3aada51cbfc06f3712f516fc7e3a406d5ba3d2617f842ecf24d",
+        "size": 552932
+      },
+      "category": "civilizations"
+    },
+    {
+      "details": {
         "id": "football_45_bundle",
         "name": "OverFootball",
         "version": "0.9.3",

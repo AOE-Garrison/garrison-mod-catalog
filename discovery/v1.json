@@ -28,6 +28,19 @@
       "card_url": "garrison://install/brass_birmingham_p0"
     },
     {
+      "id": "chagatai",
+      "version": "0.7.3",
+      "name": "Chagatai Khanate",
+      "summary": "Horses, Mounted Warfare, Pasture Economy.",
+      "min_garrison": "0.1.25",
+      "roles": [
+        "civilization"
+      ],
+      "package_size": 61613869,
+      "package_sha256": "a6540843b91bc5fbd08dd84dd269b33ee7510e91f28ce93462799d465b3febc5",
+      "card_url": "garrison://install/chagatai"
+    },
+    {
       "id": "football_45_bundle",
       "version": "0.9.3",
       "name": "OverFootball",
