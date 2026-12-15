@@ -28,6 +28,17 @@
       "size": 37400738,
       "asset_id": 868068014
     },
+    "korea": {
+      "repository": "hoseinm1381/aoe4-korea",
+      "repository_id": 1438970760,
+      "owner_id": 68851865,
+      "version": "0.7.3",
+      "selection_commit": "67c2823b818c28d4006c5e7f5dfb0e7b8e73a92c",
+      "tags": [],
+      "sha256": "6175100e135436bef2da5075939e5c08eda4d3986e77424e96a19a5b4b813267",
+      "size": 188641334,
+      "asset_id": 884071867
+    },
     "taunt_wheel": {
       "repository": "overbait/garrison-mods",
       "repository_id": 1493296071,

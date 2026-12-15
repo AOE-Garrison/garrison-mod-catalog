@@ -94,6 +94,19 @@
       "card_url": "garrison://install/halloween_research_combat_02"
     },
     {
+      "id": "korea",
+      "version": "0.7.3",
+      "name": "Koreans",
+      "summary": "Literature, Scholars, Foreign Technologies.",
+      "min_garrison": "0.1.25",
+      "roles": [
+        "civilization"
+      ],
+      "package_size": 188641334,
+      "package_sha256": "6175100e135436bef2da5075939e5c08eda4d3986e77424e96a19a5b4b813267",
+      "card_url": "garrison://install/korea"
+    },
+    {
       "id": "modding_showcase_full",
       "version": "0.1.2",
       "name": "Modding Showcase",

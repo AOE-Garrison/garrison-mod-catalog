@@ -257,6 +257,51 @@
     },
     {
       "details": {
+        "id": "korea",
+        "name": "Koreans",
+        "version": "0.7.3",
+        "summary": "Literature, Scholars, Foreign Technologies.",
+        "description": "Koreans turn scholarship into military strength. Scholars and Seowons support Literature income and Korean research, opening access to foreign technologies. Transform eligible archers and horsemen, field Hwacha barrages, and choose specialized landmarks to build a flexible economy and army.",
+        "author": "hosein81 and chilly5",
+        "updated": "2026-12-13",
+        "min_garrison": "0.1.25",
+        "content_types": [
+          "civilization"
+        ],
+        "changelog": "Literature, kills and the technology list move to a new upper-right panel. Seowon Academy, the Stone Pagoda, Gate of Reverence, Gyeongbok Palace, Mountain Fortress and Hwacha show stronger player colors. The Gate and Fortress turn 180°. Each Hwacha wheel now has a native rolling controller entry.",
+        "civilization": {
+          "period": "668–1592 CE",
+          "difficulty": 3,
+          "tagline": "Literature, Scholars, Foreign Technologies",
+          "bonuses": [
+            "Literature and Scholars: Seowons generate Literature from nearby trees. Each garrisoned Seonbi Scholar increases the Seowon's base Literature income by 25%; Hangul Script raises this to 40%. Nearby Outposts and Keeps provide additional Literature.",
+            "Foreign Technologies: Begin with 2 research allowances. Use Literature and allowances to acquire foreign technologies through the Korean research system. Seon Deok Observatory grants 2 more allowances and 4 distinct foreign offers once, then refunds 15% of Literature actually paid for successful research.",
+            "Hwarang Adaptation: Transform eligible mounted and dismounted Hwarang to adapt your army. Bulguksa Temple trains Hwarang using Literature only. The two forms fill different mounted and infantry roles.",
+            "Korean Military: Field Gapsa infantry, Tiger Hunters and Hwacha. The Gyeongbok Palace landmark functions as a Keep and provides Hwacha access. Korean Keeps train supported Korean units with a 30% Literature discount.",
+            "Stone Pagoda: Receive one free Villager for each completed technology, up to 8 Villagers. This reward requires the Stone Pagoda landmark.",
+            "Righteous Army: Gate of Reverence deploys autonomous Righteous Army Monks. These landmark troops act independently rather than following ordinary player unit commands.",
+            "Hall of Worthies: Issue decrees for 300 Literature. Each lasts 60 seconds with a 120-second cooldown; different decrees can be active together. These commands require the Hall of Worthies landmark."
+          ]
+        }
+      },
+      "bundle_key": "korea",
+      "roles": [
+        "civilization"
+      ],
+      "package": {
+        "url": "https://github.com/hoseinm1381/aoe4-korea/releases/download/korea-v0.7.3/korea-0.7.3.zip",
+        "sha256": "6175100e135436bef2da5075939e5c08eda4d3986e77424e96a19a5b4b813267",
+        "size": 188641334
+      },
+      "cover": {
+        "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/fe9fd78ab81c8ff8ae45ea427620593003e382aa00ef8ebdf66ae49804621e9b.png",
+        "sha256": "fe9fd78ab81c8ff8ae45ea427620593003e382aa00ef8ebdf66ae49804621e9b",
+        "size": 1191580
+      },
+      "category": "civilizations"
+    },
+    {
+      "details": {
         "id": "modding_showcase_full",
         "name": "Modding Showcase",
         "version": "0.1.2",
