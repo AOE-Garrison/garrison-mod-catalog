@@ -1,5 +1,16 @@
 {
   "schema": "garrison.moderation/v1",
-  "requests": {},
+  "requests": {
+    "1": {
+      "action": "verify",
+      "by": "overbait",
+      "reason": "",
+      "ticket": "21bd09fec1ab35d233efe9eb200bb6ab0ef350c5fe66481ecab6da9155381e32",
+      "id": "persia",
+      "repository": "hoseinm1381/aoe4-persia",
+      "owner_id": 68851865,
+      "repository_id": 1438970675
+    }
+  },
   "rejected": {}
 }
