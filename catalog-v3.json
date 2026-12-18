@@ -336,45 +336,46 @@
     },
     {
       "details": {
-        "id": "persians_independent",
+        "id": "persia",
         "name": "Persians",
-        "version": "0.1.0",
-        "summary": "Iranian dynasties, Divans and trade shape the Persian economy and army.",
-        "min_garrison": "0.1.8",
+        "version": "0.7.14",
+        "summary": "Divans, Mobile Armies, Trade.",
+        "description": "Persians develop through Economic and Military Divans, specialized landmarks and trade. Field Assassins, Persian handgunners, cavalry and Zamburaks, then combine their strengths to control the right matchups. Flexible development paths reward careful army composition and a well-supported economy.",
+        "author": "hosein81 and chilly5",
+        "updated": "2026-12-14",
+        "min_garrison": "0.1.25",
         "content_types": [
           "civilization"
         ],
-        "updated": "2026-10-29",
-        "author": "hosein81 and chilly5",
-        "description": "The Persians build their strength through Iranian dynasties, Divans and trade. Advancing a dynasty upgrades the army, while Divans oversee nearby economic or military buildings. Caravanserais protect passing Traders and speed their journeys. Specialized troops reward careful army composition and the right matchups.",
-        "changelog": "First independent Garrison release. Separate civilization selection with Tuning Pack = None; native technology tree, Overview bonuses and flag presentation. Accepted gameplay, art and audio archive preserved unchanged. Known source model and texture defects remain under author development.",
+        "changelog": "The Assassin Brotherhood deploys a Hashashin at the selected visible location for 100 Gold. The contract recharges in 60 seconds. The Hashashin deals 25 melee damage and gains 25 more on the first strike from stealth before armor.",
         "civilization": {
-          "period": "934 - 1629 CE",
-          "difficulty": 3,
-          "tagline": "Iranian Dynasties, Divans, Trade",
+          "period": "934–1629 CE",
+          "difficulty": 2,
+          "tagline": "Divans, Mobile Armies, Trade",
           "bonuses": [
-            "Advance Iranian dynasties to unlock army veterancy.",
-            "Divans supervise nearby economic or military buildings.",
-            "Caravanserais improve the protection and speed of passing Traders.",
-            "Specialized unique units excel against their intended counters.",
-            "Mills create orchards near Berries; Villagers gather Berries faster.",
-            "Daylamite, Qizilbash, Savar, Assassin and Zamburak."
+            "Divan of Commerce: Supervise economic drop-off buildings to receive 20% bonus resources and accelerate their research. Position Divans to support your gathering sites.",
+            "Divan of War: Supervise military production and technology buildings to increase unit production speed by 150%. Economic and Military Divans support different development paths.",
+            "Iranian Dynasties: Advance through Iranian dynasties using Divan research. Dynastic Reform grants a gathering bonus determined by the dynasty active when it is researched: 4%, 7%, 12% or 19%. The Il-Khanid Dynasty normally requires Castle Age. A functioning Gundeshapur allows earlier research in Feudal Age. Dynastic Reform choices are mutually exclusive.",
+            "Caravanserais: Nearby Traders move 30% faster and gain 8 armor. The Grand Caravanserai also makes Traders 33% cheaper. Protect the trade route to maintain these benefits.",
+            "Specialized Armies: Combine Daylamites, mounted Qizilbash, Savars, Hashashin and Zamburaks. Divan research improves specific troops; these upgrades are listed under Unique Technologies.",
+            "Assassin Brotherhood: The landmark provides Spy Network: +50 line of sight for 2 minutes, with a 3-minute cooldown. Assassination Contract costs 100 Gold to deploy a Hashashin at a visible location, with a 1-minute cooldown.",
+            "Imperial Production: Ali Qapu produces discounted mixed armies. Shah Abbas Factory produces siege for Gold only at a 25% discount and provides access to Zamburaks. These benefits require their respective landmarks."
           ]
         }
       },
-      "bundle_key": "persians_independent",
+      "bundle_key": "persia",
       "roles": [
         "civilization"
       ],
       "package": {
-        "url": "https://github.com/AOE-Garrison/garrison-mod-catalog/releases/download/persians_independent-v0.1.0/persians_independent-0.1.0.zip",
-        "sha256": "1dea196fb58b43a2c5d9d469e2e21201171ad95ef513709c9e424d3ce6af6282",
-        "size": 261415373
+        "url": "https://github.com/hoseinm1381/aoe4-persia/releases/download/persia-v0.7.14/persia-0.7.14.zip",
+        "sha256": "07c09b91911c164dab05f24bea71207f11e95d8147d3f76ce5e7488778f49fc7",
+        "size": 170365874
       },
       "cover": {
-        "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/3a71e614c2dea75a0b2e3fe7ed72f773af9222170bc9db576b0d87aadb1f16a5.png",
-        "sha256": "3a71e614c2dea75a0b2e3fe7ed72f773af9222170bc9db576b0d87aadb1f16a5",
-        "size": 220637
+        "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/662c0226b5d3b79f6671059080fff4c65fb6fce226198b907702e31a86346c53.png",
+        "sha256": "662c0226b5d3b79f6671059080fff4c65fb6fce226198b907702e31a86346c53",
+        "size": 4046704
       },
       "category": "civilizations"
     },

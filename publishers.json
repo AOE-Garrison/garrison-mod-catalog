@@ -157,6 +157,9 @@
       "mods": {
         "vietnamese_independent": {
           "category": "civilizations"
+        },
+        "persians_independent": {
+          "category": "civilizations"
         }
       }
     },
@@ -168,12 +171,7 @@
       "verified_by": "overbait",
       "mods": {
         "persia": {
-          "category": "civilizations",
-          "replaces": {
-            "id": "persians_independent",
-            "version": "0.1.0",
-            "sha256": "1dea196fb58b43a2c5d9d469e2e21201171ad95ef513709c9e424d3ce6af6282"
-          }
+          "category": "civilizations"
         }
       }
     }

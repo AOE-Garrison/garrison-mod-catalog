@@ -67,50 +67,6 @@
     },
     {
       "details": {
-        "id": "persians_independent",
-        "name": "Persians",
-        "version": "0.1.0",
-        "summary": "Iranian dynasties, Divans and trade shape the Persian economy and army.",
-        "min_garrison": "0.1.8",
-        "content_types": [
-          "civilization"
-        ],
-        "updated": "2026-10-29",
-        "author": "hosein81 and chilly5",
-        "description": "The Persians build their strength through Iranian dynasties, Divans and trade. Advancing a dynasty upgrades the army, while Divans oversee nearby economic or military buildings. Caravanserais protect passing Traders and speed their journeys. Specialized troops reward careful army composition and the right matchups.",
-        "changelog": "First independent Garrison release. Separate civilization selection with Tuning Pack = None; native technology tree, Overview bonuses and flag presentation. Accepted gameplay, art and audio archive preserved unchanged. Known source model and texture defects remain under author development.",
-        "civilization": {
-          "period": "934 - 1629 CE",
-          "difficulty": 3,
-          "tagline": "Iranian Dynasties, Divans, Trade",
-          "bonuses": [
-            "Advance Iranian dynasties to unlock army veterancy.",
-            "Divans supervise nearby economic or military buildings.",
-            "Caravanserais improve the protection and speed of passing Traders.",
-            "Specialized unique units excel against their intended counters.",
-            "Mills create orchards near Berries; Villagers gather Berries faster.",
-            "Daylamite, Qizilbash, Savar, Assassin and Zamburak."
-          ]
-        }
-      },
-      "bundle_key": "persians_independent",
-      "roles": [
-        "civilization"
-      ],
-      "package": {
-        "url": "https://github.com/AOE-Garrison/garrison-mod-catalog/releases/download/persians_independent-v0.1.0/persians_independent-0.1.0.zip",
-        "sha256": "1dea196fb58b43a2c5d9d469e2e21201171ad95ef513709c9e424d3ce6af6282",
-        "size": 261415373
-      },
-      "cover": {
-        "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/3a71e614c2dea75a0b2e3fe7ed72f773af9222170bc9db576b0d87aadb1f16a5.png",
-        "sha256": "3a71e614c2dea75a0b2e3fe7ed72f773af9222170bc9db576b0d87aadb1f16a5",
-        "size": 220637
-      },
-      "category": "civilizations"
-    },
-    {
-      "details": {
         "id": "ram_napkin_race",
         "name": "Ram Napkin Race",
         "version": "0.9.11",

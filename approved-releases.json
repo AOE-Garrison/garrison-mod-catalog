@@ -50,6 +50,17 @@
       "size": 188641334,
       "asset_id": 884071867
     },
+    "persia": {
+      "repository": "hoseinm1381/aoe4-persia",
+      "repository_id": 1438970675,
+      "owner_id": 68851865,
+      "version": "0.7.14",
+      "selection_commit": "14a14a3b957fb4f9f25e311db3c569f467d9d2b3",
+      "tags": [],
+      "sha256": "07c09b91911c164dab05f24bea71207f11e95d8147d3f76ce5e7488778f49fc7",
+      "size": 170365874,
+      "asset_id": 900477470
+    },
     "taunt_wheel": {
       "repository": "overbait/garrison-mods",
       "repository_id": 1493296071,
