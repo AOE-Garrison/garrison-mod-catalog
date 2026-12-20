@@ -1,0 +1,39 @@
+name: Update mod download counts
+on:
+  schedule:
+    - cron: '43 3 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['scripts/download_counts.py', '.github/workflows/downloads.yml']
+permissions:
+  contents: write
+concurrency:
+  group: catalog-download-counts
+  cancel-in-progress: false
+jobs:
+  counts:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - name: Read public release metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/download_counts.py
+      - name: Publish only changed counts
+        run: |
+          git add -- downloads.json downloads-assets.json
+          if ! git diff --cached --quiet; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git commit -m 'Refresh mod download counts'
+            git push origin HEAD:main
+          fi

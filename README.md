@@ -4,6 +4,26 @@ Public mod catalog for Garrison. Players can browse and download without a GitHu
 
 Each release ZIP contains `garrison.json`, its referenced archives and an optional cover beside the manifest. The manifest supplies release details. `catalog.config.json` selects the version and browsing category for each mod ID; `catalog.json` and `covers/` are generated.
 
+## Download counts
+
+**Update mod download counts** runs daily at 03:43 UTC, on changes to the
+collector or its workflow on main, and on manual dispatch. The job updates
+`downloads.json` and the per-asset history in `downloads-assets.json` together.
+Keep both files. The player reads only the totals.
+
+Each active mod accumulates GitHub downloads of its published ZIPs, including
+earlier versions and releases hosted by its author. The collector checks exact
+URLs and SHA-256 against the committed catalog history and deduplicates by
+asset ID. Deleted files retain their last known values. Files already missing
+at first collection have no recoverable count. Updates, direct downloads and
+automated checks can contribute. These numbers cannot identify unique players.
+
+To rehearse without publishing, run
+`python scripts/download_counts.py --output-dir ../counts-check` in a full
+checkout of main with GitHub CLI authenticated. This reads release metadata
+without downloading packages. Repeat in the same output directory to reuse
+the previous observations.
+
 ## Verified publishers
 
 [overbait/garrison-mods](https://github.com/overbait/garrison-mods) is enrolled for the twelve IDs in the [catalog registry](publishers.json). The registry also lists four repositories maintained by [hoseinm1381](https://github.com/hoseinm1381) for Berbers, Chagatai Khanate, Koreans and Vietnamese. Each repository can offer releases only for its registered IDs. Each new version needs its own [catalog approval](approved-releases.json). Existing central ZIPs remain available under their original versions.
