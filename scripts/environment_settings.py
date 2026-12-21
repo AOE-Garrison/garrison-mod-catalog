@@ -1,4 +1,5 @@
-"""Data-only environment declarations shared by packaging and catalog validation."""
+"""Data-only SGA and environment checks shared by packaging and the catalog."""
+import hashlib
 import json
 import re
 import struct
@@ -170,11 +171,71 @@ def _versioned_transport(stream, offset, stored, size, storage, end):
     return len(raw) != size or CALL_PROTOCOL in raw
 
 
+_FILE = struct.Struct("<IIQIIBBI")
+_CHUNK = 1024 * 1024
+
+
+def _verify_files(stream, table, files, count, base, directory_size, data, data_size):
+    """Check the stored bytes in physical order, including non-data TOCs.
+
+    A ZIP stream can rewind all the way to its start on a backwards seek.
+    Keep the small block hashes in memory and make one forward pass over
+    member data. Do not inflate textures, sounds or other SGA payloads.
+    """
+    hashes, length, block = struct.unpack_from("<3I", table, 32)
+    if length and (hashes < len(table) or hashes + length > directory_size or length > 64 * 1024 * 1024):
+        raise ValueError("Invalid or oversized SGA hash table")
+    recorded = _read(stream, base + hashes, length, base + directory_size) if length else b""
+    records = range(files, files + count * _FILE.size, _FILE.size)
+    end = hash_bytes = 0
+    for pos in sorted(records, key=lambda p: struct.unpack_from("<Q", table, p + 8)[0]):
+        _, start, offset, stored, size, check, storage, crc = _FILE.unpack_from(table, pos)
+        if offset + stored > data_size or (stored and offset < end):
+            raise ValueError("Invalid or overlapping SGA file range")
+        if not storage and stored != size:
+            raise ValueError("Invalid uncompressed SGA file length")
+        end = max(end, offset + stored)
+        # Version 11 uses 4 for SHA1Blocks. Even an empty file has a block.
+        if check == 4:
+            if not block:
+                raise ValueError("Missing SGA block size")
+            blocks = max(1, (stored + block - 1) // block)
+            hash_bytes += blocks * 20
+            if hash_bytes > len(recorded) or start + blocks * 20 > len(recorded):
+                raise ValueError("Missing SGA member hashes")
+        else:
+            blocks = 1
+        if not crc and check != 4:
+            continue
+        if stored:
+            stream.seek(data + offset)
+        remainder = stored
+        actual = 0
+        for i in range(blocks):
+            digest = hashlib.sha1(usedforsecurity=False) if check == 4 else None
+            left = min(remainder, block) if digest else remainder
+            while left:
+                chunk = stream.read(min(_CHUNK, left))
+                if not chunk:
+                    raise ValueError("Truncated SGA member")
+                if digest:
+                    digest.update(chunk)
+                actual = zlib.crc32(chunk, actual)
+                left -= len(chunk)
+                remainder -= len(chunk)
+            if digest and digest.digest() != recorded[start + i * 20:start + (i + 1) * 20]:
+                raise ValueError("SGA member SHA1 block mismatch")
+        if crc and actual != crc:
+            raise ValueError("SGA member CRC32 mismatch")
+
+
 def inventory(stream, length):
-    """Read v11 directory records, an optional marker and the shared SCAR transport.
+    """Verify v11 member data and read environment and script requirements.
 
     Opaque legacy packages pass through without environment declarations.
     """
+    if not length:
+        raise ValueError("Empty SGA archive")
     header = stream.read(428)
     if not header.startswith(b"_ARCHIVE"):
         return Inventory(None)
@@ -184,20 +245,21 @@ def inventory(stream, length):
         raise ValueError("Expected an AoE IV v11 SGA")
     owner = header[12:140].decode("utf-16-le").split("\0", 1)[0]
     base, length_table, data, length_data = struct.unpack_from("<QIQQ", header, 140)
-    if (base + length_table > length or data + length_data > length
+    if (min(base, data) < 428 or base + length_table > length or data + length_data > length
+            or (base < data + length_data and data < base + length_table)
             or length_table < 44):
         raise ValueError("Invalid or oversized SGA directory")
-    # The hash block can dwarf the directory. Read only through the names.
+    # Read only through the names before checking the hash table bounds.
     directory = _read(stream, base, 44, length)
     names, nn = struct.unpack_from("<2I", directory, 24)
     if not 44 <= names + nn <= min(length_table, 128 * 1024 * 1024):
         raise ValueError("Invalid SGA string table")
     table = directory + _read(stream, base + 44, names + nn - 44, length)
-    length_table = len(table)
     toc, nt, folders, nd, files, nf, names, nn = struct.unpack_from("<8I", table)
-    if (nt > 1024 or nd + nf > 1000000 or toc + nt * 148 > length_table
-            or folders + nd * 20 > length_table or files + nf * 30 > length_table
-            or names + nn > length_table):
+    if not nt or not nd or not nf:
+        raise ValueError("Empty SGA archive")
+    if (nt > 1024 or nd + nf > 1000000 or toc + nt * 148 > len(table)
+            or folders + nd * 20 > len(table) or files + nf * _FILE.size > len(table)):
         raise ValueError("Invalid SGA directory counts")
 
     def name(index):
@@ -213,12 +275,12 @@ def inventory(stream, length):
     bridge = False
     transport = None
     visited = set()
+    seen = bytearray(nf)
     path_bytes = 0
     count = 0
     for i in range(nt):
         alias, _, _, _, _, _, root = struct.unpack_from("<64s64s5I", table, toc + i * 148)
-        if alias.partition(b"\0")[0].lower() != b"data":
-            continue
+        is_data = alias.partition(b"\0")[0].lower() == b"data"
         pending = [(root, b"")]
         while pending:
             index, prefix = pending.pop()
@@ -237,11 +299,15 @@ def inventory(stream, length):
                 raise ValueError("Invalid SGA directory range")
             pending.extend((child, prefix) for child in range(a, b))
             for j in range(first, last):
-                label, _, offset, stored, size, _, storage, _ = struct.unpack_from(
-                    "<IIQIIBBI", table, files + j * 30)
+                if seen[j]:
+                    raise ValueError("Repeated SGA file index")
+                seen[j] = 1
+                label, _, offset, stored, size, _, storage, _ = _FILE.unpack_from(table, files + j * _FILE.size)
                 path = prefix + name(label)
                 if offset + stored > length_data:
                     raise ValueError("Invalid SGA file range")
+                if not is_data:
+                    continue
                 if path == b"garrison/environment.json":
                     if marker is not None:
                         raise ValueError("Duplicate environment declaration")
@@ -256,6 +322,9 @@ def inventory(stream, length):
                     lobby = True
                 elif size and re.fullmatch(rb"scar/(terrainlayout|winconditions)/[a-z0-9_-]{1,259}\.(lua|scar|bin)", path):
                     scripts.add(path.decode("ascii"))
+    if count != nf:
+        raise ValueError("Unreachable SGA members")
+    _verify_files(stream, table, files, nf, base, length_table, data, length_data)
     if not bridge and transport:
         bridge = _versioned_transport(stream, *transport)
     return Inventory(owner, frozenset(scripts), marker, marker is not None and nf == 1, lobby, bridge)
