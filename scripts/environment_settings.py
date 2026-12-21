@@ -8,6 +8,17 @@ from typing import NamedTuple
 
 MIN_CLIENT = "0.1.24"  # Earliest reader of existing environment declarations.
 MATCH_CLIENT = "0.1.25"  # New weather packages require per-match activation.
+# Lobby scripts and UI pages (garrison/lobby/, garrison/ui/) are read only by the
+# agent that came with 0.2; an older client would install the mod and skip them.
+LOBBY_CLIENT = "0.2.0"
+# The generated 0.2 runtime always carries Result. Hand-assembled archives
+# sometimes include only garrison.scar, so also identify its call protocol.
+BRIDGE_CLIENT = "0.2.0"
+BRIDGE_MODULE = "scar/garrison/modules/result.scar"
+BRIDGE_PATHS = (BRIDGE_MODULE.encode("ascii"), b"scar/garrison/modules/result.bin")
+TRANSPORT_PATHS = (b"scar/garrison/garrison.scar", b"scar/garrison/garrison.bin")
+CALL_PROTOCOL = b"garrison.call/v2"
+LOBBY_PREFIXES = (b"garrison/lobby/", b"garrison/ui/")
 FIELDS = {
     "system_enabled": bool, "seasonal_surfaces": bool, "calendar_snowfall": bool,
     "ground_mist": (0, 1), "water_ice": (0, 1),
@@ -88,6 +99,8 @@ class Inventory(NamedTuple):
     scripts: frozenset[str] = frozenset()
     marker: dict | None = None
     settings_only: bool = False
+    lobby: bool = False
+    bridge: bool = False
 
 
 def loads(raw):
@@ -139,8 +152,26 @@ def _marker(stream, offset, stored, size, storage, end):
     return validate(loads(raw.decode("utf-8")))
 
 
+def _versioned_transport(stream, offset, stored, size, storage, end):
+    """Recognize the protocol tag in one bounded transport. Never execute it."""
+    # The current bridge is under 24 KiB. Unknown or oversized transports get
+    # the conservative floor. No per-script scan or unbounded decompression.
+    if max(stored, size) > 256 * 1024 or storage not in (0, 1, 2):
+        return True
+    raw = _read(stream, offset, stored, end)
+    if storage:
+        decoder = zlib.decompressobj(-zlib.MAX_WBITS)
+        try:
+            raw = decoder.decompress(raw[2:], size + 1)
+        except zlib.error:
+            return True
+        if not decoder.eof:
+            return True
+    return len(raw) != size or CALL_PROTOCOL in raw
+
+
 def inventory(stream, length):
-    """Read v11 directory records and at most one small marker. Never extract or run scripts.
+    """Read v11 directory records, an optional marker and the shared SCAR transport.
 
     Opaque legacy packages pass through without environment declarations.
     """
@@ -178,6 +209,9 @@ def inventory(stream, length):
 
     scripts = set()
     marker = None
+    lobby = False
+    bridge = False
+    transport = None
     visited = set()
     path_bytes = 0
     count = 0
@@ -212,9 +246,19 @@ def inventory(stream, length):
                     if marker is not None:
                         raise ValueError("Duplicate environment declaration")
                     marker = _marker(stream, data + offset, stored, size, storage, data + length_data)
+                elif size and path in BRIDGE_PATHS:
+                    bridge = True
+                elif size and path in TRANSPORT_PATHS:
+                    if transport is not None:
+                        bridge = True  # Multiple representations cannot prove a 0.1-only runtime.
+                    transport = (data + offset, stored, size, storage, data + length_data)
+                elif size and path.startswith(LOBBY_PREFIXES):
+                    lobby = True
                 elif size and re.fullmatch(rb"scar/(terrainlayout|winconditions)/[a-z0-9_-]{1,259}\.(lua|scar|bin)", path):
                     scripts.add(path.decode("ascii"))
-    return Inventory(owner, frozenset(scripts), marker, marker is not None and nf == 1)
+    if not bridge and transport:
+        bridge = _versioned_transport(stream, *transport)
+    return Inventory(owner, frozenset(scripts), marker, marker is not None and nf == 1, lobby, bridge)
 
 
 class Plan:
@@ -225,6 +269,8 @@ class Plan:
         self.projection = None
         self.settings_only = set()
         self.embedded = {}
+        self.lobby = False
+        self.bridge = False
 
     @property
     def required(self):
@@ -232,12 +278,18 @@ class Plan:
 
     def minimum_client(self, pending=None):
         """Include map settings when previewing before a separate map is cooked."""
+        if self.bridge:
+            return BRIDGE_CLIENT
+        if self.lobby:
+            return LOBBY_CLIENT
         if self.weather or any("weather" in value for value in (pending or {}).values()):
             return MATCH_CLIENT
         return MIN_CLIENT if self.required or pending else None
 
     def add(self, key, facts, declaration=None):
-        owner, scripts, marker, only = facts
+        owner, scripts, marker, only = facts[:4]
+        self.lobby |= bool(getattr(facts, "lobby", False))
+        self.bridge |= bool(getattr(facts, "bridge", False))
         if marker is not None:
             self.embedded[key] = marker
             if declaration is not None and not same_declaration(marker, declaration):

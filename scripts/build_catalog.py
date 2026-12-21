@@ -169,6 +169,10 @@ def inspect_package(path: Path, *, author_package=False) -> tuple[dict, list[str
                 plan.add(member["mod_key"], settings.inventory(stream, info.file_size), member.get("environment"))
         if plan.required and version_order(details["min_garrison"]) < version_order(settings.MIN_CLIENT):
             raise ValueError(f"Environment declarations require min_garrison >= {settings.MIN_CLIENT}")
+        if plan.bridge and version_order(details["min_garrison"]) < version_order(settings.BRIDGE_CLIENT):
+            raise ValueError(f"The versioned SCAR bridge requires min_garrison >= {settings.BRIDGE_CLIENT}")
+        if plan.lobby and version_order(details["min_garrison"]) < version_order(settings.LOBBY_CLIENT):
+            raise ValueError(f"Lobby scripts and UI pages require min_garrison >= {settings.LOBBY_CLIENT}")
         if len(plan.settings_only) == len(roles) and details.get("content_types"):
             raise ValueError("A settings-only package has no lobby components")
         if len(roles) != 1 and set(roles) & {"ui-colors", "player-colors"}:
