@@ -1,0 +1,181 @@
+{
+  "assets": {
+    "596051839": {
+      "count": 5,
+      "mod": "ram_napkin_race"
+    },
+    "596437982": {
+      "count": 9,
+      "mod": "ram_napkin_race"
+    },
+    "598812811": {
+      "count": 9,
+      "mod": "ram_napkin_race"
+    },
+    "599047032": {
+      "count": 6,
+      "mod": "modding_showcase_full"
+    },
+    "608406191": {
+      "count": 8,
+      "mod": "modding_showcase_full"
+    },
+    "608406873": {
+      "count": 8,
+      "mod": "ram_napkin_race"
+    },
+    "632007224": {
+      "count": 5,
+      "mod": "football_45_bundle"
+    },
+    "679681460": {
+      "count": 5,
+      "mod": "halloween_research_combat_02"
+    },
+    "679686508": {
+      "count": 7,
+      "mod": "santa_level_1_movement_lab"
+    },
+    "679688526": {
+      "count": 3,
+      "mod": "game_enchancements_r06"
+    },
+    "689075555": {
+      "count": 3,
+      "mod": "ui_colors"
+    },
+    "690015045": {
+      "count": 6,
+      "mod": "ui_colors"
+    },
+    "690015164": {
+      "count": 5,
+      "mod": "game_enchancements_r06"
+    },
+    "693129047": {
+      "count": 7,
+      "mod": "berbers"
+    },
+    "696014291": {
+      "count": 7,
+      "mod": "player_colors"
+    },
+    "711289594": {
+      "count": 2,
+      "mod": "brass_birmingham_p0"
+    },
+    "711317889": {
+      "count": 7,
+      "mod": "brass_birmingham_p0"
+    },
+    "742271066": {
+      "count": 5,
+      "mod": "football_45_bundle"
+    },
+    "742276812": {
+      "count": 5,
+      "mod": "ram_napkin_race"
+    },
+    "742307061": {
+      "count": 8,
+      "mod": "modding_showcase_full"
+    },
+    "822340719": {
+      "count": 9,
+      "mod": "football_45_bundle"
+    },
+    "822345198": {
+      "count": 8,
+      "mod": "ram_napkin_race"
+    },
+    "822345629": {
+      "count": 6,
+      "mod": "halloween_research_combat_02"
+    },
+    "822349595": {
+      "count": 2,
+      "mod": "for_the_gods_archipelago"
+    },
+    "822691123": {
+      "count": 2,
+      "mod": "for_the_gods_archipelago"
+    },
+    "822702213": {
+      "count": 7,
+      "mod": "for_the_gods_archipelago"
+    },
+    "842147518": {
+      "count": 2,
+      "mod": "spherical_world"
+    },
+    "842147788": {
+      "count": 2,
+      "mod": "ultimate_skies"
+    },
+    "842153286": {
+      "count": 6,
+      "mod": "berbers"
+    },
+    "842293654": {
+      "count": 3,
+      "mod": "spherical_world"
+    },
+    "842294026": {
+      "count": 3,
+      "mod": "ultimate_skies"
+    },
+    "842326256": {
+      "count": 4,
+      "mod": "spherical_world"
+    },
+    "842346410": {
+      "count": 12,
+      "mod": "ultimate_skies"
+    },
+    "858166750": {
+      "count": 7,
+      "mod": "spherical_world"
+    },
+    "858167026": {
+      "count": 10,
+      "mod": "ultimate_skies"
+    },
+    "867884904": {
+      "count": 7,
+      "mod": "for_the_gods_archipelago"
+    },
+    "868068014": {
+      "count": 6,
+      "mod": "for_the_gods_archipelago"
+    },
+    "875720083": {
+      "count": 6,
+      "mod": "taunt_wheel"
+    },
+    "875975571": {
+      "count": 5,
+      "mod": "ultimate_skies"
+    },
+    "884065879": {
+      "count": 7,
+      "mod": "chagatai"
+    },
+    "884071867": {
+      "count": 8,
+      "mod": "korea"
+    },
+    "884077877": {
+      "count": 10,
+      "mod": "vietnam"
+    },
+    "884083095": {
+      "count": 11,
+      "mod": "berbers"
+    },
+    "900477470": {
+      "count": 7,
+      "mod": "persia"
+    }
+  },
+  "schema": "garrison.download-assets/v1"
+}

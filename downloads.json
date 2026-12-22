@@ -1,0 +1,23 @@
+{
+  "mods": {
+    "berbers": 24,
+    "brass_birmingham_p0": 9,
+    "chagatai": 7,
+    "football_45_bundle": 19,
+    "for_the_gods_archipelago": 24,
+    "game_enchancements_r06": 8,
+    "halloween_research_combat_02": 11,
+    "korea": 8,
+    "modding_showcase_full": 22,
+    "persia": 7,
+    "player_colors": 7,
+    "ram_napkin_race": 44,
+    "santa_level_1_movement_lab": 7,
+    "spherical_world": 16,
+    "taunt_wheel": 6,
+    "ui_colors": 9,
+    "ultimate_skies": 32,
+    "vietnam": 10
+  },
+  "schema": "garrison.downloads/v1"
+}
