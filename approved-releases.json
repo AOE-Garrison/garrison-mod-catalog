@@ -23,6 +23,20 @@
       "size": 61613869,
       "asset_id": 884065879
     },
+    "football_45_bundle": {
+      "repository": "overbait/garrison-mods",
+      "repository_id": 1493296071,
+      "owner_id": 212642552,
+      "version": "0.9.4",
+      "selection_commit": "5c729b3da119accdf93f9e01faa40a6c2aebeea6",
+      "tags": [
+        "map",
+        "tuning-pack"
+      ],
+      "sha256": "ff8aa16b708453457e408c7fe2dc5ed3265073ae9d48055c900fe10a2e264ce2",
+      "size": 269507329,
+      "asset_id": 929433203
+    },
     "for_the_gods_archipelago": {
       "repository": "overbait/garrison-mods",
       "repository_id": 1493296071,
