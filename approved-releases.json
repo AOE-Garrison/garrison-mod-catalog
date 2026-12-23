@@ -41,15 +41,15 @@
       "repository": "overbait/garrison-mods",
       "repository_id": 1493296071,
       "owner_id": 212642552,
-      "version": "0.9.4",
-      "selection_commit": "5c729b3da119accdf93f9e01faa40a6c2aebeea6",
+      "version": "0.9.5",
+      "selection_commit": "14df62f3ee7b305ed19189e4b73cf5a9727e255e",
       "tags": [
         "map",
         "tuning-pack"
       ],
-      "sha256": "ff8aa16b708453457e408c7fe2dc5ed3265073ae9d48055c900fe10a2e264ce2",
-      "size": 269507329,
-      "asset_id": 929433203
+      "sha256": "e142608269db2003d27681dfc2530c9c6a80c37f3887703d90676ff0f694f24b",
+      "size": 269507360,
+      "asset_id": 930940010
     },
     "for_the_gods_archipelago": {
       "repository": "overbait/garrison-mods",

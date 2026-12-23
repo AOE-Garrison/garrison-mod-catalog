@@ -131,13 +131,13 @@
       "details": {
         "id": "football_45_bundle",
         "name": "OverFootball",
-        "version": "0.9.4",
+        "version": "0.9.5",
         "summary": "Stadium football with lobby teams and individual player control.",
-        "description": "Play stadium football with one to four participants per team. Each team has seven footballers. Select a free teammate to control and switch to another when needed.\n\nHow to launch\n1. Enable OverFootball in Garrison and press Play.\n2. In a custom lobby, select OverFootball map and OverFootball tuning. Keep the regular game mode.\n3. Choose Team 1 or Team 2 in the AoE IV lobby and close unused slots.\n4. In a two-human 1v1, join opposite teams and wait for the goalkeepers. Each player uses the first row of their keeper's command card. Click button 4 to check in, buttons 1 or 2 to cycle the half length and button 5 to adjust lighting. Match both settings, then click button 3 to toggle Ready. The panel only shows progress. Wait for play to start before moving. Other lobbies use the original setup panel.\n\nAfter kickoff in a two-human 1v1, select an available footballer and wait for confirmation. Check that each action takes effect before repeating it.\n\nRight-click to move. Press Q for a weak kick, W for a strong kick, E to boost, R to follow the ball and T to cheer.\n\nThe top Stamina Info button toggles both team panels. Stamina bars show the controlling participant's lobby colour. Teams wear blue and red. In 1v1, the players keep their lobby colours.\n\nFor solo practice, use one human and three to seven AI slots. Practice participants yield control when you select their footballer.",
+        "description": "Play stadium football with one to four participants per team. Each team has seven footballers. Select a free teammate to control and switch to another when needed.\n\nHow to launch\n1. Enable OverFootball in Garrison and press Play.\n2. In a custom lobby, select OverFootball for both the Crafted Map and Tuning Pack. Keep the regular game mode.\n3. Choose Team 1 or Team 2 in the AoE IV lobby and close unused slots.\n4. In a two-human 1v1, join opposite teams and wait for the goalkeepers. Each player uses the first row of their keeper's command card. Click button 4 to check in, buttons 1 or 2 to cycle the half length and button 5 to adjust lighting. Match both settings, then click button 3 to toggle Ready. The panel only shows progress. Wait for play to start before moving. Other lobbies use the original setup panel.\n\nAfter kickoff in a two-human 1v1, select an available footballer and wait for confirmation. Check that each action takes effect before repeating it.\n\nRight-click to move. Press Q for a weak kick, W for a strong kick, E to boost, R to follow the ball and T to cheer.\n\nThe top Stamina Info button toggles both team panels. Stamina bars show the controlling participant's lobby colour. Teams wear blue and red. In 1v1, the players keep their lobby colours.\n\nFor solo practice, use one human and three to seven AI slots. Practice participants yield control when you select their footballer.\n",
         "author": "overbait",
         "updated": "2026-12-23",
         "min_garrison": "0.2.0",
-        "changelog": "In a two-player match, confirm the half length and lighting on both goalkeeper cards. Player selection and football actions now wait for confirmation from the game.",
+        "changelog": "Choose OverFootball for both the Crafted Map and Tuning Pack. The lobby and setup instructions use the same name.",
         "content_types": [
           "map",
           "tuning-pack"
@@ -149,9 +149,9 @@
         "tuning"
       ],
       "package": {
-        "url": "https://github.com/overbait/garrison-mods/releases/download/football_45_bundle-v0.9.4/football_45_bundle-0.9.4.zip",
-        "sha256": "ff8aa16b708453457e408c7fe2dc5ed3265073ae9d48055c900fe10a2e264ce2",
-        "size": 269507329
+        "url": "https://github.com/overbait/garrison-mods/releases/download/football_45_bundle-v0.9.5/football_45_bundle-0.9.5.zip",
+        "sha256": "e142608269db2003d27681dfc2530c9c6a80c37f3887703d90676ff0f694f24b",
+        "size": 269507360
       },
       "cover": {
         "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/bf4af4ef381cd77ce4d8fa8c281ec78530bb34dca482fd00cfe58af3f46eb84c.jpg",
