@@ -536,16 +536,16 @@
       "details": {
         "id": "ultimate_skies",
         "name": "Ultimate Skies",
-        "version": "0.1.4",
-        "updated": "2026-12-13",
-        "min_garrison": "0.1.27",
+        "version": "0.1.5",
+        "updated": "2026-12-23",
+        "min_garrison": "0.2.1",
         "summary": "Dynamic seasons, weather and lighting, custom forests, snow and ice.",
         "content_types": [
           "game-mode",
           "tuning-pack"
         ],
-        "description": "• Dynamic seasons\n• Dynamic weather and cloud cover\n• Adjustable time of day and lighting\n• Custom forests with seasonal foliage\n• Snow and ice cover\n\nChoose a generated map. Set both Game Mode and Tuning Pack to Ultimate Skies.\n\nPress F7 to adjust time and weather. The clock beside the minimap shows loading progress.\n\nShared weather settings are experimental and require separate two-PC configuration. A guest crash was observed on Intel UHD Graphics 620.\n\nCredits\n\nThe sky and atmospheric scattering use code adapted from Sébastien Hillaire’s SkyAtmosphere implementation (© 2020 Epic Games, Inc., MIT License).\nhttps://github.com/sebh/UnrealEngineSkyAtmosphere\n\nThe renderer uses ReShade by Patrick Mours (BSD-3-Clause) and RenoDX by Carlos Lopez Jr. (MIT). Garrison uses Microsoft’s DirectX Shader Compiler to build terrain shaders locally.\n\nGarrison includes the full license texts and third-party notices.",
-        "changelog": "Updated the forest data for seasonal foliage. Requires Garrison 0.1.27 for the matching autumn crowns and weather renderer. Update Garrison first, then update Ultimate Skies in Catalog.",
+        "description": "Use Garrison 0.2.1 with the Ultimate Skies 1.2.118 component. Ultimate Skies and Ultimate Skies Camera share the same in-game identity. Enable only one variant.\n\nStart a new Skirmish on a generated map. For a private Custom match use the same variant, component and server on both computers.\n\nChoose a generated map and select Ultimate Skies for both Game Mode and Tuning Pack. Press F7 to adjust the season, time and weather. The clock beside the minimap shows loading progress.\n\n• Dynamic seasons\n• Dynamic weather and cloud cover\n• Adjustable time of day and lighting\n• Custom forests with seasonal foliage\n• Snow and ice cover\n\nShared weather is experimental. A guest may see different weather or no snow. A guest crash was observed on Intel UHD Graphics 620.\n\nCredits\n\nThe sky and atmospheric scattering use code adapted from Sébastien Hillaire’s SkyAtmosphere implementation (© 2020 Epic Games, Inc., MIT License).\nhttps://github.com/sebh/UnrealEngineSkyAtmosphere\n\nThe renderer uses ReShade by Patrick Mours (BSD-3-Clause) and RenoDX by Carlos Lopez Jr. (MIT). Garrison uses Microsoft’s DirectX Shader Compiler to build terrain shaders locally.\n\nGarrison includes the full license texts and third-party notices.",
+        "changelog": "Snow tracks respect visibility. The forest and weather effects use the Ultimate Skies 1.2.118 component.",
         "author": "overbait"
       },
       "bundle_key": "ultimate_skies",
@@ -553,9 +553,9 @@
         "tuning"
       ],
       "package": {
-        "url": "https://github.com/overbait/garrison-mods/releases/download/ultimate_skies-v0.1.4/ultimate_skies-0.1.4.zip",
-        "sha256": "3a3a2330d9d414493a75ae38b28b31692e294bb5b2ea97102fc8d44ca286a2dc",
-        "size": 23106873
+        "url": "https://github.com/overbait/garrison-mods/releases/download/ultimate_skies-v0.1.5/ultimate_skies-0.1.5.zip",
+        "sha256": "b647ae6abe40c908371a0484f295b40fd4b213402e780878752290c1388abc95",
+        "size": 22452301
       },
       "cover": {
         "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/2ea90dc2fd7fd29392c89117cd824f0487fffa6639a3b2950767d8961740b6f0.png",
