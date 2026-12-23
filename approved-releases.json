@@ -83,6 +83,20 @@
       "size": 3627152,
       "asset_id": 929423259
     },
+    "halloween_research_combat_02": {
+      "repository": "overbait/garrison-mods",
+      "repository_id": 1493296071,
+      "owner_id": 212642552,
+      "version": "0.23.3",
+      "selection_commit": "d1aba4c6005d960602643729e45b53f24e9d6350",
+      "tags": [
+        "map",
+        "tuning-pack"
+      ],
+      "sha256": "c504b316547c7c2ba4958278f1f0aa195554ba760f5301088b94ecc193702300",
+      "size": 238794658,
+      "asset_id": 930130975
+    },
     "korea": {
       "repository": "hoseinm1381/aoe4-korea",
       "repository_id": 1438970760,

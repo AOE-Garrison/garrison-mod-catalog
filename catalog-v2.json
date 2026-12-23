@@ -3,38 +3,6 @@
   "mods": [
     {
       "details": {
-        "id": "halloween_research_combat_02",
-        "name": "Zombie Plague",
-        "version": "0.23.0-rc.13",
-        "summary": "A zombie survival mod. Choose from five classes, fight through the hordes, recover the relic from a ruined cathedral, and escape by ship.",
-        "description": "A zombie survival mod. Choose from five classes, fight through the hordes, recover the relic from a ruined cathedral, and escape by ship.\n\nPlay as a Knight, Landsknecht, Crossbowman, Musketeer, or Monk — each with unique abilities and a different combat style.\n\nFeatures an improved combat system, custom zombie animations and sounds, blood effects, and physics-driven ragdolls.\n\nRequires the matching Garrison 0.1.7 runtime.\n\nTo play, select Zombie Plague Map and Zombie Plague Tuning together. Both are included in this package. Keep the map’s reserved AI slot.",
-        "author": "overbait",
-        "updated": "2026-12-02",
-        "min_garrison": "0.1.7",
-        "content_types": [
-          "map",
-          "tuning-pack"
-        ],
-        "changelog": "Solo skirmish class selection and hero commands now route directly through the registered local input receiver while preserving multiplayer network delivery."
-      },
-      "bundle_key": "halloween_research_combat_02",
-      "roles": [
-        "tuning"
-      ],
-      "package": {
-        "url": "https://github.com/AOE-Garrison/garrison-mod-catalog/releases/download/halloween_research_combat_02-v0.23.0-rc.13/halloween_research_combat_02-0.23.0-rc.13.zip",
-        "sha256": "560693177eefac5b81b263922eef951bcdabe41caa1e1415fcf01fe5f51a19a2",
-        "size": 238770468
-      },
-      "cover": {
-        "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/b4950e3f46495146b9ba1033cfc03c70915ad44d1013049798d341419ebefe23.png",
-        "sha256": "b4950e3f46495146b9ba1033cfc03c70915ad44d1013049798d341419ebefe23",
-        "size": 903517
-      },
-      "category": "games-scenarios"
-    },
-    {
-      "details": {
         "id": "ui_colors",
         "name": "In-game UI Colors",
         "version": "0.1.1",

@@ -228,26 +228,26 @@
       "details": {
         "id": "halloween_research_combat_02",
         "name": "Zombie Plague",
-        "version": "0.23.0-rc.13",
+        "version": "0.23.3",
         "summary": "A zombie survival mod. Choose from five classes, fight through the hordes, recover the relic from a ruined cathedral, and escape by ship.",
-        "description": "A zombie survival mod. Choose from five classes, fight through the hordes, recover the relic from a ruined cathedral, and escape by ship.\n\nPlay as a Knight, Landsknecht, Crossbowman, Musketeer, or Monk — each with unique abilities and a different combat style.\n\nFeatures an improved combat system, custom zombie animations and sounds, blood effects, and physics-driven ragdolls.\n\nRequires the matching Garrison 0.1.7 runtime.\n\nTo play, select Zombie Plague Map and Zombie Plague Tuning together. Both are included in this package. Keep the map’s reserved AI slot.",
+        "description": "A zombie survival mod. Choose from five classes, fight through the hordes, recover the relic from a ruined cathedral, and escape by ship.\n\nPlay as a Knight, Landsknecht, Crossbowman, Musketeer, or Monk — each with unique abilities and a different combat style.\n\nFeatures an improved combat system, custom zombie animations and sounds, blood effects, and physics-driven ragdolls.\n\nUse the same mod version and Garrison runtime on both computers.\n\nTo play, select Zombie Plague Map and Zombie Plague Tuning together. Both are included in this package. Use Standard rules and keep the zombie AI in slot 8. For two players, put both humans in slots 1 and 2 on Team 1. Close slots 3–7. Keep the slot 8 AI on Team 2. Each human must choose and confirm a class before the match starts.\n\nWait for the five class previews. In multiplayer, the game checks both builds automatically. Use the arrows to choose a class. Click Ready to confirm. If you change class, click Ready again. On a slower computer, wait for the other player’s choice to appear before confirming.\n\nThe game selects your hero once when the opening title disappears. Select the hero again to see abilities. Custom models require the standard (dx12) asset set on each computer.\n\nSending a command into fog of war leaves the terrain hidden. Each ability still follows its own targeting rules.\n\nIn some private Custom matches the host may crash while loading.",
         "author": "overbait",
-        "updated": "2026-12-02",
-        "min_garrison": "0.1.7",
+        "updated": "2026-12-23",
+        "min_garrison": "0.2.0",
         "content_types": [
           "map",
           "tuning-pack"
         ],
-        "changelog": "Solo skirmish class selection and hero commands now route directly through the registered local input receiver while preserving multiplayer network delivery."
+        "changelog": "Restore the class screen arrows and separate Ready button in multiplayer. Check matching builds automatically and remove prototype labels from unit names. Keep the same controls on slow clients and delay the initial selection light until the scene is ready."
       },
       "bundle_key": "halloween_research_combat_02",
       "roles": [
         "tuning"
       ],
       "package": {
-        "url": "https://github.com/AOE-Garrison/garrison-mod-catalog/releases/download/halloween_research_combat_02-v0.23.0-rc.13/halloween_research_combat_02-0.23.0-rc.13.zip",
-        "sha256": "560693177eefac5b81b263922eef951bcdabe41caa1e1415fcf01fe5f51a19a2",
-        "size": 238770468
+        "url": "https://github.com/overbait/garrison-mods/releases/download/halloween_research_combat_02-v0.23.3/halloween_research_combat_02-0.23.3.zip",
+        "sha256": "c504b316547c7c2ba4958278f1f0aa195554ba760f5301088b94ecc193702300",
+        "size": 238794658
       },
       "cover": {
         "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/b4950e3f46495146b9ba1033cfc03c70915ad44d1013049798d341419ebefe23.png",
