@@ -118,6 +118,21 @@
       "size": 1995,
       "asset_id": 929546881
     },
+    "ram_napkin_race": {
+      "repository": "overbait/garrison-mods",
+      "repository_id": 1493296071,
+      "owner_id": 212642552,
+      "version": "0.11.0",
+      "selection_commit": "32bfdfaa675fdc96b4e30d1f710f5d73fb5b2a4e",
+      "tags": [
+        "map",
+        "game-mode",
+        "tuning-pack"
+      ],
+      "sha256": "3dbc3dc4d478323e5dd48b979cbef0688fe10554e608dc837999a6d8875d187f",
+      "size": 9829417,
+      "asset_id": 929701361
+    },
     "santa_level_1_movement_lab": {
       "repository": "overbait/garrison-mods",
       "repository_id": 1493296071,

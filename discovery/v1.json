@@ -148,16 +148,16 @@
     },
     {
       "id": "ram_napkin_race",
-      "version": "0.9.11",
+      "version": "0.11.0",
       "name": "Ram Napkin Race",
-      "summary": "Drive colourful rams across a rolling road-carpet arena.",
-      "min_garrison": "0.1.0",
+      "summary": "Hold the glow to score in a rolling arena for 2–8 ram drivers.",
+      "min_garrison": "0.2.0",
       "roles": [
         "map",
         "tuning"
       ],
-      "package_size": 5451452,
-      "package_sha256": "8dd2c8ba7fd49b25a2d4fd6278a61136b1b8408bf9d6612f8981b747f980e8b2",
+      "package_size": 9829417,
+      "package_sha256": "3dbc3dc4d478323e5dd48b979cbef0688fe10554e608dc837999a6d8875d187f",
       "card_url": "garrison://install/ram_napkin_race"
     },
     {
