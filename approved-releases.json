@@ -55,8 +55,8 @@
       "repository": "overbait/garrison-mods",
       "repository_id": 1493296071,
       "owner_id": 212642552,
-      "version": "0.3.9",
-      "selection_commit": "5c729b3da119accdf93f9e01faa40a6c2aebeea6",
+      "version": "0.3.10",
+      "selection_commit": "14df62f3ee7b305ed19189e4b73cf5a9727e255e",
       "tags": [
         "board-game",
         "turn-based",
@@ -65,9 +65,9 @@
         "map",
         "tuning-pack"
       ],
-      "sha256": "446c97820bcaafbb519a34e3e350668040ba198478ca291b9ff984fc07927cac",
-      "size": 37426980,
-      "asset_id": 929425518
+      "sha256": "68444ac937804d63c1ab4b477693efd8e6a22c3e0604f1728915f9b6f25cd47b",
+      "size": 37426939,
+      "asset_id": 930943563
     },
     "game_enchancements_r06": {
       "repository": "overbait/garrison-mods",

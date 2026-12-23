@@ -164,9 +164,9 @@
       "details": {
         "id": "for_the_gods_archipelago",
         "name": "For the Gods",
-        "version": "0.3.9",
+        "version": "0.3.10",
         "summary": "Sail the Aegean and build temples in this turn-based board game. Fill 2–4 seats with people or AI, including at least one human.",
-        "description": "Install and enable For the Gods in Garrison. For a private Custom match, everyone needs the same version and server. Press Play on each PC.\n\nChoose Standard rules. Select For the Gods Archipelago for both Crafted Map and Tuning Pack. Use 2–4 occupied seats in total. Close unused slots.\n\nFor solo play, create a Skirmish with at least one AI opponent. For two people, create a private Custom match and invite the other player. AI opponents are optional in a two-player match.\n\nWait for both fleet control checks. Each human chooses a ship and waits for confirmation before marking Ready.",
+        "description": "Install and enable For the Gods in Garrison. For a private Custom match, everyone needs the same version and server. Press Play on each PC.\n\nChoose Standard rules. Select For the Gods for both Crafted Map and Tuning Pack. Use 2–4 occupied seats in total. Close unused slots.\n\nFor solo play, create a Skirmish with at least one AI opponent. For two people, create a private Custom match and invite the other player. AI opponents are optional in a two-player match.\n\nWait for both fleet control checks. Each human chooses a ship and waits for confirmation before marking Ready.\n",
         "author": "overbait",
         "updated": "2026-12-23",
         "min_garrison": "0.2.0",
@@ -174,16 +174,16 @@
           "map",
           "tuning-pack"
         ],
-        "changelog": "Fleet checks now cover every human player. Shared orders preserve both target coordinates and the full game seed."
+        "changelog": "Choose For the Gods for both the Crafted Map and Tuning Pack. The lobby and setup instructions use the same name."
       },
       "bundle_key": "for_the_gods_archipelago",
       "roles": [
         "tuning"
       ],
       "package": {
-        "url": "https://github.com/overbait/garrison-mods/releases/download/for_the_gods_archipelago-v0.3.9/for_the_gods_archipelago-0.3.9.zip",
-        "sha256": "446c97820bcaafbb519a34e3e350668040ba198478ca291b9ff984fc07927cac",
-        "size": 37426980
+        "url": "https://github.com/overbait/garrison-mods/releases/download/for_the_gods_archipelago-v0.3.10/for_the_gods_archipelago-0.3.10.zip",
+        "sha256": "68444ac937804d63c1ab4b477693efd8e6a22c3e0604f1728915f9b6f25cd47b",
+        "size": 37426939
       },
       "cover": {
         "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/dafe0d9c2fb69f422b2815ed53efc699a77d7aae1b6e53061beb5cff2866c00c.jpg",
