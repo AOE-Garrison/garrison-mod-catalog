@@ -41,17 +41,19 @@
       "repository": "overbait/garrison-mods",
       "repository_id": 1493296071,
       "owner_id": 212642552,
-      "version": "0.3.8",
-      "selection_commit": "3b1a3092bc070244915f57d24f63056dfcf48290",
+      "version": "0.3.9",
+      "selection_commit": "5c729b3da119accdf93f9e01faa40a6c2aebeea6",
       "tags": [
         "board-game",
         "turn-based",
         "solo",
-        "multiplayer"
+        "multiplayer",
+        "map",
+        "tuning-pack"
       ],
-      "sha256": "dcf10a25e4d197ce68e8cceec5e18805809e1ab795d89932f740c914dc2add46",
-      "size": 37400738,
-      "asset_id": 868068014
+      "sha256": "446c97820bcaafbb519a34e3e350668040ba198478ca291b9ff984fc07927cac",
+      "size": 37426980,
+      "asset_id": 929425518
     },
     "korea": {
       "repository": "hoseinm1381/aoe4-korea",
