@@ -201,15 +201,15 @@
     },
     {
       "id": "ultimate_skies",
-      "version": "0.1.5",
+      "version": "0.1.6",
       "name": "Ultimate Skies",
       "summary": "Dynamic seasons, weather and lighting, custom forests, snow and ice.",
       "min_garrison": "0.2.1",
       "roles": [
         "tuning"
       ],
-      "package_size": 22452301,
-      "package_sha256": "b647ae6abe40c908371a0484f295b40fd4b213402e780878752290c1388abc95",
+      "package_size": 22452307,
+      "package_sha256": "b1b3a6da0bb2d36197dfccf388a483aeafbb92de243a3108c1eae8f98653324c",
       "card_url": "garrison://install/ultimate_skies"
     },
     {
