@@ -12,6 +12,20 @@
       "size": 433304725,
       "asset_id": 884083095
     },
+    "brass_birmingham_p0": {
+      "repository": "overbait/garrison-mods",
+      "repository_id": 1493296071,
+      "owner_id": 212642552,
+      "version": "0.0.44",
+      "selection_commit": "32bfdfaa675fdc96b4e30d1f710f5d73fb5b2a4e",
+      "tags": [
+        "map",
+        "tuning-pack"
+      ],
+      "sha256": "bdbb793851d8f9adbfcf5931f52996203467b048f0fb575cb6a0dbc800d6d385",
+      "size": 294815904,
+      "asset_id": 929692487
+    },
     "chagatai": {
       "repository": "hoseinm1381/aoe4-Chagatai-Khanate",
       "repository_id": 1450718638,

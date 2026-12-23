@@ -16,15 +16,15 @@
     },
     {
       "id": "brass_birmingham_p0",
-      "version": "0.0.43-mp16.1",
+      "version": "0.0.44",
       "name": "Brass: Birmingham",
       "summary": "An economic strategy board game for 1–4 players. Play solo or with friends and add AI opponents if you like.",
-      "min_garrison": "0.1.14",
+      "min_garrison": "0.2.1",
       "roles": [
         "tuning"
       ],
-      "package_size": 294792288,
-      "package_sha256": "323f24312d8666c9f611c3166f42e40e14cf9b842076b79ade353c5df73eec85",
+      "package_size": 294815904,
+      "package_sha256": "bdbb793851d8f9adbfcf5931f52996203467b048f0fb575cb6a0dbc800d6d385",
       "card_url": "garrison://install/brass_birmingham_p0"
     },
     {
