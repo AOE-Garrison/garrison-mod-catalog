@@ -305,17 +305,17 @@
       "details": {
         "id": "modding_showcase_full",
         "name": "Modding Showcase",
-        "version": "0.1.2",
-        "summary": "Build a Cow House near your Town Center and train three showcase units for free.",
-        "description": "Each player starts beside their Town Center with a red Cow House builder, Shrek, ten Wizard Sheep and a Multicannon. Use the red builder's Age I House command to build a Cow House. It trains Shrek, Wizard Sheep and Multicannons for free.\n\nIn the lobby, choose the standard Dry Arabia map, the Dry Arabia - Modding Showcase game mode and Modding Showcase Tuning.",
+        "version": "0.2.1",
         "author": "overbait",
-        "updated": "2026-11-13",
-        "min_garrison": "0.1.18",
-        "changelog": "Each player starts with the same units near their Town Center. The red builder can build a Cow House that trains Shrek, Wizard Sheep and Multicannon for free. Multicannons can move and fire.",
+        "min_garrison": "0.2.0",
+        "summary": "My Age of Empires IV models from 2022 to 2026, made before the Garrison mod loader and now playable together.",
+        "description": "I made these models between 2022 and 2026, before I had a mod loader for Age of Empires IV. I brought them together here so you can play with them all in one match.\n\nTry all six springalds and three battering rams, fire the Multicannon, or train villagers at the Aztec Town Center and RTC. Look for Shrek and the Wizard Sheep beside the EGC Cube and Scout Bounty. Each piece has a label with its name and year.\n\nChoose Modding Showcase as the game mode and Modding Showcase Tuning as the tuning pack. Pick a generated map such as Dry Arabia. Each human player gets 20 exhibits beside their starting Town Center. They appear one at a time, taking about a minute for two players. The red builder can build the optional Cow House.",
+        "changelog": "The game mode has its own lobby name and description. The Aztec Town Center and RTC load their models before the first exhibits appear.",
         "content_types": [
           "game-mode",
           "tuning-pack"
-        ]
+        ],
+        "updated": "2026-12-23"
       },
       "bundle_key": "modding_showcase_full",
       "roles": [
@@ -323,14 +323,14 @@
         "tuning"
       ],
       "package": {
-        "url": "https://github.com/AOE-Garrison/garrison-mod-catalog/releases/download/modding_showcase_full-v0.1.2/modding_showcase_full-0.1.2.zip",
-        "sha256": "c3e5eb8c32c69a325453c0ee14c33bc7d30b58af0e79a26d91fe2ac40e6dfcb1",
-        "size": 81150936
+        "url": "https://github.com/overbait/garrison-mods/releases/download/modding_showcase_full-v0.2.1/modding_showcase_full-0.2.1.zip",
+        "sha256": "694706a6aaa965822eba995b54a1657864fd1368ab79210357edd8435fa40f5d",
+        "size": 124854817
       },
       "cover": {
-        "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/6a73eb3d187a4597729f5307f2be2760e6b2ab3746966293afa4e0621cde9d3b.jpg",
-        "sha256": "6a73eb3d187a4597729f5307f2be2760e6b2ab3746966293afa4e0621cde9d3b",
-        "size": 161563
+        "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/590d52aa810e6920759de3aaa74637192ee1ae2624148283b2ec4dbad1dff45c.png",
+        "sha256": "590d52aa810e6920759de3aaa74637192ee1ae2624148283b2ec4dbad1dff45c",
+        "size": 2273213
       },
       "category": "games-scenarios"
     },

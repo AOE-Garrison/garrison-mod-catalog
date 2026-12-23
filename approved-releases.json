@@ -94,6 +94,20 @@
       "size": 188641334,
       "asset_id": 884071867
     },
+    "modding_showcase_full": {
+      "repository": "overbait/garrison-mods",
+      "repository_id": 1493296071,
+      "owner_id": 212642552,
+      "version": "0.2.1",
+      "selection_commit": "32bfdfaa675fdc96b4e30d1f710f5d73fb5b2a4e",
+      "tags": [
+        "game-mode",
+        "tuning-pack"
+      ],
+      "sha256": "694706a6aaa965822eba995b54a1657864fd1368ab79210357edd8435fa40f5d",
+      "size": 124854817,
+      "asset_id": 929704936
+    },
     "persia": {
       "repository": "hoseinm1381/aoe4-persia",
       "repository_id": 1438970675,
