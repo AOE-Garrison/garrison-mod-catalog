@@ -165,15 +165,15 @@
       "repository": "overbait/garrison-mods",
       "repository_id": 1493296071,
       "owner_id": 212642552,
-      "version": "0.1.1",
-      "selection_commit": "32bfdfaa675fdc96b4e30d1f710f5d73fb5b2a4e",
+      "version": "0.1.2",
+      "selection_commit": "14df62f3ee7b305ed19189e4b73cf5a9727e255e",
       "tags": [
         "map",
         "tuning-pack"
       ],
-      "sha256": "d9dee2e224af2b48f997fc3d1c48a64d500fed49dd5082ae388577cfe8f269c1",
-      "size": 86115219,
-      "asset_id": 929699509
+      "sha256": "d49c0ede7389c4a390fa0ff09aefd2bb9c08d556efd0157109f62346aaa18c8b",
+      "size": 86115226,
+      "asset_id": 930954029
     },
     "spherical_world": {
       "repository": "overbait/garrison-mods",

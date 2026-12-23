@@ -443,7 +443,7 @@
       "details": {
         "id": "santa_level_1_movement_lab",
         "name": "Santa Claus in Trouble",
-        "version": "0.1.1",
+        "version": "0.1.2",
         "summary": "Help Santa collect presents across ten festive platforming levels with double jumps and moving platforms.",
         "updated": "2026-12-23",
         "min_garrison": "0.2.1",
@@ -452,17 +452,17 @@
           "tuning-pack"
         ],
         "author": "overbait",
-        "description": "A festive platforming adventure. Help Santa collect presents across ten levels, avoid enemies, and reach the exit.\n\nDouble-jump across gaps, ride moving platforms and explore each level for missing gifts. Use Santa's jump ability (Q by default) to clear obstacles. The alternate jump shortcut follows your event cue binding, which defaults to Space.\n\nThis is a non-commercial, fan-made mod. All character models and textures used in this mod belong to Joymania Entertainment from the original game Santa Claus in Trouble (2002). All rights belong to their respective owners.\n\nUse Garrison 0.2.1 or later on both computers.\n\nTo play, select Santa in Trouble Map and Santa in Trouble Tuning together. Both are included in this package. Use Standard rules. In a private Custom match, the lobby host chooses the levels and starts the campaign once all players have loaded. Wait for each selection to take effect before choosing again.",
-        "changelog": "The host can choose levels and start after everyone loads. Movement and jumps use shared player commands. Ending a match closes the campaign menu."
+        "description": "A festive platforming adventure. Help Santa collect presents across ten levels, avoid enemies, and reach the exit.\n\nDouble-jump across gaps, ride moving platforms and explore each level for missing gifts. Use Santa's jump ability (Q by default) to clear obstacles. The alternate jump shortcut follows your event cue binding, which defaults to Space.\n\nThis is a non-commercial, fan-made mod. All character models and textures used in this mod belong to Joymania Entertainment from the original game Santa Claus in Trouble (2002). All rights belong to their respective owners.\n\nUse Garrison 0.2.1 or later on both computers.\n\nTo play, select Santa Claus in Trouble for both the Crafted Map and Tuning Pack. Both are included in this package. Use Standard rules. In a private Custom match, the lobby host chooses the levels and starts the campaign once all players have loaded. Wait for each selection to take effect before choosing again.\n",
+        "changelog": "Choose Santa Claus in Trouble for both the Crafted Map and Tuning Pack. The lobby and setup instructions use the same name."
       },
       "bundle_key": "santa_level_1_movement_lab",
       "roles": [
         "tuning"
       ],
       "package": {
-        "url": "https://github.com/overbait/garrison-mods/releases/download/santa_level_1_movement_lab-v0.1.1/santa_level_1_movement_lab-0.1.1.zip",
-        "sha256": "d9dee2e224af2b48f997fc3d1c48a64d500fed49dd5082ae388577cfe8f269c1",
-        "size": 86115219
+        "url": "https://github.com/overbait/garrison-mods/releases/download/santa_level_1_movement_lab-v0.1.2/santa_level_1_movement_lab-0.1.2.zip",
+        "sha256": "d49c0ede7389c4a390fa0ff09aefd2bb9c08d556efd0157109f62346aaa18c8b",
+        "size": 86115226
       },
       "cover": {
         "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/b0cf8bfa1d9b4ddb221d6cb1f96cb1720d82f54b799f81f262c23ca87e229fe4.png",
