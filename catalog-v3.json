@@ -305,12 +305,12 @@
       "details": {
         "id": "modding_showcase_full",
         "name": "Modding Showcase",
-        "version": "0.2.1",
+        "version": "0.2.2",
         "author": "overbait",
         "min_garrison": "0.2.0",
         "summary": "My Age of Empires IV models from 2022 to 2026, made before the Garrison mod loader and now playable together.",
-        "description": "I made these models between 2022 and 2026, before I had a mod loader for Age of Empires IV. I brought them together here so you can play with them all in one match.\n\nTry all six springalds and three battering rams, fire the Multicannon, or train villagers at the Aztec Town Center and RTC. Look for Shrek and the Wizard Sheep beside the EGC Cube and Scout Bounty. Each piece has a label with its name and year.\n\nChoose Modding Showcase as the game mode and Modding Showcase Tuning as the tuning pack. Pick a generated map such as Dry Arabia. Each human player gets 20 exhibits beside their starting Town Center. They appear one at a time, taking about a minute for two players. The red builder can build the optional Cow House.",
-        "changelog": "The game mode has its own lobby name and description. The Aztec Town Center and RTC load their models before the first exhibits appear.",
+        "description": "I made these models between 2022 and 2026, before I had a mod loader for Age of Empires IV. I brought them together here so you can play with them all in one match.\n\nTry all six springalds and three battering rams, fire the Multicannon, or train villagers at the Aztec Town Center and RTC. Look for Shrek and the Wizard Sheep beside the EGC Cube and Scout Bounty. Each piece has a label with its name and year.\n\nChoose Modding Showcase for both the Game Mode and Tuning Pack. Pick a generated map such as Dry Arabia. Each human player gets 20 exhibits beside their starting Town Center. They appear one at a time, taking about a minute for two players. The red builder can build the optional Cow House.\n",
+        "changelog": "Choose Modding Showcase for both the Game Mode and Tuning Pack. The lobby and setup instructions use the same name.",
         "content_types": [
           "game-mode",
           "tuning-pack"
@@ -323,9 +323,9 @@
         "tuning"
       ],
       "package": {
-        "url": "https://github.com/overbait/garrison-mods/releases/download/modding_showcase_full-v0.2.1/modding_showcase_full-0.2.1.zip",
-        "sha256": "694706a6aaa965822eba995b54a1657864fd1368ab79210357edd8435fa40f5d",
-        "size": 124854817
+        "url": "https://github.com/overbait/garrison-mods/releases/download/modding_showcase_full-v0.2.2/modding_showcase_full-0.2.2.zip",
+        "sha256": "2f698382d53291e384c04becd6a41483490dc476d0a6662be016eaa7c6aff427",
+        "size": 124854815
       },
       "cover": {
         "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/590d52aa810e6920759de3aaa74637192ee1ae2624148283b2ec4dbad1dff45c.png",

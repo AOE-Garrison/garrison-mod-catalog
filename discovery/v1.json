@@ -108,7 +108,7 @@
     },
     {
       "id": "modding_showcase_full",
-      "version": "0.2.1",
+      "version": "0.2.2",
       "name": "Modding Showcase",
       "summary": "My Age of Empires IV models from 2022 to 2026, made before the Garrison mod loader and now playable together.",
       "min_garrison": "0.2.0",
@@ -116,8 +116,8 @@
         "map",
         "tuning"
       ],
-      "package_size": 124854817,
-      "package_sha256": "694706a6aaa965822eba995b54a1657864fd1368ab79210357edd8435fa40f5d",
+      "package_size": 124854815,
+      "package_sha256": "2f698382d53291e384c04becd6a41483490dc476d0a6662be016eaa7c6aff427",
       "card_url": "garrison://install/modding_showcase_full"
     },
     {
