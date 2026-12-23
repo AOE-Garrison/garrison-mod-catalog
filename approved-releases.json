@@ -218,6 +218,19 @@
         }
       }
     },
+    "ui_colors": {
+      "repository": "overbait/garrison-mods",
+      "repository_id": 1493296071,
+      "owner_id": 212642552,
+      "version": "0.1.2",
+      "selection_commit": "14df62f3ee7b305ed19189e4b73cf5a9727e255e",
+      "tags": [
+        "ui-colors"
+      ],
+      "sha256": "88fd8c8f503e09f91bfd300a257177c50fe25189039e4cf38263c72eaa37dd58",
+      "size": 3692222,
+      "asset_id": 930959314
+    },
     "ultimate_skies": {
       "repository": "overbait/garrison-mods",
       "repository_id": 1493296071,

@@ -505,26 +505,26 @@
     {
       "details": {
         "id": "ui_colors",
-        "name": "In-game UI Colors",
-        "version": "0.1.1",
+        "name": "UI Colors",
+        "version": "0.1.2",
         "summary": "Change the interface palette.",
-        "description": "Choose from 39 interface palettes, including eight lobby colors and two bright accent sets. Follow matches your lobby color; Random chooses a palette. Switch colors live in a Garrison session, or click the selected palette again to restore the standard interface.",
+        "description": "Choose from 39 interface palettes, including eight lobby colors and two bright accent sets. Follow matches your lobby color. Random chooses a palette. Switch colors live in a Garrison session, or click the selected palette again to restore the standard interface.\n",
         "author": "overbait",
-        "updated": "2026-10-29",
+        "updated": "2026-12-23",
         "min_garrison": "0.1.9",
         "content_types": [
           "ui-colors"
         ],
-        "changelog": "Eight basic colors, Electric and Ember bright accents, and more distinct hue/saturation roles. Follow and Random require Garrison 0.1.9. No files are written to the Steam installation."
+        "changelog": "The catalog and setup instructions now use the shorter name UI Colors. Your saved palette stays the same."
       },
       "bundle_key": "ui_colors",
       "roles": [
         "ui-colors"
       ],
       "package": {
-        "url": "https://github.com/AOE-Garrison/garrison-mod-catalog/releases/download/ui_colors-v0.1.1/ui_colors-0.1.1.zip",
-        "sha256": "0397fa1eda0ac04e5e9438d20df5a8dbd0136076b33addf8f408c26aaea046ac",
-        "size": 3692380
+        "url": "https://github.com/overbait/garrison-mods/releases/download/ui_colors-v0.1.2/ui_colors-0.1.2.zip",
+        "sha256": "88fd8c8f503e09f91bfd300a257177c50fe25189039e4cf38263c72eaa37dd58",
+        "size": 3692222
       },
       "cover": {
         "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/aeecf56d7162bd2a09c849bbe06be12be6bb3e89fd2138d87e105ae7c1a229ba.png",

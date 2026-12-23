@@ -188,15 +188,15 @@
     },
     {
       "id": "ui_colors",
-      "version": "0.1.1",
-      "name": "In-game UI Colors",
+      "version": "0.1.2",
+      "name": "UI Colors",
       "summary": "Change the interface palette.",
       "min_garrison": "0.1.9",
       "roles": [
         "ui-colors"
       ],
-      "package_size": 3692380,
-      "package_sha256": "0397fa1eda0ac04e5e9438d20df5a8dbd0136076b33addf8f408c26aaea046ac",
+      "package_size": 3692222,
+      "package_sha256": "88fd8c8f503e09f91bfd300a257177c50fe25189039e4cf38263c72eaa37dd58",
       "card_url": "garrison://install/ui_colors"
     },
     {
