@@ -175,6 +175,19 @@
       "size": 86115219,
       "asset_id": 929699509
     },
+    "spherical_world": {
+      "repository": "overbait/garrison-mods",
+      "repository_id": 1493296071,
+      "owner_id": 212642552,
+      "version": "0.1.4",
+      "selection_commit": "36651267cb4452982f4ae161e438f1b0475fc539",
+      "tags": [
+        "game-mode"
+      ],
+      "sha256": "60ab761c41982a21bdca804cfe5637b488d022c7d09a55153a0854a2ee752332",
+      "size": 2320799,
+      "asset_id": 930172096
+    },
     "taunt_wheel": {
       "repository": "overbait/garrison-mods",
       "repository_id": 1493296071,

@@ -475,25 +475,25 @@
       "details": {
         "id": "spherical_world",
         "name": "Spherical World",
-        "version": "0.1.3",
+        "version": "0.1.4",
         "summary": "Turn any square generated map into a globe with a rotating minimap.",
-        "updated": "2026-12-10",
-        "min_garrison": "0.1.24",
+        "author": "overbait",
+        "updated": "2026-12-23",
+        "min_garrison": "0.2.1",
         "content_types": [
           "game-mode"
         ],
-        "description": "Choose a generated map and select Spherical World under Game Mode. Leave Tuning Pack set to None.\n\nPlay with standard rules on land or water. Starting positions, resources and movement boundaries stay in place. The snowy poles are decorative. Use the globe minimap to move the camera and issue orders on the terrain.\n\nCrafted maps are unsupported. Multiplayer has not been verified for this mode.",
-        "changelog": "Requires Garrison 0.1.24. The package now declares its projection mode. Game content is unchanged.",
-        "author": "overbait"
+        "description": "Choose a generated map and select Spherical World under Game Mode. Leave Tuning Pack set to None.\n\nPlay with standard rules on land or water. Starting positions, resources and movement boundaries stay in place. The snowy poles are decorative. Use the globe minimap to move the camera and issue orders on the terrain.\n\nCrafted maps are unsupported. In private Custom games the guest may see a partly black minimap. Some ageServer sessions lost the guest during startup.",
+        "changelog": "The globe closes when Standard declares the result. It can no longer start during the victory sequence."
       },
       "bundle_key": "spherical_world",
       "roles": [
         "map"
       ],
       "package": {
-        "url": "https://github.com/AOE-Garrison/garrison-mod-catalog/releases/download/spherical_world-v0.1.3/spherical_world-0.1.3.zip",
-        "sha256": "e5398c3f033b5316f705550fbd78d7ce7c41f47d5fb79c0965cb84a0f4510a4c",
-        "size": 2314041
+        "url": "https://github.com/overbait/garrison-mods/releases/download/spherical_world-v0.1.4/spherical_world-0.1.4.zip",
+        "sha256": "60ab761c41982a21bdca804cfe5637b488d022c7d09a55153a0854a2ee752332",
+        "size": 2320799
       },
       "cover": {
         "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/6ba5b3351572e47e70a9928366384beb77e2c3c81e44b4f9309563279d282af5.png",
