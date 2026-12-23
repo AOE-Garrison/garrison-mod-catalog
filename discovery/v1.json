@@ -69,15 +69,15 @@
     },
     {
       "id": "game_enchancements_r06",
-      "version": "0.0.28",
+      "version": "0.0.29",
       "name": "Game Enhancements+ (GE+)",
-      "summary": "Bring battles to life with blood effects, impact-driven ragdolls and persistent battlefield remains.",
-      "min_garrison": "0.1.9",
+      "summary": "Add blood effects, impact-driven ragdolls and gradual corpse cleanup to battles with supported foot and mounted units.",
+      "min_garrison": "0.2.0",
       "roles": [
         "tuning"
       ],
-      "package_size": 3618153,
-      "package_sha256": "cd63f4fe5cabf1b9fbe2c0d599015e0d8b9ad0c67ffc1226ab0582c6dd841d9c",
+      "package_size": 3627152,
+      "package_sha256": "02ce9c72d07de5a5dde5c0e3249ccec78b339a55938a69af1ba59e80a39e18a9",
       "card_url": "garrison://install/game_enchancements_r06"
     },
     {

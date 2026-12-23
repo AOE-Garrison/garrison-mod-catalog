@@ -55,6 +55,20 @@
       "size": 37426980,
       "asset_id": 929425518
     },
+    "game_enchancements_r06": {
+      "repository": "overbait/garrison-mods",
+      "repository_id": 1493296071,
+      "owner_id": 212642552,
+      "version": "0.0.29",
+      "selection_commit": "5c729b3da119accdf93f9e01faa40a6c2aebeea6",
+      "tags": [
+        "game-mode",
+        "tuning-pack"
+      ],
+      "sha256": "02ce9c72d07de5a5dde5c0e3249ccec78b339a55938a69af1ba59e80a39e18a9",
+      "size": 3627152,
+      "asset_id": 929423259
+    },
     "korea": {
       "repository": "hoseinm1381/aoe4-korea",
       "repository_id": 1438970760,
