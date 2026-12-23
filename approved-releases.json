@@ -91,6 +91,19 @@
       "size": 170365874,
       "asset_id": 900477470
     },
+    "player_colors": {
+      "repository": "overbait/garrison-mods",
+      "repository_id": 1493296071,
+      "owner_id": 212642552,
+      "version": "0.1.1",
+      "selection_commit": "5c729b3da119accdf93f9e01faa40a6c2aebeea6",
+      "tags": [
+        "player-colors"
+      ],
+      "sha256": "f012af055196f6aba3d29e7ebec2abf715c73e2bfe1dec677a6677e01f1ca451",
+      "size": 1995,
+      "asset_id": 929546881
+    },
     "taunt_wheel": {
       "repository": "overbait/garrison-mods",
       "repository_id": 1493296071,

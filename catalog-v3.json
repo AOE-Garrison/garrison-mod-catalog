@@ -383,25 +383,25 @@
       "details": {
         "id": "player_colors",
         "name": "In-game player colors",
-        "version": "0.1.0",
+        "version": "0.1.1",
         "author": "overbait",
-        "updated": "2026-10-31",
-        "min_garrison": "0.1.10",
-        "summary": "Choose your own colors for you, your allies and your opponents.",
-        "description": "Create a player palette with a segmented color wheel and lightness, chroma and hue sliders. Choose 1v1, 2v2, 3v3, 4v4 or eight-player FFA. Circle 1 always follows you, regardless of lobby order. Team harmony rules arrange both sides; pin or drag any player color to customize it. With no circle selected, sliders adjust all colors. With a circle selected, they adjust only that player.\n\nEnabled applies colors to models, health bars, names, silhouettes, minimap marks and tribute names. Turning it off restores the original player colors. Compatible with In-game UI Colors. Removing or updating the mod preserves your saved palette.\n\nRequires the complete Garrison 0.1.10 player distribution and game 17.0.12182. Launch a local single-player match through Garrison and use unique player colors. No lobby Tuning Pack selection is needed. This feature has not been qualified for multiplayer.",
+        "updated": "2026-12-23",
+        "min_garrison": "0.2.1",
+        "summary": "Customize player colors on your screen. Other players keep their own colors.",
+        "description": "Create a player palette with a segmented color wheel and lightness, chroma and hue sliders. Choose 1v1, 2v2, 3v3, 4v4 or eight-player FFA. Circle 1 always follows you, regardless of lobby order. Team harmony rules arrange both sides. Pin or drag a player color to customize it. With no circle selected, sliders adjust all colors. With a circle selected, they adjust only that player.\n\nEnable Player Colors in Garrison 0.2.1 or later and press Play. Use unique lobby colors. No Tuning Pack is required.\n\nIn a Skirmish or a private Custom match, change the palette on the Installed card. The changes affect your view only. The other player does not need Player Colors. Disable the palette to restore your original colors. Your saved palette survives removal and updates.",
         "content_types": [
           "player-colors"
         ],
-        "changelog": "First catalog release: team and FFA palettes, live color synchronization, preserved preferences and standard card actions."
+        "changelog": "Updated the setup instructions for local palettes in private Custom matches. Garrison 0.2.1 handles the color changes. The palette declaration is unchanged."
       },
       "bundle_key": "player_colors",
       "roles": [
         "player-colors"
       ],
       "package": {
-        "url": "https://github.com/AOE-Garrison/garrison-mod-catalog/releases/download/player_colors-v0.1.0/player_colors-0.1.0.zip",
-        "sha256": "4966651b9d4a16c9310566b2e412c9d524f3f7ddc53bba48af8f2da0e163e9ea",
-        "size": 2118
+        "url": "https://github.com/overbait/garrison-mods/releases/download/player_colors-v0.1.1/player_colors-0.1.1.zip",
+        "sha256": "f012af055196f6aba3d29e7ebec2abf715c73e2bfe1dec677a6677e01f1ca451",
+        "size": 1995
       },
       "category": "enhancements"
     },
