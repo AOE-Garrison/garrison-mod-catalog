@@ -82,15 +82,15 @@
     },
     {
       "id": "halloween_research_combat_02",
-      "version": "0.23.3",
+      "version": "0.23.4",
       "name": "Zombie Plague",
       "summary": "A zombie survival mod. Choose from five classes, fight through the hordes, recover the relic from a ruined cathedral, and escape by ship.",
       "min_garrison": "0.2.0",
       "roles": [
         "tuning"
       ],
-      "package_size": 238794658,
-      "package_sha256": "c504b316547c7c2ba4958278f1f0aa195554ba760f5301088b94ecc193702300",
+      "package_size": 238794576,
+      "package_sha256": "0fc8d2f818649e75c5f78331c6e6faa689e7df7f8bb5d82f1a967a46b4e77506",
       "card_url": "garrison://install/halloween_research_combat_02"
     },
     {

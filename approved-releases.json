@@ -87,15 +87,15 @@
       "repository": "overbait/garrison-mods",
       "repository_id": 1493296071,
       "owner_id": 212642552,
-      "version": "0.23.3",
-      "selection_commit": "d1aba4c6005d960602643729e45b53f24e9d6350",
+      "version": "0.23.4",
+      "selection_commit": "14df62f3ee7b305ed19189e4b73cf5a9727e255e",
       "tags": [
         "map",
         "tuning-pack"
       ],
-      "sha256": "c504b316547c7c2ba4958278f1f0aa195554ba760f5301088b94ecc193702300",
-      "size": 238794658,
-      "asset_id": 930130975
+      "sha256": "0fc8d2f818649e75c5f78331c6e6faa689e7df7f8bb5d82f1a967a46b4e77506",
+      "size": 238794576,
+      "asset_id": 930947453
     },
     "korea": {
       "repository": "hoseinm1381/aoe4-korea",
