@@ -135,15 +135,15 @@
     },
     {
       "id": "player_colors",
-      "version": "0.1.1",
-      "name": "In-game player colors",
+      "version": "0.1.2",
+      "name": "Player Colors",
       "summary": "Customize player colors on your screen. Other players keep their own colors.",
       "min_garrison": "0.2.1",
       "roles": [
         "player-colors"
       ],
-      "package_size": 1995,
-      "package_sha256": "f012af055196f6aba3d29e7ebec2abf715c73e2bfe1dec677a6677e01f1ca451",
+      "package_size": 1972,
+      "package_sha256": "720b4825d00251b092088bd546e56a3737895b12df1d8d38f5833419f339adf6",
       "card_url": "garrison://install/player_colors"
     },
     {

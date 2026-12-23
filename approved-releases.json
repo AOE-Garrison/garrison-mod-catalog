@@ -137,14 +137,14 @@
       "repository": "overbait/garrison-mods",
       "repository_id": 1493296071,
       "owner_id": 212642552,
-      "version": "0.1.1",
-      "selection_commit": "5c729b3da119accdf93f9e01faa40a6c2aebeea6",
+      "version": "0.1.2",
+      "selection_commit": "14df62f3ee7b305ed19189e4b73cf5a9727e255e",
       "tags": [
         "player-colors"
       ],
-      "sha256": "f012af055196f6aba3d29e7ebec2abf715c73e2bfe1dec677a6677e01f1ca451",
-      "size": 1995,
-      "asset_id": 929546881
+      "sha256": "720b4825d00251b092088bd546e56a3737895b12df1d8d38f5833419f339adf6",
+      "size": 1972,
+      "asset_id": 930956372
     },
     "ram_napkin_race": {
       "repository": "overbait/garrison-mods",
