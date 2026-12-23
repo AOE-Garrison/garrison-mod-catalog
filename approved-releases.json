@@ -16,15 +16,15 @@
       "repository": "overbait/garrison-mods",
       "repository_id": 1493296071,
       "owner_id": 212642552,
-      "version": "0.0.44",
-      "selection_commit": "32bfdfaa675fdc96b4e30d1f710f5d73fb5b2a4e",
+      "version": "0.0.45",
+      "selection_commit": "14df62f3ee7b305ed19189e4b73cf5a9727e255e",
       "tags": [
         "map",
         "tuning-pack"
       ],
-      "sha256": "bdbb793851d8f9adbfcf5931f52996203467b048f0fb575cb6a0dbc800d6d385",
-      "size": 294815904,
-      "asset_id": 929692487
+      "sha256": "f5e5c27766baffb5735bb252b926fca95d9e50ba959771c6edbaae872b4e35da",
+      "size": 294815863,
+      "asset_id": 930933400
     },
     "chagatai": {
       "repository": "hoseinm1381/aoe4-Chagatai-Khanate",
