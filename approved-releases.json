@@ -118,6 +118,20 @@
       "size": 1995,
       "asset_id": 929546881
     },
+    "santa_level_1_movement_lab": {
+      "repository": "overbait/garrison-mods",
+      "repository_id": 1493296071,
+      "owner_id": 212642552,
+      "version": "0.1.1",
+      "selection_commit": "32bfdfaa675fdc96b4e30d1f710f5d73fb5b2a4e",
+      "tags": [
+        "map",
+        "tuning-pack"
+      ],
+      "sha256": "d9dee2e224af2b48f997fc3d1c48a64d500fed49dd5082ae388577cfe8f269c1",
+      "size": 86115219,
+      "asset_id": 929699509
+    },
     "taunt_wheel": {
       "repository": "overbait/garrison-mods",
       "repository_id": 1493296071,
