@@ -198,6 +198,18 @@
           "category": "civilizations"
         }
       }
+    },
+    {
+      "repository": "hoseinm1381/aoe4-ikh-mongol-ulus",
+      "owner_id": 68851865,
+      "repository_id": 1509196047,
+      "active": true,
+      "verified_by": "overbait",
+      "mods": {
+        "ikh_mongol_ulus": {
+          "category": "civilizations"
+        }
+      }
     }
   ]
 }
