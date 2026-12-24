@@ -32,6 +32,37 @@ The [decision record](moderation.json) tracks verification requests and release 
 
 Only the catalog maintainers edit the registry. Confirm the request with someone who controls the distribution repository and check its public selection on the default branch. Record the responsible catalog administrator's GitHub login in `verified_by`. Set `active` to true only after checking owner ID, repository ID, exact mod IDs, distribution rights and categories. A new ID needs separate permission even for an existing publisher. Deleting a selection pauses offers for that ID and leaves its approved version available. If an identity changes, hold new approvals until the transfer has been reviewed.
 
+## Optional updates for approved mods
+
+Scheduled publication is off by default. To run one batch, a catalog administrator
+can open **Check author releases** on `main`, choose **update** and leave the
+other fields blank. To apply the same policy on the existing six-hour schedule,
+set the catalog Actions variable `GARRISON_AUTO_UPDATES` to `true`. Remove it or
+set it to `false` to return to scheduled scans. Stop any running update separately.
+Manual approval, rejection and publisher verification remain available.
+
+The policy covers **all** active publishers with previously approved playable
+packages. The current card must match the approval, including the download URL,
+size and SHA-256. Only a higher stable version from the same registered owner,
+repository and mod ID with unchanged category and roles can advance. New IDs,
+first author releases (including inherited cards), replacements and executable
+UI packages still need review. The scanner honors recorded rejections. An
+unavailable or invalid offer leaves that mod at its last approved version.
+
+Authors publish a versioned ZIP in their own GitHub Releases and update
+`garrison-publish.json` on their default branch. The workflow follows that
+selection. Merging source changes alone does not produce a package. No second
+upload to this catalog is required. Players can use **Sync** to refresh the
+catalog, then choose **Update** for an installed mod.
+
+The read-only job verifies the packages and rebuilds the feeds. It checks the
+selection and release asset again before handing a single patch to the writer.
+The writer checks the batch digest, base revision, prior approvals and generated
+indexes. A changed base or stale selection requires a new run. The job summary
+lists the selected versions and the offers that still need manual review.
+Package checks do not test gameplay or establish distribution rights. Enabling
+this policy delegates subsequent releases to the registered repositories.
+
 ## Approve an update
 
 1. Open [Check author releases](https://github.com/AOE-Garrison/garrison-mod-catalog/actions/workflows/review-authors.yml). It runs every six hours. To scan now, run it on `main` with the approval field empty. This only inspects offers. It does not change any catalog files.
