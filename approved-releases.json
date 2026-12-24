@@ -5,12 +5,16 @@
       "repository": "hoseinm1381/aoe4-berbers",
       "repository_id": 1438983721,
       "owner_id": 68851865,
-      "version": "0.7.3",
-      "selection_commit": "afdf5c039bc8a0d51ef704895aba8cf8f7bb17cb",
-      "tags": [],
-      "sha256": "097769273f884a6cf50f5e3995205cd82aa5a8a4726e8bd5e7e8dfb8a8e5b9bc",
-      "size": 433304725,
-      "asset_id": 884083095
+      "version": "0.9.11",
+      "selection_commit": "f406ec60a7e2491f47dc07d121795b36cee5d24a",
+      "tags": [
+        "civilization",
+        "berbers",
+        "north-africa"
+      ],
+      "sha256": "cecc3898ca1e5def21137846831e71f1d5de798f4ea7dbcda903df1bc8242aec",
+      "size": 335509481,
+      "asset_id": 936526691
     },
     "brass_birmingham_p0": {
       "repository": "overbait/garrison-mods",

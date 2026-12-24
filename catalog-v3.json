@@ -5,16 +5,16 @@
       "details": {
         "id": "berbers",
         "name": "Berbers",
-        "version": "0.7.3",
+        "version": "0.9.11",
         "summary": "Tribal Tents, Alliances, Mobile Armies.",
         "description": "The Berbers build strength through tribal alliances, trade and adaptable armies. Tribal Tents anchor influence, while alliance choices unlock specialized troops. Combine Tuareg, camel warriors and Saharan traders, then develop landmark bonuses to support a flexible economy and army.",
         "author": "hosein81 and marcokistan",
-        "updated": "2026-12-13",
-        "min_garrison": "0.1.25",
+        "updated": "2026-12-24",
+        "min_garrison": "0.2.0",
         "content_types": [
           "civilization"
         ],
-        "changelog": "Berber Villagers now use the Abbasid skin palette in all four ages. Men keep their Berber clothing. Women use the corresponding Abbasid Villager outfits. The Almohad Grand Keep, Ribat of the Sanhaja, Funduq of Sijilmasa and Madrasa of Fez now face the opposite direction.",
+        "changelog": "Uses world positions for AI construction and stable unit order for AI choices. Updates lobby flags, the loading screen, player card, HUD and mastery banner. Keeps the original tile.",
         "civilization": {
           "period": "980–1549 CE",
           "difficulty": 2,
@@ -35,9 +35,9 @@
         "civilization"
       ],
       "package": {
-        "url": "https://github.com/hoseinm1381/aoe4-berbers/releases/download/berbers-v0.7.3/berbers-0.7.3.zip",
-        "sha256": "097769273f884a6cf50f5e3995205cd82aa5a8a4726e8bd5e7e8dfb8a8e5b9bc",
-        "size": 433304725
+        "url": "https://github.com/hoseinm1381/aoe4-berbers/releases/download/berbers-v0.9.11/berbers-0.9.11.zip",
+        "sha256": "cecc3898ca1e5def21137846831e71f1d5de798f4ea7dbcda903df1bc8242aec",
+        "size": 335509481
       },
       "cover": {
         "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/0fbf47c531459baada5f372d4068f4aa2874c364bf95a9701dc9f9c0f4f725d0.png",

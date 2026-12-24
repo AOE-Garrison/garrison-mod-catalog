@@ -3,15 +3,15 @@
   "mods": [
     {
       "id": "berbers",
-      "version": "0.7.3",
+      "version": "0.9.11",
       "name": "Berbers",
       "summary": "Tribal Tents, Alliances, Mobile Armies.",
-      "min_garrison": "0.1.25",
+      "min_garrison": "0.2.0",
       "roles": [
         "civilization"
       ],
-      "package_size": 433304725,
-      "package_sha256": "097769273f884a6cf50f5e3995205cd82aa5a8a4726e8bd5e7e8dfb8a8e5b9bc",
+      "package_size": 335509481,
+      "package_sha256": "cecc3898ca1e5def21137846831e71f1d5de798f4ea7dbcda903df1bc8242aec",
       "card_url": "garrison://install/berbers"
     },
     {
