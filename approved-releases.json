@@ -97,6 +97,22 @@
       "size": 238794576,
       "asset_id": 930947453
     },
+    "house_of_stuart": {
+      "repository": "hoseinm1381/aoe4-house-of-stuart",
+      "repository_id": 1509203981,
+      "owner_id": 68851865,
+      "version": "0.2.4",
+      "selection_commit": "9fbf19a3aabb0ebfb5b50e216c06127c7e8f7ccd",
+      "tags": [
+        "civilization",
+        "english",
+        "scottish",
+        "variant"
+      ],
+      "sha256": "742be85f528d7dc772b9e07b61a6248e08cf108f1e9e834b010e061e651b1f96",
+      "size": 51168154,
+      "asset_id": 936331722
+    },
     "korea": {
       "repository": "hoseinm1381/aoe4-korea",
       "repository_id": 1438970760,

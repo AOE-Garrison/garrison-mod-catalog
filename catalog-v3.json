@@ -258,6 +258,52 @@
     },
     {
       "details": {
+        "id": "house_of_stuart",
+        "name": "House of Stuart",
+        "version": "0.2.4",
+        "summary": "Forestry, Pastures, Melee Infantry.",
+        "description": "The House of Stuart turns Scottish wool and timber into a steady income. Grow your settlements to unlock Public Education bonuses, then lead long pikes and greatswords into battle.",
+        "author": "ValuScott",
+        "civilization": {
+          "period": "1371–1714 CE",
+          "difficulty": 1,
+          "tagline": "Forestry, Pastures, Melee Infantry",
+          "bonuses": [
+            "Villagers cost 40 Food and carry 5 extra Wood and 5 extra sheep meat.",
+            "Start with Double Broadaxe's gathering bonus. Houses and Palisades are built 50% faster.",
+            "Villagers working in Wool Pastures generate Gold.",
+            "Ayrshire Pasture boosts Farm gathering by 25% in Age II and 30% in Ages III and IV.",
+            "Public Education grants bonuses at 10, 30, 50, 80 and 110 Villagers.",
+            "Barracks work 33% faster. Infantry can build Rams and Siege Towers at 10% extra cost.",
+            "Elect a Leader at Scone Palace to inspire nearby infantry.",
+            "Build up to 12 Forest Farms in the Imperial Age (IV) for a renewable supply of Wood."
+          ]
+        },
+        "min_garrison": "0.2.0",
+        "updated": "2026-12-24",
+        "content_types": [
+          "civilization"
+        ],
+        "changelog": "Updates lobby flags, the loading screen, player card, HUD and mastery banner. Keeps the original tile."
+      },
+      "bundle_key": "house_of_stuart",
+      "roles": [
+        "civilization"
+      ],
+      "package": {
+        "url": "https://github.com/hoseinm1381/aoe4-house-of-stuart/releases/download/house_of_stuart-v0.2.4/house_of_stuart-0.2.4.zip",
+        "sha256": "742be85f528d7dc772b9e07b61a6248e08cf108f1e9e834b010e061e651b1f96",
+        "size": 51168154
+      },
+      "cover": {
+        "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/d0c5d11b3b391fe64c13597f07681c5ee9c15418031bc5cc60db32f6ec74b9ec.png",
+        "sha256": "d0c5d11b3b391fe64c13597f07681c5ee9c15418031bc5cc60db32f6ec74b9ec",
+        "size": 332263
+      },
+      "category": "civilizations"
+    },
+    {
+      "details": {
         "id": "korea",
         "name": "Koreans",
         "version": "0.7.3",
