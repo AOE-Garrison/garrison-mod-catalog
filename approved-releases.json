@@ -117,6 +117,21 @@
       "size": 51168154,
       "asset_id": 936331722
     },
+    "ikko_ikki": {
+      "repository": "hoseinm1381/aoe4-ikko-ikki",
+      "repository_id": 1509202943,
+      "owner_id": 68851865,
+      "version": "0.2.5",
+      "selection_commit": "362ca040b08b195e1020633cca008d3eecef4c3b",
+      "tags": [
+        "civilization",
+        "japanese",
+        "variant"
+      ],
+      "sha256": "613921f2d6deeae119e6aa95382a14d4a9f83f3fcc729bcb8508351332e254e4",
+      "size": 37600057,
+      "asset_id": 936545254
+    },
     "korea": {
       "repository": "hoseinm1381/aoe4-korea",
       "repository_id": 1438970760,

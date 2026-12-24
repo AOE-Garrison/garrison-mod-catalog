@@ -304,6 +304,52 @@
     },
     {
       "details": {
+        "id": "ikko_ikki",
+        "name": "Ikkō-ikki",
+        "version": "0.2.5",
+        "summary": "Religion, Ashigaru, Defense.",
+        "description": "The Ikkō-ikki defend their temple towns with Ashigaru and warrior monks. Gather berries on Jiden fields and use religious income to sustain a growing infantry army.",
+        "author": "ValuScott",
+        "civilization": {
+          "period": "1474–1580 CE",
+          "difficulty": 2,
+          "tagline": "Religion, Ashigaru, Defense",
+          "bonuses": [
+            "Start with 4 deer in place of sheep.",
+            "Mining Gold yields 20% extra Stone. Mining Stone yields 20% extra Gold.",
+            "Forges accept Gold and Stone and provide Blacksmith upgrades.",
+            "Train Ikkō-shū Monks in the Feudal Age (II). Research Taimitsu to generate Gold over time.",
+            "Monks carrying Relics generate Gold without returning to a temple.",
+            "Jiden fields replace Farms and grow berries for Villagers to gather.",
+            "Melee Ashigaru train 20% faster. Veteran and Elite Ashigaru upgrades cost 20% less and finish in 20% less time.",
+            "Train Sōhei at the Koya. Their deflection armor helps them withstand attacks."
+          ]
+        },
+        "min_garrison": "0.2.0",
+        "updated": "2026-12-24",
+        "content_types": [
+          "civilization"
+        ],
+        "changelog": "Accumulates simultaneous mining deliveries in stable villager order. Updates lobby flags, the loading screen, player card, HUD and mastery banner. Keeps the original tile."
+      },
+      "bundle_key": "ikko_ikki",
+      "roles": [
+        "civilization"
+      ],
+      "package": {
+        "url": "https://github.com/hoseinm1381/aoe4-ikko-ikki/releases/download/ikko_ikki-v0.2.5/ikko_ikki-0.2.5.zip",
+        "sha256": "613921f2d6deeae119e6aa95382a14d4a9f83f3fcc729bcb8508351332e254e4",
+        "size": 37600057
+      },
+      "cover": {
+        "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/1c46dbdcdf6ec95f10222decba9384c4729048e9e1671a756ee475b0003b118e.png",
+        "sha256": "1c46dbdcdf6ec95f10222decba9384c4729048e9e1671a756ee475b0003b118e",
+        "size": 530627
+      },
+      "category": "civilizations"
+    },
+    {
+      "details": {
         "id": "korea",
         "name": "Koreans",
         "version": "0.7.3",
