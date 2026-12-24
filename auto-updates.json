@@ -3,21 +3,5 @@
   "authors": {
     "68851865": true
   },
-  "mods": {
-    "chagatai": {
-      "owner_id": 68851865,
-      "repository_id": 1450718638,
-      "enabled": false
-    },
-    "korea": {
-      "owner_id": 68851865,
-      "repository_id": 1438970760,
-      "enabled": false
-    },
-    "vietnam": {
-      "owner_id": 68851865,
-      "repository_id": 1438970602,
-      "enabled": false
-    }
-  }
+  "mods": {}
 }
