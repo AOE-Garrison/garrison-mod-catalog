@@ -33,7 +33,7 @@
       "mod": "halloween_research_combat_02"
     },
     "679686508": {
-      "count": 7,
+      "count": 9,
       "mod": "santa_level_1_movement_lab"
     },
     "679688526": {
@@ -45,11 +45,11 @@
       "mod": "ui_colors"
     },
     "690015045": {
-      "count": 6,
+      "count": 8,
       "mod": "ui_colors"
     },
     "690015164": {
-      "count": 5,
+      "count": 6,
       "mod": "game_enchancements_r06"
     },
     "693129047": {
@@ -57,7 +57,7 @@
       "mod": "berbers"
     },
     "696014291": {
-      "count": 7,
+      "count": 8,
       "mod": "player_colors"
     },
     "711289594": {
@@ -65,7 +65,7 @@
       "mod": "brass_birmingham_p0"
     },
     "711317889": {
-      "count": 7,
+      "count": 9,
       "mod": "brass_birmingham_p0"
     },
     "742271066": {
@@ -77,19 +77,19 @@
       "mod": "ram_napkin_race"
     },
     "742307061": {
-      "count": 9,
+      "count": 11,
       "mod": "modding_showcase_full"
     },
     "822340719": {
-      "count": 9,
+      "count": 10,
       "mod": "football_45_bundle"
     },
     "822345198": {
-      "count": 9,
+      "count": 11,
       "mod": "ram_napkin_race"
     },
     "822345629": {
-      "count": 6,
+      "count": 7,
       "mod": "halloween_research_combat_02"
     },
     "822349595": {
@@ -133,7 +133,7 @@
       "mod": "ultimate_skies"
     },
     "858166750": {
-      "count": 8,
+      "count": 9,
       "mod": "spherical_world"
     },
     "858167026": {
@@ -145,15 +145,15 @@
       "mod": "for_the_gods_archipelago"
     },
     "868068014": {
-      "count": 6,
+      "count": 7,
       "mod": "for_the_gods_archipelago"
     },
     "875720083": {
-      "count": 6,
+      "count": 8,
       "mod": "taunt_wheel"
     },
     "875975571": {
-      "count": 5,
+      "count": 6,
       "mod": "ultimate_skies"
     },
     "884065879": {
@@ -175,6 +175,94 @@
     "900477470": {
       "count": 7,
       "mod": "persia"
+    },
+    "929423259": {
+      "count": 6,
+      "mod": "game_enchancements_r06"
+    },
+    "929425518": {
+      "count": 6,
+      "mod": "for_the_gods_archipelago"
+    },
+    "929433203": {
+      "count": 5,
+      "mod": "football_45_bundle"
+    },
+    "929544477": {
+      "count": 9,
+      "mod": "ultimate_skies"
+    },
+    "929546881": {
+      "count": 7,
+      "mod": "player_colors"
+    },
+    "929692487": {
+      "count": 5,
+      "mod": "brass_birmingham_p0"
+    },
+    "929699509": {
+      "count": 6,
+      "mod": "santa_level_1_movement_lab"
+    },
+    "929701361": {
+      "count": 8,
+      "mod": "ram_napkin_race"
+    },
+    "929704936": {
+      "count": 8,
+      "mod": "modding_showcase_full"
+    },
+    "930130975": {
+      "count": 4,
+      "mod": "halloween_research_combat_02"
+    },
+    "930171067": {
+      "count": 6,
+      "mod": "taunt_wheel"
+    },
+    "930172096": {
+      "count": 6,
+      "mod": "spherical_world"
+    },
+    "930933400": {
+      "count": 4,
+      "mod": "brass_birmingham_p0"
+    },
+    "930940010": {
+      "count": 5,
+      "mod": "football_45_bundle"
+    },
+    "930943563": {
+      "count": 7,
+      "mod": "for_the_gods_archipelago"
+    },
+    "930944504": {
+      "count": 9,
+      "mod": "game_enchancements_r06"
+    },
+    "930947453": {
+      "count": 9,
+      "mod": "halloween_research_combat_02"
+    },
+    "930951641": {
+      "count": 9,
+      "mod": "modding_showcase_full"
+    },
+    "930954029": {
+      "count": 11,
+      "mod": "santa_level_1_movement_lab"
+    },
+    "930955414": {
+      "count": 12,
+      "mod": "ultimate_skies"
+    },
+    "930956372": {
+      "count": 13,
+      "mod": "player_colors"
+    },
+    "930959314": {
+      "count": 16,
+      "mod": "ui_colors"
     }
   },
   "schema": "garrison.download-assets/v1"
