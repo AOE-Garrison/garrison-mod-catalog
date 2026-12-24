@@ -5,6 +5,11 @@ from pathlib import Path
 import re
 import subprocess
 
+if __package__:
+    from . import update_policy as policy
+else:
+    import update_policy as policy
+
 
 def check(action, selected, ticket, issue, actor):
     def git(*args):
@@ -19,6 +24,14 @@ def check(action, selected, ticket, issue, actor):
     changed = set(git("diff", "--cached", "--no-renames", "--name-only", "-z").decode().split("\0")[:-1])
     if not changed or not re.fullmatch("[a-zA-Z0-9_-]{1,64}", selected):
         raise ValueError("Missing or invalid decision")
+    if action == "settings":
+        if changed != {policy.FILE} or issue:
+            raise ValueError("Unexpected settings changes")
+        expected = before(policy.FILE)
+        owner = policy.apply(Path("."), expected, os.environ["POLICY"], ticket)
+        if owner != selected or policy.load(Path(".")) != expected:
+            raise ValueError("Unexpected auto-update settings")
+        return
     if action in ("decline", "reject", "verify"):
         expected = {"moderation.json"}
         if action == "verify":
@@ -67,6 +80,7 @@ def check(action, selected, ticket, issue, actor):
         claims = publishers.registry(Path("."), config)
         publishers.approved(Path("."), config)
         rejected = publishers.decisions(Path("."))["rejected"]
+        settings = policy.load(Path("."))
     else:
         pin = new[selected]
         updates = {selected: pin}
@@ -116,7 +130,7 @@ def check(action, selected, ticket, issue, actor):
             for key, pin in updates.items():
                 row = current[key]
                 if action == "update" and not auto_updates.eligible(
-                        key, claims[key.lower()], old[key], pin, prior[key], row, rejected):
+                        key, claims[key.lower()], old[key], pin, prior[key], row, rejected, settings):
                     raise ValueError("Update no longer eligible")
                 if row["package"]["sha256"] != pin["sha256"] or row["details"]["version"] != pin["version"]:
                     raise ValueError("Published package changed")

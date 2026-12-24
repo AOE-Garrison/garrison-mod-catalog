@@ -1,7 +1,9 @@
 name: Check author releases
 on:
   schedule:
-    - cron: '17 */6 * * *'
+    # Enabled releases every half hour. Preserve the full read-only review every six hours.
+    - cron: '17,47 * * * *'
+    - cron: '3 */6 * * *'
   workflow_dispatch:
     inputs:
       approval:
@@ -11,8 +13,11 @@ on:
       decision:
         description: Choose update for eligible existing mods only (leave approval empty)
         type: choice
-        options: [approve, reject, verify, decline, update]
+        options: [approve, reject, verify, decline, update, settings]
         default: approve
+      policy:
+        description: Publisher settings change for a single author (settings only)
+        type: string
       request:
         description: Verification issue number for verify or decline
         type: string
@@ -44,10 +49,9 @@ jobs:
         with:
           python-version: '3.13'
       - name: Test release update policy
-        if: inputs.decision == 'update' || (github.event_name == 'schedule' && vars.GARRISON_AUTO_UPDATES == 'true')
-        run: python scripts/test_auto_updates.py
+        run: python -m unittest discover -s scripts -p 'test_auto_updates.py'
       - name: Require a catalog administrator for approvals
-        if: inputs.approval != '' || inputs.decision == 'update'
+        if: inputs.approval != '' || inputs.decision == 'update' || inputs.decision == 'settings'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -64,12 +68,24 @@ jobs:
           DECISION: ${{ inputs.decision }}
           REQUEST_NUMBER: ${{ inputs.request }}
           REASON: ${{ inputs.reason }}
+          POLICY: ${{ inputs.policy }}
+          SCHEDULE: ${{ github.event.schedule }}
           SCHEDULED_UPDATES: ${{ vars.GARRISON_AUTO_UPDATES }}
         run: |
           set -euo pipefail
-          if [[ "$DECISION" == update || ("$GITHUB_EVENT_NAME" == schedule && "$SCHEDULED_UPDATES" == true) ]]; then
+          if [ "$DECISION" = settings ]; then
+            test -n "$GARRISON_APPROVAL" && test -n "$POLICY" || exit 1
+            test -z "$REQUEST_NUMBER$REASON"
+            python scripts/update_policy.py
+          elif [ -n "$POLICY" ]; then
+            exit 1
+          elif [[ "$DECISION" == update || "$SCHEDULE" == '17,47 * * * *' ]]; then
             test -z "$GARRISON_APPROVAL$REQUEST_NUMBER$REASON"
-            python scripts/auto_updates.py
+            if [[ "$DECISION" == update || "$SCHEDULED_UPDATES" == true ]]; then
+              python scripts/auto_updates.py
+            else
+              echo "Scheduled auto-updates are disabled." >> "$GITHUB_STEP_SUMMARY"
+            fi
           elif [ -z "$GARRISON_APPROVAL" ]; then
             python scripts/publishers.py
           else
@@ -87,7 +103,7 @@ jobs:
         if: steps.review.outputs.selected != ''
         run: |
           set -euo pipefail
-          git add -- publishers.json moderation.json catalog.config.json approved-releases.json catalog-ui.json catalog-v3.json catalog-v2.json catalog.json discovery/v1.json covers/
+          git add -- auto-updates.json publishers.json moderation.json catalog.config.json approved-releases.json catalog-ui.json catalog-v3.json catalog-v2.json catalog.json discovery/v1.json covers/
           git diff --cached --binary > "$RUNNER_TEMP/release.patch"
           test -s "$RUNNER_TEMP/release.patch"
           echo "digest=$(sha256sum "$RUNNER_TEMP/release.patch" | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
@@ -121,6 +137,7 @@ jobs:
           path: ${{ runner.temp }}/review
       - name: Publish on the verified base
         env:
+          POLICY: ${{ inputs.policy }}
           SELECTED: ${{ needs.verify.outputs.selected }}
           DECISION: ${{ needs.verify.outputs.action }}
           DIGEST: ${{ needs.verify.outputs.digest }}
@@ -139,6 +156,8 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           if [ "$DECISION" = update ]; then
             subject="Update previously approved mods ($GITHUB_EVENT_NAME)"
+          elif [ "$DECISION" = settings ]; then
+            subject="Set auto-updates for $SELECTED by @$GITHUB_ACTOR"
           else
             subject="${DECISION^} $SELECTED by @$GITHUB_ACTOR"
           fi

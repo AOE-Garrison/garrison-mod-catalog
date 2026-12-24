@@ -1,13 +1,12 @@
 """Stage upgrades for previously approved playable mods using the normal release scanner."""
-import hashlib
-import json
 import os
 from pathlib import Path
 
 if __package__:
-    from . import publishers as p
+    from . import publishers as p, update_policy as policy
 else:
     import publishers as p
+    import update_policy as policy
 
 
 def matches(key, row, pin):
@@ -19,18 +18,18 @@ def matches(key, row, pin):
             and row["package"] == dict(url=url, size=pin["size"], sha256=pin["sha256"]))
 
 
-def eligible(key, repo, old, pin, before, row, rejected):
+def eligible(key, repo, old, pin, before, row, rejected, settings):
     """Apply the same limits to scanned candidates and to the final publication patch."""
     if not old or not before or not row or not repo or repo["active"] is not True:
         return False
-    rule = repo["mods"].get(key)
-    if not rule or "replaces" in rule or "ui_files" in old or "ui_files" in pin:
+    if not policy.enabled(settings, repo, key, old) or "ui_files" in old or "ui_files" in pin:
         return False
     if any(old[f] != repo[f] or pin[f] != repo[f] for f in ("repository", "owner_id", "repository_id")):
         return False
     if not matches(key, before, old) or not matches(key, row, pin):
         return False
-    category = "enhancements" if rule["category"] == "ui" else rule["category"]
+    registered = repo["mods"][key]["category"]
+    category = "enhancements" if registered == "ui" else registered
     if (before.get("category") != category or row.get("category", category) != category
             or not before["roles"] or "ui" in before["roles"] or before["roles"] != row["roles"]):
         return False
@@ -43,7 +42,7 @@ def eligible(key, repo, old, pin, before, row, rejected):
 
 
 def batch_digest(changes):
-    return hashlib.sha256(json.dumps(changes, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+    return policy.digest(changes)
 
 
 def stage(root, *, fetch=p.api, factory=p.catalog.GitHub):
@@ -52,17 +51,21 @@ def stage(root, *, fetch=p.api, factory=p.catalog.GitHub):
     accepted = p.approved(root, config)
     previous = p.catalog._previous(root / "catalog-v3.json")
     rejected = p.decisions(root)["rejected"]
+    settings = policy.load(root)
+    include = {key for key in accepted if key.lower() in previous
+               and policy.enabled(settings, claims[key.lower()], key, accepted[key])}
     rows = {}
 
     def inspect(key, row, cover):
         rows[key] = row
 
-    candidates, failures = p.scan(root, fetch=fetch, factory=factory, inspect=inspect)
+    candidates, failures = p.scan(root, fetch=fetch, factory=factory, inspect=inspect, include=include)
     changes = {}
     report = ["## Previously approved mod updates", ""]
+    report.append(f"Checking {len(include)} enabled mod(s) with a prior approval and live card.")
     for key, pin in sorted(candidates.items()):
         repo = claims[key.lower()]
-        if eligible(key, repo, accepted.get(key), pin, previous.get(key.lower()), rows.get(key), rejected):
+        if eligible(key, repo, accepted.get(key), pin, previous.get(key.lower()), rows.get(key), rejected, settings):
             changes[key] = pin
             report.append(f"- Selected `{key}` {accepted[key]['version']} → {pin['version']} "
                           f"from `{pin['repository']}` at `{pin['selection_commit']}`.")
