@@ -430,16 +430,16 @@
       "details": {
         "id": "persia",
         "name": "Persians",
-        "version": "0.7.14",
+        "version": "0.9.12",
         "summary": "Divans, Mobile Armies, Trade.",
         "description": "Persians develop through Economic and Military Divans, specialized landmarks and trade. Field Assassins, Persian handgunners, cavalry and Zamburaks, then combine their strengths to control the right matchups. Flexible development paths reward careful army composition and a well-supported economy.",
         "author": "hosein81 and chilly5",
-        "updated": "2026-12-14",
-        "min_garrison": "0.1.25",
+        "updated": "2026-12-24",
+        "min_garrison": "0.2.0",
         "content_types": [
           "civilization"
         ],
-        "changelog": "The Assassin Brotherhood deploys a Hashashin at the selected visible location for 100 Gold. The contract recharges in 60 seconds. The Hashashin deals 25 melee damage and gains 25 more on the first strike from stealth before armor.",
+        "changelog": "Uses world positions for AI construction and stable unit order for AI choices. Updates lobby flags, the loading screen, player card, HUD and mastery banner. Keeps the original tile.",
         "civilization": {
           "period": "934–1629 CE",
           "difficulty": 2,
@@ -460,9 +460,9 @@
         "civilization"
       ],
       "package": {
-        "url": "https://github.com/hoseinm1381/aoe4-persia/releases/download/persia-v0.7.14/persia-0.7.14.zip",
-        "sha256": "07c09b91911c164dab05f24bea71207f11e95d8147d3f76ce5e7488778f49fc7",
-        "size": 170365874
+        "url": "https://github.com/hoseinm1381/aoe4-persia/releases/download/persia-v0.9.12/persia-0.9.12.zip",
+        "sha256": "ed25066c460a75bc86fcb3d2035fc945ab1afef6c6750820c77a852a52135096",
+        "size": 356397258
       },
       "cover": {
         "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/662c0226b5d3b79f6671059080fff4c65fb6fce226198b907702e31a86346c53.png",

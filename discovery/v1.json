@@ -148,15 +148,15 @@
     },
     {
       "id": "persia",
-      "version": "0.7.14",
+      "version": "0.9.12",
       "name": "Persians",
       "summary": "Divans, Mobile Armies, Trade.",
-      "min_garrison": "0.1.25",
+      "min_garrison": "0.2.0",
       "roles": [
         "civilization"
       ],
-      "package_size": 170365874,
-      "package_sha256": "07c09b91911c164dab05f24bea71207f11e95d8147d3f76ce5e7488778f49fc7",
+      "package_size": 356397258,
+      "package_sha256": "ed25066c460a75bc86fcb3d2035fc945ab1afef6c6750820c77a852a52135096",
       "card_url": "garrison://install/persia"
     },
     {

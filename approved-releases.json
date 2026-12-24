@@ -161,12 +161,16 @@
       "repository": "hoseinm1381/aoe4-persia",
       "repository_id": 1438970675,
       "owner_id": 68851865,
-      "version": "0.7.14",
-      "selection_commit": "14a14a3b957fb4f9f25e311db3c569f467d9d2b3",
-      "tags": [],
-      "sha256": "07c09b91911c164dab05f24bea71207f11e95d8147d3f76ce5e7488778f49fc7",
-      "size": 170365874,
-      "asset_id": 900477470
+      "version": "0.9.12",
+      "selection_commit": "851a1e529c484f2cf10b9522b24ededdcc4d8b06",
+      "tags": [
+        "civilization",
+        "persia",
+        "middle-east"
+      ],
+      "sha256": "ed25066c460a75bc86fcb3d2035fc945ab1afef6c6750820c77a852a52135096",
+      "size": 356397258,
+      "asset_id": 936545991
     },
     "player_colors": {
       "repository": "overbait/garrison-mods",
