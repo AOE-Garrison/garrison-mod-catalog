@@ -107,6 +107,19 @@
       "card_url": "garrison://install/house_of_stuart"
     },
     {
+      "id": "ikh_mongol_ulus",
+      "version": "0.1.15",
+      "name": "Ikh Mongol Ulus",
+      "summary": "Auxiliaries, Enhanced Technologies, Expansion.",
+      "min_garrison": "0.2.0",
+      "roles": [
+        "civilization"
+      ],
+      "package_size": 7555108,
+      "package_sha256": "cf9e031c22bbbfb5c43ccf6a54fec83ce7f3b72433e5c1725c4db0edd01ab729",
+      "card_url": "garrison://install/ikh_mongol_ulus"
+    },
+    {
       "id": "ikko_ikki",
       "version": "0.2.5",
       "name": "Ikkō-ikki",

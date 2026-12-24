@@ -304,6 +304,52 @@
     },
     {
       "details": {
+        "id": "ikh_mongol_ulus",
+        "name": "Ikh Mongol Ulus",
+        "version": "0.1.15",
+        "summary": "Auxiliaries, Enhanced Technologies, Expansion.",
+        "description": "The Great Khan commands a mobile empire. Deploy buildings from carts, recruit auxiliaries from distant lands and keep your army in the field with the spoils of raids.",
+        "author": "ValuScott",
+        "civilization": {
+          "period": "1206–1259 CE",
+          "difficulty": 3,
+          "tagline": "Auxiliaries, Enhanced Technologies, Expansion",
+          "bonuses": [
+            "Start at 200 population capacity with a Khan, a packed Town Center and a packed Ger.",
+            "Construct most buildings as carts at Construction Workshops. Start with a limit of 2 Workshops and gain 1 per Age.",
+            "The Khan fires Signal Arrows to support nearby troops.",
+            "Setting enemy buildings on fire grants resources. Research improved raid bounties to earn more.",
+            "Villagers cannot mine Stone. A single Ovoo supplies Stone for auxiliaries and upgrades.",
+            "Kheshig Warriors replace Men-at-Arms and regain health when they attack.",
+            "Build wooden Palisades and reinforce Outposts to secure new territory.",
+            "Silk Road rewards larger trade networks with additional resources."
+          ]
+        },
+        "min_garrison": "0.2.0",
+        "updated": "2026-12-24",
+        "content_types": [
+          "civilization"
+        ],
+        "changelog": "Orders simultaneous cart transformations by entity ID and passes a world position to deployment. Updates lobby flags, the loading screen, player card, HUD and mastery banner. Keeps the original tile."
+      },
+      "bundle_key": "ikh_mongol_ulus",
+      "roles": [
+        "civilization"
+      ],
+      "package": {
+        "url": "https://github.com/hoseinm1381/aoe4-ikh-mongol-ulus/releases/download/ikh_mongol_ulus-v0.1.15/ikh_mongol_ulus-0.1.15.zip",
+        "sha256": "cf9e031c22bbbfb5c43ccf6a54fec83ce7f3b72433e5c1725c4db0edd01ab729",
+        "size": 7555108
+      },
+      "cover": {
+        "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/76b2013edb439e420bc487cbdf53022b49c3161610e0879f0a22926b9820c153.png",
+        "sha256": "76b2013edb439e420bc487cbdf53022b49c3161610e0879f0a22926b9820c153",
+        "size": 135744
+      },
+      "category": "civilizations"
+    },
+    {
+      "details": {
         "id": "ikko_ikki",
         "name": "Ikkō-ikki",
         "version": "0.2.5",
