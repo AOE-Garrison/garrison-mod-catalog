@@ -26,7 +26,7 @@ the previous observations.
 
 ## Verified publishers
 
-[overbait/garrison-mods](https://github.com/overbait/garrison-mods) is enrolled for the twelve IDs in the [catalog registry](publishers.json). The registry also lists four repositories maintained by [hoseinm1381](https://github.com/hoseinm1381) for Berbers, Chagatai Khanate, Koreans and Vietnamese. Each repository can offer releases only for its registered IDs. Each new version needs its own [catalog approval](approved-releases.json). Existing central ZIPs remain available under their original versions.
+The [registry](publishers.json) lists each verified distribution repository and its allowed IDs. Each new ID requires manual verification and a first [release approval](approved-releases.json). Further versions also require approval by default. See [optional updates for approved mods](AUTHOR_REPOSITORIES.md#optional-updates-for-approved-mods) for administrator controls. Existing central ZIPs remain available under their original versions.
 
 ## Offer a release from an author repository
 

@@ -5,6 +5,11 @@ from pathlib import Path
 import re
 import subprocess
 
+if __package__:
+    from . import update_policy as policy
+else:
+    import update_policy as policy
+
 
 def check(action, selected, ticket, issue, actor):
     def git(*args):
@@ -19,6 +24,14 @@ def check(action, selected, ticket, issue, actor):
     changed = set(git("diff", "--cached", "--no-renames", "--name-only", "-z").decode().split("\0")[:-1])
     if not changed or not re.fullmatch("[a-zA-Z0-9_-]{1,64}", selected):
         raise ValueError("Missing or invalid decision")
+    if action == "settings":
+        if changed != {policy.FILE} or issue:
+            raise ValueError("Unexpected settings changes")
+        expected = before(policy.FILE)
+        owner = policy.apply(Path("."), expected, os.environ["POLICY"], ticket)
+        if owner != selected or policy.load(Path(".")) != expected:
+            raise ValueError("Unexpected auto-update settings")
+        return
     if action in ("decline", "reject", "verify"):
         expected = {"moderation.json"}
         if action == "verify":
@@ -45,23 +58,38 @@ def check(action, selected, ticket, issue, actor):
             if new != old:
                 raise ValueError("Unexpected registry changes")
         return
-    if action != "approve":
+    if action not in ("approve", "update"):
         raise ValueError("Unknown moderation decision")
     allowed = {"approved-releases.json", "catalog.json", "catalog-v2.json", "catalog-v3.json",
                "catalog-ui.json", "discovery/v1.json"}
     old = before("approved-releases.json")["mods"]
     new = after("approved-releases.json")["mods"]
-    pin = new[selected]
-    feed = "catalog-ui.json" if "ui_files" in pin else "catalog-v3.json"
-    previous = before("publishers.json")["publishers"]
-    repo = next(r for r in previous if selected in r["mods"])
     if __package__:
-        from . import publishers
+        from . import publishers, auto_updates
     else:
-        import publishers
-    if publishers.ticket(selected, pin, repo) != ticket or feed not in changed:
-        raise ValueError("Wrong selection or missing player index")
-    target = repo["mods"][selected].pop("replaces", None)
+        import publishers, auto_updates
+    target = None
+    if action == "update":
+        allowed.remove("catalog-ui.json")
+        feed = "catalog-v3.json"
+        updates = {k: v for k, v in new.items() if old.get(k) != v}
+        if (selected != "approved-mods" or not updates or new.keys() != old.keys()
+                or auto_updates.batch_digest(updates) != ticket or feed not in changed):
+            raise ValueError("Unexpected update batch")
+        config = publishers.catalog.read_config(Path("."))
+        claims = publishers.registry(Path("."), config)
+        publishers.approved(Path("."), config)
+        rejected = publishers.decisions(Path("."))["rejected"]
+        settings = policy.load(Path("."))
+    else:
+        pin = new[selected]
+        updates = {selected: pin}
+        feed = "catalog-ui.json" if "ui_files" in pin else "catalog-v3.json"
+        previous = before("publishers.json")["publishers"]
+        repo = next(r for r in previous if selected in r["mods"])
+        if publishers.ticket(selected, pin, repo) != ticket or feed not in changed:
+            raise ValueError("Wrong selection or missing player index")
+        target = repo["mods"][selected].pop("replaces", None)
     if target:
         allowed.update({"catalog.config.json", "publishers.json"})
         old_id = target["id"]
@@ -78,9 +106,8 @@ def check(action, selected, ticket, issue, actor):
     if any(path not in allowed and not re.fullmatch(r"covers/[a-f0-9]{64}\.(jpg|png|webp)", path)
            for path in changed):
         raise ValueError("Unexpected publication file")
-    old[selected] = pin
-    if new != old:
-        raise ValueError("Expected one reviewed release")
+    if new != {**old, **updates}:
+        raise ValueError("Unexpected release changes")
     full = after("catalog-v3.json")
     if (after("discovery/v1.json") != publishers.discovery(full)
             or after("catalog-v2.json") != publishers.catalog.v2_catalog(full)
@@ -91,16 +118,23 @@ def check(action, selected, ticket, issue, actor):
             raise ValueError("Missing or altered catalog cover")
     for path in ("catalog-ui.json", "catalog-v3.json"):
         prior = {m["bundle_key"]: m for m in before(path)["mods"]}
-        current = {m["bundle_key"]: m for m in after(path)["mods"]}
+        rows = after(path)["mods"]
+        current = {m["bundle_key"]: m for m in rows}
+        if len(current) != len(rows):
+            raise ValueError("Duplicate published card")
         if target and path == "catalog-v3.json":
             removed = prior.pop(target["id"])
             if removed["package"]["sha256"] != target["sha256"] or removed["details"]["version"] != target["version"]:
                 raise ValueError("Replacement target changed")
         if path == feed:
-            row = current[selected]
-            if row["package"]["sha256"] != pin["sha256"] or row["details"]["version"] != pin["version"]:
-                raise ValueError("Published package changed")
-            prior[selected] = row
+            for key, pin in updates.items():
+                row = current[key]
+                if action == "update" and not auto_updates.eligible(
+                        key, claims[key.lower()], old[key], pin, prior[key], row, rejected, settings):
+                    raise ValueError("Update no longer eligible")
+                if row["package"]["sha256"] != pin["sha256"] or row["details"]["version"] != pin["version"]:
+                    raise ValueError("Published package changed")
+                prior[key] = row
         if prior != current:
             raise ValueError("Unrelated card changed")
 

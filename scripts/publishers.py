@@ -230,7 +230,7 @@ def check_pin(key, asset, pin):
         raise ValueError(f"{key}: asset replaced or digest unavailable")
 
 
-def scan(root, *, fetch=api, factory=catalog.GitHub, inspect=None):
+def scan(root, *, fetch=api, factory=catalog.GitHub, inspect=None, include=None):
     """Fetch and verify candidates. Never change approved data here."""
     config = catalog.read_config(root)
     claims = registry(root, config)
@@ -240,12 +240,16 @@ def scan(root, *, fetch=api, factory=catalog.GitHub, inspect=None):
     changes, failures = {}, []
     rejected = decisions(root)["rejected"]
     for repo in {r["repository_id"]: r for r in claims.values() if r["active"]}.values():
+        if include is not None and include.isdisjoint(repo["mods"]):
+            continue
         try:
             commit, selected = selection(repo, fetch)
         except (ValueError, KeyError, TypeError, OSError, RecursionError, subprocess.SubprocessError) as exc:
             failures.append(f"{repo['repository']}: {exc}")
             continue
         for key, pin in selected.items():
+            if include is not None and key not in include:
+                continue
             try:
                 if key not in repo["mods"]:
                     if key.lower() in claims and not claims[key.lower()]["active"]:
