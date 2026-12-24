@@ -20,6 +20,16 @@
       "repository": "hoseinm1381/aoe4-house-of-stuart",
       "owner_id": 68851865,
       "repository_id": 1509203981
+    },
+    "3": {
+      "action": "verify",
+      "by": "overbait",
+      "reason": "",
+      "ticket": "dd80940d7f1889fbfcd33e6b2b819a422caeaa6ccefb04d12c8b1460f10348f4",
+      "id": "ikko_ikki",
+      "repository": "hoseinm1381/aoe4-ikko-ikki",
+      "owner_id": 68851865,
+      "repository_id": 1509202943
     }
   },
   "rejected": {}

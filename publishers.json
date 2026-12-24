@@ -186,6 +186,18 @@
           "category": "civilizations"
         }
       }
+    },
+    {
+      "repository": "hoseinm1381/aoe4-ikko-ikki",
+      "owner_id": 68851865,
+      "repository_id": 1509202943,
+      "active": true,
+      "verified_by": "overbait",
+      "mods": {
+        "ikko_ikki": {
+          "category": "civilizations"
+        }
+      }
     }
   ]
 }
