@@ -34,17 +34,17 @@
       "repository": "hoseinm1381/aoe4-Chagatai-Khanate",
       "repository_id": 1450718638,
       "owner_id": 68851865,
-      "version": "0.9.4",
-      "selection_commit": "09028f594cdf4bf21a3e035f2e91cff4c81c0805",
+      "version": "0.9.5",
+      "selection_commit": "2eee2946551ef1d7d91b6fe80adb37f29b1cad37",
       "tags": [
         "civilization",
         "mongols",
         "chagatai",
         "nomad"
       ],
-      "sha256": "8c5543c1dfc7628f8a22f64ba1f503743d8991bd537b4ed90f5047b336460ba3",
-      "size": 93609805,
-      "asset_id": 937026477
+      "sha256": "4d1d5dc71321ff5a0cd3f4c7b3013ed16d202fd9cbef1d4fb890a4c1d113b9c6",
+      "size": 95077637,
+      "asset_id": 937147339
     },
     "football_45_bundle": {
       "repository": "overbait/garrison-mods",
@@ -126,17 +126,17 @@
       "repository": "hoseinm1381/aoe4-ikh-mongol-ulus",
       "repository_id": 1509196047,
       "owner_id": 68851865,
-      "version": "0.1.15",
-      "selection_commit": "bff88f87d616ba672a2cf44ecf0b2006541189d1",
+      "version": "0.1.17",
+      "selection_commit": "2e868ed0d6e27c3e2c66e6d1521e6b0533474fbf",
       "tags": [
         "civilization",
         "mongols",
         "variant",
         "nomad"
       ],
-      "sha256": "cf9e031c22bbbfb5c43ccf6a54fec83ce7f3b72433e5c1725c4db0edd01ab729",
-      "size": 7555108,
-      "asset_id": 936555552
+      "sha256": "448344479450d8c01b1a2fe0038c86364990ebc69aa83ef71742a23c7977c7fd",
+      "size": 9373209,
+      "asset_id": 937146969
     },
     "ikko_ikki": {
       "repository": "hoseinm1381/aoe4-ikko-ikki",
@@ -157,16 +157,16 @@
       "repository": "hoseinm1381/aoe4-korea",
       "repository_id": 1438970760,
       "owner_id": 68851865,
-      "version": "0.9.8",
-      "selection_commit": "2d576d8bba44901af209fe4b59b2c10311dbc506",
+      "version": "0.9.9",
+      "selection_commit": "cc25331b1af459a1b7cfa9308895edf594574d48",
       "tags": [
         "civilization",
         "korea",
         "east-asia"
       ],
-      "sha256": "cb51c33889a15f340fb2f59497f4ba34fc66c832bfaf8147412a3443c703b373",
-      "size": 341146370,
-      "asset_id": 937030925
+      "sha256": "a8fae59a9636cd66c6707735b04cea36881e2817f9b33101aa1ba34e15380084",
+      "size": 342144778,
+      "asset_id": 937146499
     },
     "modding_showcase_full": {
       "repository": "overbait/garrison-mods",
@@ -313,16 +313,16 @@
       "repository": "hoseinm1381/aoe4-vietnam",
       "repository_id": 1438970602,
       "owner_id": 68851865,
-      "version": "0.9.7",
-      "selection_commit": "c4924e71bc6afd815efb3ca51f1af13562f6e2d6",
+      "version": "0.9.8",
+      "selection_commit": "c7d20afeb12a75192a30fa153a066d6a67831ae4",
       "tags": [
         "civilization",
         "vietnam",
         "southeast-asia"
       ],
-      "sha256": "7d0bafc9d56bc65d75679e4d6b57707bf7ec71ca8f8d2fa6bd077955e40aa9de",
-      "size": 329693107,
-      "asset_id": 937030202
+      "sha256": "f4098b997e5ea579437b4bcb903aa2ebbb1a59040b9f934bbd67b6057fc5320d",
+      "size": 328361000,
+      "asset_id": 937148280
     }
   }
 }

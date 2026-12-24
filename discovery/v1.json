@@ -29,15 +29,15 @@
     },
     {
       "id": "chagatai",
-      "version": "0.9.4",
+      "version": "0.9.5",
       "name": "Chagatai Khanate",
       "summary": "Horses, Mounted Warfare, Pasture Economy.",
       "min_garrison": "0.2.0",
       "roles": [
         "civilization"
       ],
-      "package_size": 93609805,
-      "package_sha256": "8c5543c1dfc7628f8a22f64ba1f503743d8991bd537b4ed90f5047b336460ba3",
+      "package_size": 95077637,
+      "package_sha256": "4d1d5dc71321ff5a0cd3f4c7b3013ed16d202fd9cbef1d4fb890a4c1d113b9c6",
       "card_url": "garrison://install/chagatai"
     },
     {
@@ -108,15 +108,15 @@
     },
     {
       "id": "ikh_mongol_ulus",
-      "version": "0.1.15",
+      "version": "0.1.17",
       "name": "Ikh Mongol Ulus",
       "summary": "Auxiliaries, Enhanced Technologies, Expansion.",
       "min_garrison": "0.2.0",
       "roles": [
         "civilization"
       ],
-      "package_size": 7555108,
-      "package_sha256": "cf9e031c22bbbfb5c43ccf6a54fec83ce7f3b72433e5c1725c4db0edd01ab729",
+      "package_size": 9373209,
+      "package_sha256": "448344479450d8c01b1a2fe0038c86364990ebc69aa83ef71742a23c7977c7fd",
       "card_url": "garrison://install/ikh_mongol_ulus"
     },
     {
@@ -134,15 +134,15 @@
     },
     {
       "id": "korea",
-      "version": "0.9.8",
+      "version": "0.9.9",
       "name": "Koreans",
       "summary": "Literature, Scholars, Foreign Technologies.",
       "min_garrison": "0.2.0",
       "roles": [
         "civilization"
       ],
-      "package_size": 341146370,
-      "package_sha256": "cb51c33889a15f340fb2f59497f4ba34fc66c832bfaf8147412a3443c703b373",
+      "package_size": 342144778,
+      "package_sha256": "a8fae59a9636cd66c6707735b04cea36881e2817f9b33101aa1ba34e15380084",
       "card_url": "garrison://install/korea"
     },
     {
@@ -253,15 +253,15 @@
     },
     {
       "id": "vietnam",
-      "version": "0.9.7",
+      "version": "0.9.8",
       "name": "Vietnamese",
       "summary": "Buffalo Husbandry, Tunnels, Defensive Landmarks.",
       "min_garrison": "0.2.0",
       "roles": [
         "civilization"
       ],
-      "package_size": 329693107,
-      "package_sha256": "7d0bafc9d56bc65d75679e4d6b57707bf7ec71ca8f8d2fa6bd077955e40aa9de",
+      "package_size": 328361000,
+      "package_sha256": "f4098b997e5ea579437b4bcb903aa2ebbb1a59040b9f934bbd67b6057fc5320d",
       "card_url": "garrison://install/vietnam"
     }
   ]
