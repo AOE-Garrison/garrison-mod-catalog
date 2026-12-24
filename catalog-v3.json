@@ -5,7 +5,7 @@
       "details": {
         "id": "berbers",
         "name": "Berbers",
-        "version": "0.9.11",
+        "version": "0.9.12",
         "summary": "Tribal Tents, Alliances, Mobile Armies.",
         "description": "The Berbers build strength through tribal alliances, trade and adaptable armies. Tribal Tents anchor influence, while alliance choices unlock specialized troops. Combine Tuareg, camel warriors and Saharan traders, then develop landmark bonuses to support a flexible economy and army.",
         "author": "hosein81 and marcokistan",
@@ -14,7 +14,7 @@
         "content_types": [
           "civilization"
         ],
-        "changelog": "Uses world positions for AI construction and stable unit order for AI choices. Updates lobby flags, the loading screen, player card, HUD and mastery banner. Keeps the original tile.",
+        "changelog": "Refresh the catalog flag to match the in-game artwork. Keep the existing Dominion fix and gameplay unchanged.",
         "civilization": {
           "period": "980–1549 CE",
           "difficulty": 2,
@@ -35,14 +35,14 @@
         "civilization"
       ],
       "package": {
-        "url": "https://github.com/hoseinm1381/aoe4-berbers/releases/download/berbers-v0.9.11/berbers-0.9.11.zip",
-        "sha256": "cecc3898ca1e5def21137846831e71f1d5de798f4ea7dbcda903df1bc8242aec",
-        "size": 335509481
+        "url": "https://github.com/hoseinm1381/aoe4-berbers/releases/download/berbers-v0.9.12/berbers-0.9.12.zip",
+        "sha256": "b15f8da791f5197f722324adbbedad9f8c384d07ed15cdd39f4333c04b0f32ba",
+        "size": 335214622
       },
       "cover": {
-        "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/0fbf47c531459baada5f372d4068f4aa2874c364bf95a9701dc9f9c0f4f725d0.png",
-        "sha256": "0fbf47c531459baada5f372d4068f4aa2874c364bf95a9701dc9f9c0f4f725d0",
-        "size": 2462742
+        "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/9d3f0fcb3f5ba974f3234294e161a497607c69f86fc1fd189d3bc6eb6a5b2fd5.webp",
+        "sha256": "9d3f0fcb3f5ba974f3234294e161a497607c69f86fc1fd189d3bc6eb6a5b2fd5",
+        "size": 2168198
       },
       "category": "civilizations"
     },
@@ -82,7 +82,7 @@
       "details": {
         "id": "chagatai",
         "name": "Chagatai Khanate",
-        "version": "0.7.3",
+        "version": "0.9.4",
         "summary": "Horses, Mounted Warfare, Pasture Economy.",
         "description": "The Chagatai Khanate draws its strength from the horse herds of Central Asia. Villagers, Traders and soldiers can mount and dismount, leaving their Horses for other riders.",
         "author": "hosein81",
@@ -104,21 +104,21 @@
             "Ili Royal Pastures breed War Horses with +40% health or Fattened Horses worth 600 Food."
           ]
         },
-        "min_garrison": "0.1.25",
-        "updated": "2026-12-13",
+        "min_garrison": "0.2.0",
+        "updated": "2026-12-24",
         "content_types": [
           "civilization"
         ],
-        "changelog": "Herd Horses now request their full fall animation. The red meat and pale ribs wrap around both flanks of the carcass. New portraits distinguish Mount, Dismount, Import Horse and the food remains."
+        "changelog": "Preload the Dominion Monarch for this civilization and use its matching squad instead of the English fallback."
       },
       "bundle_key": "chagatai",
       "roles": [
         "civilization"
       ],
       "package": {
-        "url": "https://github.com/hoseinm1381/aoe4-Chagatai-Khanate/releases/download/chagatai-v0.7.3/chagatai-0.7.3.zip",
-        "sha256": "a6540843b91bc5fbd08dd84dd269b33ee7510e91f28ce93462799d465b3febc5",
-        "size": 61613869
+        "url": "https://github.com/hoseinm1381/aoe4-Chagatai-Khanate/releases/download/chagatai-v0.9.4/chagatai-0.9.4.zip",
+        "sha256": "8c5543c1dfc7628f8a22f64ba1f503743d8991bd537b4ed90f5047b336460ba3",
+        "size": 93609805
       },
       "cover": {
         "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/a0a9a4d766bcb3aada51cbfc06f3712f516fc7e3a406d5ba3d2617f842ecf24d.png",
@@ -260,7 +260,7 @@
       "details": {
         "id": "house_of_stuart",
         "name": "House of Stuart",
-        "version": "0.2.4",
+        "version": "0.2.5",
         "summary": "Forestry, Pastures, Melee Infantry.",
         "description": "The House of Stuart turns Scottish wool and timber into a steady income. Grow your settlements to unlock Public Education bonuses, then lead long pikes and greatswords into battle.",
         "author": "ValuScott",
@@ -284,21 +284,21 @@
         "content_types": [
           "civilization"
         ],
-        "changelog": "Updates lobby flags, the loading screen, player card, HUD and mastery banner. Keeps the original tile."
+        "changelog": "Refresh the catalog flag to match the in-game artwork. Keep the existing Dominion fix and gameplay unchanged."
       },
       "bundle_key": "house_of_stuart",
       "roles": [
         "civilization"
       ],
       "package": {
-        "url": "https://github.com/hoseinm1381/aoe4-house-of-stuart/releases/download/house_of_stuart-v0.2.4/house_of_stuart-0.2.4.zip",
-        "sha256": "742be85f528d7dc772b9e07b61a6248e08cf108f1e9e834b010e061e651b1f96",
-        "size": 51168154
+        "url": "https://github.com/hoseinm1381/aoe4-house-of-stuart/releases/download/house_of_stuart-v0.2.5/house_of_stuart-0.2.5.zip",
+        "sha256": "ba0d05791e3295cef7e96b920116b0ba3836eac422bbb6bc51403448ffbecbc7",
+        "size": 53360758
       },
       "cover": {
-        "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/d0c5d11b3b391fe64c13597f07681c5ee9c15418031bc5cc60db32f6ec74b9ec.png",
-        "sha256": "d0c5d11b3b391fe64c13597f07681c5ee9c15418031bc5cc60db32f6ec74b9ec",
-        "size": 332263
+        "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/6f78cd6ba1df18f182b0133f7a58d7aff6207561b70fa35f6b947e299d2c1f88.webp",
+        "sha256": "6f78cd6ba1df18f182b0133f7a58d7aff6207561b70fa35f6b947e299d2c1f88",
+        "size": 2525274
       },
       "category": "civilizations"
     },
@@ -352,7 +352,7 @@
       "details": {
         "id": "ikko_ikki",
         "name": "Ikkō-ikki",
-        "version": "0.2.5",
+        "version": "0.2.6",
         "summary": "Religion, Ashigaru, Defense.",
         "description": "The Ikkō-ikki defend their temple towns with Ashigaru and warrior monks. Gather berries on Jiden fields and use religious income to sustain a growing infantry army.",
         "author": "ValuScott",
@@ -376,21 +376,21 @@
         "content_types": [
           "civilization"
         ],
-        "changelog": "Accumulates simultaneous mining deliveries in stable villager order. Updates lobby flags, the loading screen, player card, HUD and mastery banner. Keeps the original tile."
+        "changelog": "Refresh the catalog flag to match the in-game artwork. Keep the existing Dominion fix and gameplay unchanged."
       },
       "bundle_key": "ikko_ikki",
       "roles": [
         "civilization"
       ],
       "package": {
-        "url": "https://github.com/hoseinm1381/aoe4-ikko-ikki/releases/download/ikko_ikki-v0.2.5/ikko_ikki-0.2.5.zip",
-        "sha256": "613921f2d6deeae119e6aa95382a14d4a9f83f3fcc729bcb8508351332e254e4",
-        "size": 37600057
+        "url": "https://github.com/hoseinm1381/aoe4-ikko-ikki/releases/download/ikko_ikki-v0.2.6/ikko_ikki-0.2.6.zip",
+        "sha256": "ebe8386c7f64a046e12deaed05ecd4c4c29f54db1eff1c7efa8a4e971ea221b0",
+        "size": 39260814
       },
       "cover": {
-        "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/1c46dbdcdf6ec95f10222decba9384c4729048e9e1671a756ee475b0003b118e.png",
-        "sha256": "1c46dbdcdf6ec95f10222decba9384c4729048e9e1671a756ee475b0003b118e",
-        "size": 530627
+        "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/e3b8e14a5d6e5762e7244cf28dea0830bb39facad9b216dd20c472288d2757fe.webp",
+        "sha256": "e3b8e14a5d6e5762e7244cf28dea0830bb39facad9b216dd20c472288d2757fe",
+        "size": 2195708
       },
       "category": "civilizations"
     },
@@ -398,16 +398,16 @@
       "details": {
         "id": "korea",
         "name": "Koreans",
-        "version": "0.7.3",
+        "version": "0.9.8",
         "summary": "Literature, Scholars, Foreign Technologies.",
         "description": "Koreans turn scholarship into military strength. Scholars and Seowons support Literature income and Korean research, opening access to foreign technologies. Transform eligible archers and horsemen, field Hwacha barrages, and choose specialized landmarks to build a flexible economy and army.",
         "author": "hosein81 and chilly5",
-        "updated": "2026-12-13",
-        "min_garrison": "0.1.25",
+        "updated": "2026-12-24",
+        "min_garrison": "0.2.0",
         "content_types": [
           "civilization"
         ],
-        "changelog": "Literature, kills and the technology list move to a new upper-right panel. Seowon Academy, the Stone Pagoda, Gate of Reverence, Gyeongbok Palace, Mountain Fortress and Hwacha show stronger player colors. The Gate and Fortress turn 180°. Each Hwacha wheel now has a native rolling controller entry.",
+        "changelog": "Preload the Dominion Monarch for this civilization and use its matching squad instead of the English fallback.",
         "civilization": {
           "period": "668–1592 CE",
           "difficulty": 3,
@@ -428,9 +428,9 @@
         "civilization"
       ],
       "package": {
-        "url": "https://github.com/hoseinm1381/aoe4-korea/releases/download/korea-v0.7.3/korea-0.7.3.zip",
-        "sha256": "6175100e135436bef2da5075939e5c08eda4d3986e77424e96a19a5b4b813267",
-        "size": 188641334
+        "url": "https://github.com/hoseinm1381/aoe4-korea/releases/download/korea-v0.9.8/korea-0.9.8.zip",
+        "sha256": "cb51c33889a15f340fb2f59497f4ba34fc66c832bfaf8147412a3443c703b373",
+        "size": 341146370
       },
       "cover": {
         "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/fe9fd78ab81c8ff8ae45ea427620593003e382aa00ef8ebdf66ae49804621e9b.png",
@@ -476,7 +476,7 @@
       "details": {
         "id": "persia",
         "name": "Persians",
-        "version": "0.9.12",
+        "version": "0.9.13",
         "summary": "Divans, Mobile Armies, Trade.",
         "description": "Persians develop through Economic and Military Divans, specialized landmarks and trade. Field Assassins, Persian handgunners, cavalry and Zamburaks, then combine their strengths to control the right matchups. Flexible development paths reward careful army composition and a well-supported economy.",
         "author": "hosein81 and chilly5",
@@ -485,7 +485,7 @@
         "content_types": [
           "civilization"
         ],
-        "changelog": "Uses world positions for AI construction and stable unit order for AI choices. Updates lobby flags, the loading screen, player card, HUD and mastery banner. Keeps the original tile.",
+        "changelog": "Refresh the catalog flag to match the in-game artwork. Keep the existing Dominion fix and gameplay unchanged.",
         "civilization": {
           "period": "934–1629 CE",
           "difficulty": 2,
@@ -506,14 +506,14 @@
         "civilization"
       ],
       "package": {
-        "url": "https://github.com/hoseinm1381/aoe4-persia/releases/download/persia-v0.9.12/persia-0.9.12.zip",
-        "sha256": "ed25066c460a75bc86fcb3d2035fc945ab1afef6c6750820c77a852a52135096",
-        "size": 356397258
+        "url": "https://github.com/hoseinm1381/aoe4-persia/releases/download/persia-v0.9.13/persia-0.9.13.zip",
+        "sha256": "a47decb1a65ec4aa9fa6888e54214ba1be19504f322573642b6b5149dea86eb8",
+        "size": 354573698
       },
       "cover": {
-        "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/662c0226b5d3b79f6671059080fff4c65fb6fce226198b907702e31a86346c53.png",
-        "sha256": "662c0226b5d3b79f6671059080fff4c65fb6fce226198b907702e31a86346c53",
-        "size": 4046704
+        "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/f7a78db1fbaf29e1d588b675527a23dd2602f09c162eb49ae1fbe09ef236101e.webp",
+        "sha256": "f7a78db1fbaf29e1d588b675527a23dd2602f09c162eb49ae1fbe09ef236101e",
+        "size": 2228114
       },
       "category": "civilizations"
     },
@@ -707,16 +707,16 @@
       "details": {
         "id": "vietnam",
         "name": "Vietnamese",
-        "version": "0.7.6",
+        "version": "0.9.7",
         "summary": "Buffalo Husbandry, Tunnels, Defensive Landmarks.",
         "description": "The Vietnamese build a resilient economy around Rice Paddies and Water Buffalo. Tunnels and Hideouts connect defended gathering sites. Lam Son Skirmishers, Royal Elephants, Giao Chi Heavy Arquebusiers and No Than support a flexible army.",
         "author": "hosein81 and chilly5",
-        "updated": "2026-12-13",
-        "min_garrison": "0.1.25",
+        "updated": "2026-12-24",
+        "min_garrison": "0.2.0",
         "content_types": [
           "civilization"
         ],
-        "changelog": "Vietnamese unit and building badges now use the same yellow flag with a red disc and blue trim as the civilization menu. Five starting sheep, Buffalo and Tunnel settings are preserved.",
+        "changelog": "Preload the Dominion Monarch for this civilization and use its matching squad instead of the English fallback.",
         "civilization": {
           "period": "968–1592 CE",
           "difficulty": 2,
@@ -737,9 +737,9 @@
         "civilization"
       ],
       "package": {
-        "url": "https://github.com/hoseinm1381/aoe4-vietnam/releases/download/vietnam-v0.7.6/vietnam-0.7.6.zip",
-        "sha256": "714bb32cc8163854511f8b8d862d8e08d472a0580e1b33443b78a007ccc461b6",
-        "size": 161736494
+        "url": "https://github.com/hoseinm1381/aoe4-vietnam/releases/download/vietnam-v0.9.7/vietnam-0.9.7.zip",
+        "sha256": "7d0bafc9d56bc65d75679e4d6b57707bf7ec71ca8f8d2fa6bd077955e40aa9de",
+        "size": 329693107
       },
       "cover": {
         "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/a096f6c79395f6242d657e5fd9cba6a5eebd3850fd66c5d646f9ba5086b258d6.png",

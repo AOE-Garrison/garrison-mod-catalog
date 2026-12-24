@@ -3,15 +3,15 @@
   "mods": [
     {
       "id": "berbers",
-      "version": "0.9.11",
+      "version": "0.9.12",
       "name": "Berbers",
       "summary": "Tribal Tents, Alliances, Mobile Armies.",
       "min_garrison": "0.2.0",
       "roles": [
         "civilization"
       ],
-      "package_size": 335509481,
-      "package_sha256": "cecc3898ca1e5def21137846831e71f1d5de798f4ea7dbcda903df1bc8242aec",
+      "package_size": 335214622,
+      "package_sha256": "b15f8da791f5197f722324adbbedad9f8c384d07ed15cdd39f4333c04b0f32ba",
       "card_url": "garrison://install/berbers"
     },
     {
@@ -29,15 +29,15 @@
     },
     {
       "id": "chagatai",
-      "version": "0.7.3",
+      "version": "0.9.4",
       "name": "Chagatai Khanate",
       "summary": "Horses, Mounted Warfare, Pasture Economy.",
-      "min_garrison": "0.1.25",
+      "min_garrison": "0.2.0",
       "roles": [
         "civilization"
       ],
-      "package_size": 61613869,
-      "package_sha256": "a6540843b91bc5fbd08dd84dd269b33ee7510e91f28ce93462799d465b3febc5",
+      "package_size": 93609805,
+      "package_sha256": "8c5543c1dfc7628f8a22f64ba1f503743d8991bd537b4ed90f5047b336460ba3",
       "card_url": "garrison://install/chagatai"
     },
     {
@@ -95,15 +95,15 @@
     },
     {
       "id": "house_of_stuart",
-      "version": "0.2.4",
+      "version": "0.2.5",
       "name": "House of Stuart",
       "summary": "Forestry, Pastures, Melee Infantry.",
       "min_garrison": "0.2.0",
       "roles": [
         "civilization"
       ],
-      "package_size": 51168154,
-      "package_sha256": "742be85f528d7dc772b9e07b61a6248e08cf108f1e9e834b010e061e651b1f96",
+      "package_size": 53360758,
+      "package_sha256": "ba0d05791e3295cef7e96b920116b0ba3836eac422bbb6bc51403448ffbecbc7",
       "card_url": "garrison://install/house_of_stuart"
     },
     {
@@ -121,28 +121,28 @@
     },
     {
       "id": "ikko_ikki",
-      "version": "0.2.5",
+      "version": "0.2.6",
       "name": "Ikkō-ikki",
       "summary": "Religion, Ashigaru, Defense.",
       "min_garrison": "0.2.0",
       "roles": [
         "civilization"
       ],
-      "package_size": 37600057,
-      "package_sha256": "613921f2d6deeae119e6aa95382a14d4a9f83f3fcc729bcb8508351332e254e4",
+      "package_size": 39260814,
+      "package_sha256": "ebe8386c7f64a046e12deaed05ecd4c4c29f54db1eff1c7efa8a4e971ea221b0",
       "card_url": "garrison://install/ikko_ikki"
     },
     {
       "id": "korea",
-      "version": "0.7.3",
+      "version": "0.9.8",
       "name": "Koreans",
       "summary": "Literature, Scholars, Foreign Technologies.",
-      "min_garrison": "0.1.25",
+      "min_garrison": "0.2.0",
       "roles": [
         "civilization"
       ],
-      "package_size": 188641334,
-      "package_sha256": "6175100e135436bef2da5075939e5c08eda4d3986e77424e96a19a5b4b813267",
+      "package_size": 341146370,
+      "package_sha256": "cb51c33889a15f340fb2f59497f4ba34fc66c832bfaf8147412a3443c703b373",
       "card_url": "garrison://install/korea"
     },
     {
@@ -161,15 +161,15 @@
     },
     {
       "id": "persia",
-      "version": "0.9.12",
+      "version": "0.9.13",
       "name": "Persians",
       "summary": "Divans, Mobile Armies, Trade.",
       "min_garrison": "0.2.0",
       "roles": [
         "civilization"
       ],
-      "package_size": 356397258,
-      "package_sha256": "ed25066c460a75bc86fcb3d2035fc945ab1afef6c6750820c77a852a52135096",
+      "package_size": 354573698,
+      "package_sha256": "a47decb1a65ec4aa9fa6888e54214ba1be19504f322573642b6b5149dea86eb8",
       "card_url": "garrison://install/persia"
     },
     {
@@ -253,15 +253,15 @@
     },
     {
       "id": "vietnam",
-      "version": "0.7.6",
+      "version": "0.9.7",
       "name": "Vietnamese",
       "summary": "Buffalo Husbandry, Tunnels, Defensive Landmarks.",
-      "min_garrison": "0.1.25",
+      "min_garrison": "0.2.0",
       "roles": [
         "civilization"
       ],
-      "package_size": 161736494,
-      "package_sha256": "714bb32cc8163854511f8b8d862d8e08d472a0580e1b33443b78a007ccc461b6",
+      "package_size": 329693107,
+      "package_sha256": "7d0bafc9d56bc65d75679e4d6b57707bf7ec71ca8f8d2fa6bd077955e40aa9de",
       "card_url": "garrison://install/vietnam"
     }
   ]
