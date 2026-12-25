@@ -134,15 +134,15 @@
     },
     {
       "id": "korea",
-      "version": "0.9.9",
+      "version": "0.9.10",
       "name": "Koreans",
       "summary": "Literature, Scholars, Foreign Technologies.",
-      "min_garrison": "0.2.0",
+      "min_garrison": "0.2.8",
       "roles": [
         "civilization"
       ],
-      "package_size": 342144778,
-      "package_sha256": "a8fae59a9636cd66c6707735b04cea36881e2817f9b33101aa1ba34e15380084",
+      "package_size": 342181526,
+      "package_sha256": "475e03358d2fe1cad6befc5621987d0e2c72b4173205baf5d657e636795e14a8",
       "card_url": "garrison://install/korea"
     },
     {

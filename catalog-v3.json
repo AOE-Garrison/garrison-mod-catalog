@@ -398,16 +398,16 @@
       "details": {
         "id": "korea",
         "name": "Koreans",
-        "version": "0.9.9",
+        "version": "0.9.10",
         "summary": "Literature, Scholars, Foreign Technologies.",
         "description": "Koreans turn scholarship into military strength. Scholars and Seowons support Literature income and Korean research, opening access to foreign technologies. Transform eligible archers and horsemen, field Hwacha barrages, and choose specialized landmarks to build a flexible economy and army.",
         "author": "hosein81 and chilly5",
-        "updated": "2026-12-24",
-        "min_garrison": "0.2.0",
+        "updated": "2026-12-25",
+        "min_garrison": "0.2.8",
         "content_types": [
           "civilization"
         ],
-        "changelog": "Refresh the catalog flag to match the in-game artwork. Keep the existing Dominion fix and gameplay unchanged.",
+        "changelog": "Adds a Korean army for solo The Crucible, fixes heavy infantry and scout role lookups, and fades the loading flag above the map title. Requires Garrison 0.2.8 or later. Tested through the first boon and villager training on Contested Coastline.",
         "civilization": {
           "period": "668–1592 CE",
           "difficulty": 3,
@@ -428,9 +428,9 @@
         "civilization"
       ],
       "package": {
-        "url": "https://github.com/hoseinm1381/aoe4-korea/releases/download/korea-v0.9.9/korea-0.9.9.zip",
-        "sha256": "a8fae59a9636cd66c6707735b04cea36881e2817f9b33101aa1ba34e15380084",
-        "size": 342144778
+        "url": "https://github.com/hoseinm1381/aoe4-korea/releases/download/korea-v0.9.10/korea-0.9.10.zip",
+        "sha256": "475e03358d2fe1cad6befc5621987d0e2c72b4173205baf5d657e636795e14a8",
+        "size": 342181526
       },
       "cover": {
         "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/aff47d3974562705790868af3263377b6aa1fcb52369645bc45dd74c1bfcae97.webp",
