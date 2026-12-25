@@ -6,41 +6,41 @@
         "id": "taunt_wheel",
         "name": "Taunt Wheel",
         "author": "overbait",
-        "version": "0.4.1",
-        "updated": "2026-12-21",
-        "min_garrison": "0.2.0",
+        "version": "0.4.2",
+        "updated": "2026-12-25",
+        "min_garrison": "0.2.7",
         "summary": "Choose from 134 taunts on a radial menu for Team or All chat.",
-        "description": "Enable the wheel and keep Garrison open. Launch AoE IV from Steam. Only you need the wheel.\n\nClick Wheel key and press one free key or Mouse 3, 4 or 5. Esc cancels. Enter stays with chat. Game bindings still apply.\n\nPress the key to open or cancel. Select Team or All, hover a category and click a phrase once.\n\nPrivate Custom or Skirmish (All only). English HUD at 2560 × 1440.",
-        "changelog": "Restores the wheel on the latest Steam build of 17.1.12465 and closes it when the match ends."
+        "description": "Enable the wheel and keep Garrison open. Launch AoE IV from Steam. Only you need the wheel.\n\nClick Wheel key and press one free key or Mouse 3, 4 or 5. Esc cancels. Enter stays with chat. Game bindings still apply.\n\nPress the key to open or cancel. Select Team or All, hover a category and click a phrase once. After resizing the window, press the key again.\n\nPrivate Custom or Skirmish (All only). Use the default English HUD and keep the game unobstructed. If a chat draft remains, press Esc to discard it.",
+        "changelog": "The wheel and its click targets now scale with the game window, including 720p, 1080p and ultrawide layouts. Your shortcut carries over."
       },
       "bundle_key": "taunt_wheel",
       "roles": [
         "ui"
       ],
       "package": {
-        "url": "https://github.com/overbait/garrison-mods/releases/download/taunt_wheel-v0.4.1/taunt_wheel-0.4.1.zip",
-        "sha256": "0c650b26690f0c4c7662c5639ce23e3f77555ab698c56635b5317286ffc1117f",
-        "size": 4222190
+        "url": "https://github.com/overbait/garrison-mods/releases/download/taunt_wheel-v0.4.2/taunt_wheel-0.4.2.zip",
+        "sha256": "449f831a775cd80779e0e3545301bc57a28ba4785fdc672f6174a2394afdaea2",
+        "size": 4222274
       },
       "ui_files": {
         "ui-offer.json": {
-          "sha256": "47726a947067dca9f32d96f165c96d363af1c73a5fd134fa7875b1116849417d",
-          "size": 1444,
-          "asset_id": 930171056
+          "sha256": "8de99d4a7117df92eb66f5994e08cc6bb695859933bcd23ab61ec05f20d6c84d",
+          "size": 1616,
+          "asset_id": 942660627
         },
         "ui-host.exe": {
-          "sha256": "34965533a449ce2442c5ff3e4bf7d27ce30fde7e838aa72b24884c8a79f7dc6d",
-          "size": 262144,
-          "asset_id": 930171055
+          "sha256": "40d440bd800836b6c811de37c76b1b8b7945ccf9f1586fe0640a8140abad158b",
+          "size": 289280,
+          "asset_id": 942660630
         },
         "cover.png": {
           "sha256": "526f87357ffa316febc693a1a4943700f37b55a387cda67bd6846f4e6b9e94b1",
           "size": 202559,
-          "asset_id": 930171057
+          "asset_id": 942660629
         }
       },
       "cover": {
-        "url": "https://github.com/overbait/garrison-mods/releases/download/taunt_wheel-v0.4.1/cover.png",
+        "url": "https://github.com/overbait/garrison-mods/releases/download/taunt_wheel-v0.4.2/cover.png",
         "size": 202559,
         "sha256": "526f87357ffa316febc693a1a4943700f37b55a387cda67bd6846f4e6b9e94b1"
       },

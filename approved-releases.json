@@ -256,29 +256,29 @@
       "repository": "overbait/garrison-mods",
       "repository_id": 1493296071,
       "owner_id": 212642552,
-      "version": "0.4.1",
-      "selection_commit": "36651267cb4452982f4ae161e438f1b0475fc539",
+      "version": "0.4.2",
+      "selection_commit": "7d9c026d205c1fccaca3c2175edf3b70da9c005c",
       "tags": [
         "ui"
       ],
-      "sha256": "0c650b26690f0c4c7662c5639ce23e3f77555ab698c56635b5317286ffc1117f",
-      "size": 4222190,
-      "asset_id": 930171067,
+      "sha256": "449f831a775cd80779e0e3545301bc57a28ba4785fdc672f6174a2394afdaea2",
+      "size": 4222274,
+      "asset_id": 942660632,
       "ui_files": {
         "ui-offer.json": {
-          "sha256": "47726a947067dca9f32d96f165c96d363af1c73a5fd134fa7875b1116849417d",
-          "size": 1444,
-          "asset_id": 930171056
+          "sha256": "8de99d4a7117df92eb66f5994e08cc6bb695859933bcd23ab61ec05f20d6c84d",
+          "size": 1616,
+          "asset_id": 942660627
         },
         "ui-host.exe": {
-          "sha256": "34965533a449ce2442c5ff3e4bf7d27ce30fde7e838aa72b24884c8a79f7dc6d",
-          "size": 262144,
-          "asset_id": 930171055
+          "sha256": "40d440bd800836b6c811de37c76b1b8b7945ccf9f1586fe0640a8140abad158b",
+          "size": 289280,
+          "asset_id": 942660630
         },
         "cover.png": {
           "sha256": "526f87357ffa316febc693a1a4943700f37b55a387cda67bd6846f4e6b9e94b1",
           "size": 202559,
-          "asset_id": 930171057
+          "asset_id": 942660629
         }
       }
     },
