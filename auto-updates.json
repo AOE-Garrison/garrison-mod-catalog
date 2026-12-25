@@ -3,5 +3,11 @@
   "authors": {
     "68851865": true
   },
-  "mods": {}
+  "mods": {
+    "ultimate_skies": {
+      "owner_id": 212642552,
+      "repository_id": 1493296071,
+      "enabled": true
+    }
+  }
 }
