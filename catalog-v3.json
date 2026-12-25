@@ -306,7 +306,7 @@
       "details": {
         "id": "ikh_mongol_ulus",
         "name": "Ikh Mongol Ulus",
-        "version": "0.1.17",
+        "version": "0.1.18",
         "summary": "Auxiliaries, Enhanced Technologies, Expansion.",
         "description": "The Great Khan commands a mobile empire. Deploy buildings from carts, recruit auxiliaries from distant lands and keep your army in the field with the spoils of raids.",
         "author": "ValuScott",
@@ -326,20 +326,20 @@
           ]
         },
         "min_garrison": "0.2.0",
-        "updated": "2026-12-24",
+        "updated": "2026-12-25",
         "content_types": [
           "civilization"
         ],
-        "changelog": "Refresh the catalog flag to match the in-game artwork. Keep the existing Dominion fix and gameplay unchanged."
+        "changelog": "Packing your starting Town Center now keeps it registered as a landmark, so moving it no longer causes an immediate defeat."
       },
       "bundle_key": "ikh_mongol_ulus",
       "roles": [
         "civilization"
       ],
       "package": {
-        "url": "https://github.com/hoseinm1381/aoe4-ikh-mongol-ulus/releases/download/ikh_mongol_ulus-v0.1.17/ikh_mongol_ulus-0.1.17.zip",
-        "sha256": "448344479450d8c01b1a2fe0038c86364990ebc69aa83ef71742a23c7977c7fd",
-        "size": 9373209
+        "url": "https://github.com/hoseinm1381/aoe4-ikh-mongol-ulus/releases/download/ikh_mongol_ulus-v0.1.18/ikh_mongol_ulus-0.1.18.zip",
+        "sha256": "9be2ff982b545dc3a7a5b7f9165082e3beb1777c4b58b3f8f4421f1fd2147a71",
+        "size": 9373228
       },
       "cover": {
         "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/229f6d77309215080ccd6ea8d74c9f4e1c298bb88994dda1b7a43b816c24e50f.webp",

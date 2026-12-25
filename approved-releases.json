@@ -126,17 +126,17 @@
       "repository": "hoseinm1381/aoe4-ikh-mongol-ulus",
       "repository_id": 1509196047,
       "owner_id": 68851865,
-      "version": "0.1.17",
-      "selection_commit": "2e868ed0d6e27c3e2c66e6d1521e6b0533474fbf",
+      "version": "0.1.18",
+      "selection_commit": "5a8483a9427eae7876cf6e680e15a6106f96ce3d",
       "tags": [
         "civilization",
         "mongols",
         "variant",
         "nomad"
       ],
-      "sha256": "448344479450d8c01b1a2fe0038c86364990ebc69aa83ef71742a23c7977c7fd",
-      "size": 9373209,
-      "asset_id": 937146969
+      "sha256": "9be2ff982b545dc3a7a5b7f9165082e3beb1777c4b58b3f8f4421f1fd2147a71",
+      "size": 9373228,
+      "asset_id": 940347651
     },
     "ikko_ikki": {
       "repository": "hoseinm1381/aoe4-ikko-ikki",
