@@ -299,15 +299,15 @@
       "repository": "overbait/garrison-mods",
       "repository_id": 1493296071,
       "owner_id": 212642552,
-      "version": "0.1.6",
-      "selection_commit": "14df62f3ee7b305ed19189e4b73cf5a9727e255e",
+      "version": "0.1.7",
+      "selection_commit": "e3c61407d05c6032db69d765739154be285a8e40",
       "tags": [
         "game-mode",
         "tuning-pack"
       ],
-      "sha256": "b1b3a6da0bb2d36197dfccf388a483aeafbb92de243a3108c1eae8f98653324c",
-      "size": 22452307,
-      "asset_id": 930955414
+      "sha256": "9900b4a9ac4b3d9e0305f2307ec7fc5d54211c9b56982902b903f528b319546a",
+      "size": 22453432,
+      "asset_id": 942457227
     },
     "vietnam": {
       "repository": "hoseinm1381/aoe4-vietnam",
