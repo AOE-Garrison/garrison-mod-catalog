@@ -82,15 +82,15 @@
       "repository": "overbait/garrison-mods",
       "repository_id": 1493296071,
       "owner_id": 212642552,
-      "version": "0.0.30",
-      "selection_commit": "14df62f3ee7b305ed19189e4b73cf5a9727e255e",
+      "version": "0.0.31",
+      "selection_commit": "b836f746653515637ec082d9da53d4398b6fe6a1",
       "tags": [
         "game-mode",
         "tuning-pack"
       ],
-      "sha256": "fa58db12879f003ac12cc17696de17c3c73193d1f8dd840525a2e39a56339fba",
-      "size": 3627134,
-      "asset_id": 930944504
+      "sha256": "63d85b44ca9589282c44da59bed0f76d9cc9d76be4bfd8cbec6b669a25e26fc7",
+      "size": 3520045,
+      "asset_id": 937818859
     },
     "halloween_research_combat_02": {
       "repository": "overbait/garrison-mods",

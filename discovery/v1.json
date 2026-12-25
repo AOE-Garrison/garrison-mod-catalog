@@ -69,15 +69,15 @@
     },
     {
       "id": "game_enchancements_r06",
-      "version": "0.0.30",
+      "version": "0.0.31",
       "name": "Game Enhancements+",
-      "summary": "Add blood effects, impact-driven ragdolls and gradual corpse cleanup to battles with supported foot and mounted units.",
+      "summary": "Ragdoll physics and blood effects for infantry and cavalry.",
       "min_garrison": "0.2.0",
       "roles": [
         "tuning"
       ],
-      "package_size": 3627134,
-      "package_sha256": "fa58db12879f003ac12cc17696de17c3c73193d1f8dd840525a2e39a56339fba",
+      "package_size": 3520045,
+      "package_sha256": "63d85b44ca9589282c44da59bed0f76d9cc9d76be4bfd8cbec6b669a25e26fc7",
       "card_url": "garrison://install/game_enchancements_r06"
     },
     {

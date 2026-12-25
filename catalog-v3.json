@@ -196,31 +196,31 @@
       "details": {
         "id": "game_enchancements_r06",
         "name": "Game Enhancements+",
-        "version": "0.0.30",
-        "summary": "Add blood effects, impact-driven ragdolls and gradual corpse cleanup to battles with supported foot and mounted units.",
+        "version": "0.0.31",
+        "summary": "Ragdoll physics and blood effects for infantry and cavalry.",
         "author": "overbait",
-        "updated": "2026-12-23",
+        "updated": "2026-12-25",
         "min_garrison": "0.2.0",
         "content_types": [
           "game-mode",
           "tuning-pack"
         ],
-        "description": "Blood effects and impact-driven death physics for supported foot and mounted units, with battlefield blood and gradual corpse cleanup.\n\nChoose an ordinary map. Select Game Enhancements+ as both the Tuning Pack and Game Mode. The mode exposes the current Standard win conditions and match options. Custom test maps are not included.\n\nSupported Viking and Scots infantry and cavalry use the new physics. Trade carts and unsupported units retain their normal death animations.\n",
-        "changelog": "Choose Game Enhancements+ for both the Game Mode and Tuning Pack. The lobby and setup instructions use the same name."
+        "description": "Set both Game Mode and Tuning Pack to Game Enhancements+. Standard victory conditions still apply.\n\nThe direction and force of the killing blow affect how a unit falls. An arrow causes little knockback, while a cavalry charge can send a soldier tumbling backwards.\n\nBlood pools where units fall. Bodies slowly sink into the ground. Units without ragdoll support keep their usual death animations.",
+        "changelog": "Updated the cover and description. Gameplay is unchanged."
       },
       "bundle_key": "game_enchancements_r06",
       "roles": [
         "tuning"
       ],
       "package": {
-        "url": "https://github.com/overbait/garrison-mods/releases/download/game_enchancements_r06-v0.0.30/game_enchancements_r06-0.0.30.zip",
-        "sha256": "fa58db12879f003ac12cc17696de17c3c73193d1f8dd840525a2e39a56339fba",
-        "size": 3627134
+        "url": "https://github.com/overbait/garrison-mods/releases/download/game_enchancements_r06-v0.0.31/game_enchancements_r06-0.0.31.zip",
+        "sha256": "63d85b44ca9589282c44da59bed0f76d9cc9d76be4bfd8cbec6b669a25e26fc7",
+        "size": 3520045
       },
       "cover": {
-        "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/34bb3f7e078877d3bc88d933130361e4c1da0cbf6f90879156695a682d59eca7.png",
-        "sha256": "34bb3f7e078877d3bc88d933130361e4c1da0cbf6f90879156695a682d59eca7",
-        "size": 1959688
+        "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/69344e34d36a272f77e3e5ba58b5ed8210c7b0db9e84855277765d5b00402d30.png",
+        "sha256": "69344e34d36a272f77e3e5ba58b5ed8210c7b0db9e84855277765d5b00402d30",
+        "size": 1852616
       },
       "category": "enhancements"
     },
