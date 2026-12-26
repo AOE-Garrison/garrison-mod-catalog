@@ -196,26 +196,26 @@
       "details": {
         "id": "game_enchancements_r06",
         "name": "Game Enhancements+",
-        "version": "0.0.31",
+        "version": "0.0.35",
         "summary": "Ragdoll physics and blood effects for infantry and cavalry.",
         "author": "overbait",
-        "updated": "2026-12-25",
+        "updated": "2026-12-26",
         "min_garrison": "0.2.0",
         "content_types": [
           "game-mode",
           "tuning-pack"
         ],
-        "description": "Set both Game Mode and Tuning Pack to Game Enhancements+. Standard victory conditions still apply.\n\nThe direction and force of the killing blow affect how a unit falls. An arrow causes little knockback, while a cavalry charge can send a soldier tumbling backwards.\n\nBlood pools where units fall. Bodies slowly sink into the ground. Units without ragdoll support keep their usual death animations.",
-        "changelog": "Updated the cover and description. Gameplay is unchanged."
+        "description": "Select Game Enhancements+ as both Game Mode and Tuning Pack. In the lobby, the host can switch Ragdoll and Blood Effects on or off separately for the whole match. Both start on. Always select both parts together. The tuning pack extends the engine timer and the game mode clears the bodies. Standard victory conditions still apply.\n\nRagdoll lets the killing blow determine how supported units fall. Switch it off for normal death animations. Blood Effects controls sprays, trails and pools. With Ragdoll off, pools form where units die on land.\n\nFun Meter changes the strength and lift of fatal hits from 50% to 300% in 25% steps. 100% keeps the standard response. Body Time sets the time before cleanup. Steps 1 to 7 give 6 s, 12 s (default), 30 s, 1 min, 3 min, 10 min or 20 min. The long timer covers supported skirmish units. Longer holds can lower FPS. The oldest bodies are removed after 480. Tested locally on game build 17.1.12465 with Garrison 0.2.10.",
+        "changelog": "Added Ragdoll, Blood Effects, Fun Meter and Body Time lobby options. Removed the eight-rider limit on simultaneous falls. Enabled falls on uneven ground. Added hit effects for supported camel riders and updated Viking and Scots weapon impacts. Removed redundant live pose checks and detailed effect logging during normal play."
       },
       "bundle_key": "game_enchancements_r06",
       "roles": [
         "tuning"
       ],
       "package": {
-        "url": "https://github.com/overbait/garrison-mods/releases/download/game_enchancements_r06-v0.0.31/game_enchancements_r06-0.0.31.zip",
-        "sha256": "63d85b44ca9589282c44da59bed0f76d9cc9d76be4bfd8cbec6b669a25e26fc7",
-        "size": 3520045
+        "url": "https://github.com/overbait/garrison-mods/releases/download/game_enchancements_r06-v0.0.35/game_enchancements_r06-0.0.35.zip",
+        "sha256": "bce23732b7c778ce96f5acb859179205d01cd812e0836c43b3bc9a90605357a6",
+        "size": 5827611
       },
       "cover": {
         "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/69344e34d36a272f77e3e5ba58b5ed8210c7b0db9e84855277765d5b00402d30.png",

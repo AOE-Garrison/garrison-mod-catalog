@@ -69,15 +69,15 @@
     },
     {
       "id": "game_enchancements_r06",
-      "version": "0.0.31",
+      "version": "0.0.35",
       "name": "Game Enhancements+",
       "summary": "Ragdoll physics and blood effects for infantry and cavalry.",
       "min_garrison": "0.2.0",
       "roles": [
         "tuning"
       ],
-      "package_size": 3520045,
-      "package_sha256": "63d85b44ca9589282c44da59bed0f76d9cc9d76be4bfd8cbec6b669a25e26fc7",
+      "package_size": 5827611,
+      "package_sha256": "bce23732b7c778ce96f5acb859179205d01cd812e0836c43b3bc9a90605357a6",
       "card_url": "garrison://install/game_enchancements_r06"
     },
     {
