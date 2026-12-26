@@ -205,7 +205,7 @@
       "mod": "santa_level_1_movement_lab"
     },
     "929701361": {
-      "count": 9,
+      "count": 11,
       "mod": "ram_napkin_race"
     },
     "929704936": {
@@ -217,51 +217,51 @@
       "mod": "halloween_research_combat_02"
     },
     "930171067": {
-      "count": 7,
+      "count": 9,
       "mod": "taunt_wheel"
     },
     "930172096": {
-      "count": 7,
+      "count": 13,
       "mod": "spherical_world"
     },
     "930933400": {
-      "count": 5,
+      "count": 8,
       "mod": "brass_birmingham_p0"
     },
     "930940010": {
-      "count": 6,
+      "count": 9,
       "mod": "football_45_bundle"
     },
     "930943563": {
-      "count": 8,
+      "count": 10,
       "mod": "for_the_gods_archipelago"
     },
     "930944504": {
-      "count": 9,
+      "count": 10,
       "mod": "game_enchancements_r06"
     },
     "930947453": {
-      "count": 10,
+      "count": 19,
       "mod": "halloween_research_combat_02"
     },
     "930951641": {
-      "count": 10,
+      "count": 12,
       "mod": "modding_showcase_full"
     },
     "930954029": {
-      "count": 12,
+      "count": 15,
       "mod": "santa_level_1_movement_lab"
     },
     "930955414": {
-      "count": 14,
+      "count": 25,
       "mod": "ultimate_skies"
     },
     "930956372": {
-      "count": 14,
+      "count": 20,
       "mod": "player_colors"
     },
     "930959314": {
-      "count": 18,
+      "count": 20,
       "mod": "ui_colors"
     },
     "936331722": {
@@ -285,19 +285,19 @@
       "mod": "ikh_mongol_ulus"
     },
     "936966140": {
-      "count": 5,
+      "count": 26,
       "mod": "berbers"
     },
     "936966184": {
-      "count": 5,
+      "count": 13,
       "mod": "ikko_ikki"
     },
     "936966607": {
-      "count": 5,
+      "count": 17,
       "mod": "house_of_stuart"
     },
     "936967413": {
-      "count": 5,
+      "count": 26,
       "mod": "persia"
     },
     "937026477": {
@@ -313,23 +313,43 @@
       "mod": "korea"
     },
     "937146499": {
-      "count": 4,
+      "count": 15,
       "mod": "korea"
     },
     "937146969": {
-      "count": 4,
+      "count": 5,
       "mod": "ikh_mongol_ulus"
     },
     "937147339": {
-      "count": 4,
+      "count": 17,
       "mod": "chagatai"
     },
     "937148280": {
-      "count": 4,
+      "count": 23,
       "mod": "vietnam"
     },
     "937818859": {
-      "count": 4,
+      "count": 13,
+      "mod": "game_enchancements_r06"
+    },
+    "940347651": {
+      "count": 20,
+      "mod": "ikh_mongol_ulus"
+    },
+    "942457227": {
+      "count": 14,
+      "mod": "ultimate_skies"
+    },
+    "942660632": {
+      "count": 6,
+      "mod": "taunt_wheel"
+    },
+    "942961570": {
+      "count": 14,
+      "mod": "korea"
+    },
+    "944412782": {
+      "count": 5,
       "mod": "game_enchancements_r06"
     }
   },
