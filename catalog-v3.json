@@ -398,16 +398,16 @@
       "details": {
         "id": "korea",
         "name": "Koreans",
-        "version": "0.9.10",
+        "version": "0.9.11",
         "summary": "Literature, Scholars, Foreign Technologies.",
         "description": "Koreans turn scholarship into military strength. Scholars and Seowons support Literature income and Korean research, opening access to foreign technologies. Transform eligible archers and horsemen, field Hwacha barrages, and choose specialized landmarks to build a flexible economy and army.",
         "author": "hosein81 and chilly5",
-        "updated": "2026-12-25",
+        "updated": "2026-12-26",
         "min_garrison": "0.2.8",
         "content_types": [
           "civilization"
         ],
-        "changelog": "Adds a Korean army for solo The Crucible, fixes heavy infantry and scout role lookups, and fades the loading flag above the map title. Requires Garrison 0.2.8 or later. Tested through the first boon and villager training on Contested Coastline.",
+        "changelog": "In Empire Wars, Korea starts with a Seowon Academy and 150 Literature. One of the 20 starting Villagers now joins the initial army to help load Korean buildings and tools. Fixes a match loading error when civilizations have not yet been assigned. Completed Seowon Academies always show the Literature bonus description. Nearby Outposts and Mountain Fortresses show it while linked. Corrects Scout and Trader model distortion across all available ages. Adds dedicated Nomad and Empire Wars starts. In Nomad, gather your scattered Villagers and build your first Town Center. In Empire Wars, start with a developed town and workers assigned to resources. Dismounted Hwarang now use a matching sword stance and sheath. Corrects the melee armor tooltip. Music and unit voices have been rebalanced. Requires Garrison 0.2.8 or later.",
         "civilization": {
           "period": "668–1592 CE",
           "difficulty": 3,
@@ -428,9 +428,9 @@
         "civilization"
       ],
       "package": {
-        "url": "https://github.com/hoseinm1381/aoe4-korea/releases/download/korea-v0.9.10/korea-0.9.10.zip",
-        "sha256": "475e03358d2fe1cad6befc5621987d0e2c72b4173205baf5d657e636795e14a8",
-        "size": 342181526
+        "url": "https://github.com/hoseinm1381/aoe4-korea/releases/download/korea-v0.9.11/korea-0.9.11.zip",
+        "sha256": "4f879928e2aef03273eb24b6c6a409997f94a9b7ff45baf2e40a34ed6b4b1951",
+        "size": 342190788
       },
       "cover": {
         "url": "https://raw.githubusercontent.com/AOE-Garrison/garrison-mod-catalog/main/covers/aff47d3974562705790868af3263377b6aa1fcb52369645bc45dd74c1bfcae97.webp",

@@ -157,16 +157,16 @@
       "repository": "hoseinm1381/aoe4-korea",
       "repository_id": 1438970760,
       "owner_id": 68851865,
-      "version": "0.9.10",
-      "selection_commit": "60d422914a68d9dca6e6a2bbe43782fc0c1858cc",
+      "version": "0.9.11",
+      "selection_commit": "e64c2283b846c6ee31988861c59c3f9895ca789b",
       "tags": [
         "civilization",
         "korea",
         "east-asia"
       ],
-      "sha256": "475e03358d2fe1cad6befc5621987d0e2c72b4173205baf5d657e636795e14a8",
-      "size": 342181526,
-      "asset_id": 942961570
+      "sha256": "4f879928e2aef03273eb24b6c6a409997f94a9b7ff45baf2e40a34ed6b4b1951",
+      "size": 342190788,
+      "asset_id": 957513497
     },
     "modding_showcase_full": {
       "repository": "overbait/garrison-mods",
