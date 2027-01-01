@@ -96,15 +96,15 @@
       "repository": "overbait/garrison-mods",
       "repository_id": 1493296071,
       "owner_id": 212642552,
-      "version": "0.23.4",
-      "selection_commit": "14df62f3ee7b305ed19189e4b73cf5a9727e255e",
+      "version": "0.23.5",
+      "selection_commit": "d319851add798004c3714ce34abb8419fa7cf520",
       "tags": [
         "map",
         "tuning-pack"
       ],
-      "sha256": "0fc8d2f818649e75c5f78331c6e6faa689e7df7f8bb5d82f1a967a46b4e77506",
-      "size": 238794576,
-      "asset_id": 930947453
+      "sha256": "10a49639c245fbfba09c30329089a260188c7c49db588dbbfba3d6d95c331505",
+      "size": 238795197,
+      "asset_id": 983722535
     },
     "house_of_stuart": {
       "repository": "hoseinm1381/aoe4-house-of-stuart",
