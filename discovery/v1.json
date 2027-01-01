@@ -187,7 +187,7 @@
     },
     {
       "id": "ram_napkin_race",
-      "version": "0.11.0",
+      "version": "0.11.1",
       "name": "Ram Napkin Race",
       "summary": "Hold the glow to score in a rolling arena for 2–8 ram drivers.",
       "min_garrison": "0.2.0",
@@ -195,8 +195,8 @@
         "map",
         "tuning"
       ],
-      "package_size": 9829417,
-      "package_sha256": "3dbc3dc4d478323e5dd48b979cbef0688fe10554e608dc837999a6d8875d187f",
+      "package_size": 9817893,
+      "package_sha256": "61a410febd757b0db3d331ed30f41e5ce8e039e4e3e42b40ca4e9088717b10fd",
       "card_url": "garrison://install/ram_napkin_race"
     },
     {
