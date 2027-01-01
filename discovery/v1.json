@@ -42,7 +42,7 @@
     },
     {
       "id": "football_45_bundle",
-      "version": "0.9.5",
+      "version": "0.9.6",
       "name": "OverFootball",
       "summary": "Stadium football with lobby teams and individual player control.",
       "min_garrison": "0.2.0",
@@ -50,8 +50,8 @@
         "map",
         "tuning"
       ],
-      "package_size": 269507360,
-      "package_sha256": "e142608269db2003d27681dfc2530c9c6a80c37f3887703d90676ff0f694f24b",
+      "package_size": 269504233,
+      "package_sha256": "47de617a9addc396e485702e09a49cbe6fa77b8a3fdb813b86fadeb97439fcbe",
       "card_url": "garrison://install/football_45_bundle"
     },
     {
