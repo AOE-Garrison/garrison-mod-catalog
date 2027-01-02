@@ -221,11 +221,11 @@
       "mod": "taunt_wheel"
     },
     "930172096": {
-      "count": 35,
+      "count": 51,
       "mod": "spherical_world"
     },
     "930933400": {
-      "count": 21,
+      "count": 144,
       "mod": "brass_birmingham_p0"
     },
     "930940010": {
@@ -233,7 +233,7 @@
       "mod": "football_45_bundle"
     },
     "930943563": {
-      "count": 24,
+      "count": 48,
       "mod": "for_the_gods_archipelago"
     },
     "930944504": {
@@ -245,11 +245,11 @@
       "mod": "halloween_research_combat_02"
     },
     "930951641": {
-      "count": 60,
+      "count": 118,
       "mod": "modding_showcase_full"
     },
     "930954029": {
-      "count": 29,
+      "count": 59,
       "mod": "santa_level_1_movement_lab"
     },
     "930955414": {
@@ -257,11 +257,11 @@
       "mod": "ultimate_skies"
     },
     "930956372": {
-      "count": 39,
+      "count": 47,
       "mod": "player_colors"
     },
     "930959314": {
-      "count": 37,
+      "count": 43,
       "mod": "ui_colors"
     },
     "936331722": {
@@ -285,19 +285,19 @@
       "mod": "ikh_mongol_ulus"
     },
     "936966140": {
-      "count": 97,
+      "count": 207,
       "mod": "berbers"
     },
     "936966184": {
-      "count": 81,
+      "count": 106,
       "mod": "ikko_ikki"
     },
     "936966607": {
-      "count": 87,
+      "count": 116,
       "mod": "house_of_stuart"
     },
     "936967413": {
-      "count": 101,
+      "count": 260,
       "mod": "persia"
     },
     "937026477": {
@@ -321,11 +321,11 @@
       "mod": "ikh_mongol_ulus"
     },
     "937147339": {
-      "count": 79,
+      "count": 112,
       "mod": "chagatai"
     },
     "937148280": {
-      "count": 91,
+      "count": 246,
       "mod": "vietnam"
     },
     "937818859": {
@@ -333,11 +333,11 @@
       "mod": "game_enchancements_r06"
     },
     "940347651": {
-      "count": 99,
+      "count": 120,
       "mod": "ikh_mongol_ulus"
     },
     "942457227": {
-      "count": 63,
+      "count": 68,
       "mod": "ultimate_skies"
     },
     "942660632": {
@@ -349,7 +349,7 @@
       "mod": "korea"
     },
     "944412782": {
-      "count": 51,
+      "count": 67,
       "mod": "game_enchancements_r06"
     },
     "957513497": {
@@ -357,8 +357,20 @@
       "mod": "korea"
     },
     "966523723": {
-      "count": 42,
+      "count": 219,
       "mod": "korea"
+    },
+    "983713606": {
+      "count": 17,
+      "mod": "ram_napkin_race"
+    },
+    "983717280": {
+      "count": 146,
+      "mod": "football_45_bundle"
+    },
+    "983722535": {
+      "count": 117,
+      "mod": "halloween_research_combat_02"
     }
   },
   "schema": "garrison.download-assets/v1"
